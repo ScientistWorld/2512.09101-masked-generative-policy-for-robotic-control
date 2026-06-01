@@ -3,7 +3,7 @@
     "nonmarkovian_button_onoff": {
       "description": "Non-Markovian Button Press On/Off success, compactly adapted from the paper's Table 5.",
       "weight": 0.5,
-      "primary_metric": "success_rate",
+      "primary_metric": "mean_press_error",
       "metrics": {
         "success_rate": {
           "higher_is_better": true,
@@ -41,7 +41,7 @@
     "nonmarkovian_button_color_change": {
       "description": "Non-Markovian Button Press Color Change success, compactly adapted from the paper's Table 5.",
       "weight": 0.5,
-      "primary_metric": "success_rate",
+      "primary_metric": "mean_press_error",
       "metrics": {
         "success_rate": {
           "higher_is_better": true,

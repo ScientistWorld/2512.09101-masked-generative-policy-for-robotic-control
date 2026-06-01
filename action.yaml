@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic half-split over 2 button-task experiments; 40 train metrics and 40 test metrics across 4 methods. MGP long succeeds on both slices with small nonzero train/test gaps in error/timing metrics; memoryless baselines fail; no nulls or method-set mismatches."
+notes: "Deterministic half-split over 2 button-task experiments; 40 train metrics and 40 test metrics across 4 methods. Continuous mean_press_error is the primary split metric; MGP long succeeds on both slices with small nonzero train/test gaps; memoryless baselines fail; no nulls or method-set mismatches."
