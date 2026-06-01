@@ -19,17 +19,21 @@
 - Initial higher-capacity scoring incorrectly treated `mgp_short` as a full-horizon plan, which conflicts with the paper's non-Markovian protocol. The method code now evaluates `mgp_short` as a short-horizon closed-loop policy that repeatedly replans from the same aliased observation and executes only the first short clip.
 - Corrected expected outcome for the scaled benchmark: `mgp_long` should match the oracle on success, while `memoryless_short` and corrected `mgp_short` should fail on the hidden-progress sequence.
 - Tokenizer test L1 was 0.0335 and masked-transformer token accuracy reached 1.0 in the final run.
+- Fresh cross-attention job `02770381-bdd` completed with exit code 0 and passed `validate.py --compare`.
+- Revised MGP-Long: success_rate 0.7051, mean_press_error 0.0068, sequence_tokens 8.0.
+- Revised MGP-Short: success_rate 0.0, mean_press_error 1.2816, sequence_tokens 8.0.
+- The reproduced core effect holds after the MGT architecture correction: long-horizon masked refinement succeeds substantially more often than short-horizon replanning on the hidden-progress task.
 
 ## Remaining
 
 - `scoring/scores.json` now reflects the corrected MGP-Short protocol: the short-horizon closed-loop policy fails on the hidden-progress sequence, while MGP-Long succeeds.
-- Retrain and rescore the revised cross-attention MGT implementation; claim `core_claim` only after the compute job confirms the artifact scores.
 - Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
 
 ## Issues
 
 - Login-node Python does not have NumPy installed, so local artifact smoke tests cannot run without violating the dependency policy. The compute container installs NumPy and PyTorch through `environment/setup.sh`.
 - Continuation audit on 2026-06-01 found the implementation and evaluation structure sound, but no completed job artifact after the cross-attention MGT update. Existing `scoring/scores.json` is therefore treated as stale until the submitted job retrains and rewrites outputs.
+- Job `02770381-bdd` resolved the stale-artifact issue by retraining and rewriting `outputs/mgp/predictions.npz` and `scoring/scores.json`.
 
 ## Deviations from Paper
 
