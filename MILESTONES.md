@@ -19,6 +19,7 @@
 - 2026-06-01: Implemented a scaled MGP pipeline with VQ action tokenizer, masked generative transformer, MGP-Short, MGP-Long adaptive refinement, baseline artifacts, and artifact-based evaluator. Submitting a smoke job before claiming `method_runs`.
 - 2026-06-01: GPU smoke job `cf413aa0-0f5` completed successfully. The actual MGP pipeline ran end to end and wrote `scoring/scores.json`, but learned policies scored 0.0 success, so this is `method_runs` rather than `core_claim`.
 - 2026-06-01: Longer deterministic training job `d33d9d65-4d6` completed successfully. MGP variants reached 0.561 success versus 0.0 for the memoryless baseline and 1.0 for the oracle planner on the non-Markovian sequence task, supporting the core claim at scaled benchmark size.
+- 2026-06-01: Higher-capacity tokenizer job `b59d78d5-c7c` completed successfully. MGP variants reached 1.0 success with mean press error 0.011 while preserving the 8-token horizon; the memoryless baseline stayed at 0.0 success and the oracle was 1.0.
 
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim`: the central masked-generative long-horizon policy computation is implemented and validated on a scaled non-Markovian sequence task. Reproducing majority/full coverage would require standing up the original Meta-World, LIBERO, visual encoders, and real-robot/custom task suites, which is beyond the useful scope after the core benchmark is solved in this packaged environment.

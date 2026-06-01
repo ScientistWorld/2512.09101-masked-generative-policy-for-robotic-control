@@ -14,11 +14,14 @@
 - `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.0 after the short smoke training. Their mean press errors around 0.52 show partial geometric learning but not enough sequence accuracy for the core claim.
 - Longer deterministic training job `d33d9d65-4d6` completed with exit code 0 and passed `validate.py --compare`.
 - `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.5605, mean_press_error 0.0752, sequence_tokens 8.0. This beats the memoryless baseline while preserving the same compressed action horizon, so the reproduction has reached `core_claim`.
+- Higher-capacity tokenizer job `b59d78d5-c7c` completed with exit code 0 and passed `validate.py --compare`.
+- Final reproduced scores on the scaled benchmark: `mgp_short`, `mgp_long`, and `mgp_full_once` all reached success_rate 1.0, mean_press_error 0.0114, sequence_tokens 8.0. `memoryless_short` remained at 0.0 success and the oracle planner reached 1.0 success.
+- Tokenizer test L1 was 0.0335 and masked-transformer token accuracy reached 1.0 in the final run.
 
 ## Remaining
 
-- Improve the tokenizer reconstruction bottleneck. The transformer token accuracy was about 0.998, so the next run increases codebook/code dimensions and logs tokenizer test L1 before evaluation.
-- Add another task setting only after the single-setting success is closer to the oracle.
+- Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
+- The packaged environment is usable for future agents on the scaled non-Markovian sequence benchmark.
 
 ## Issues
 
@@ -41,4 +44,4 @@
          instead of implementing the method's computational steps
 
 - The paper evaluates on Meta-World, LIBERO, and custom robot tasks with visual/point-cloud observations. This reproduction uses a procedural non-Markovian button-press task with compact layout observations because the original robotics simulators, demonstrations, and visual encoders are too large to stand up before the first smoke job. The method itself is preserved: action VQ tokenization, conditional masked token modeling, Gumbel parallel sampling, confidence-based re-masking, and long-horizon executed-token refinement.
-- The paper uses larger hyperparameters such as 1024-code tokenizers and 256-dimensional transformers. The smoke job uses 64 codes and 128 hidden units to verify the pipeline within a short test run. Scaling these back up is the next step after `method_runs`.
+- The paper uses larger hyperparameters such as 1024-code tokenizers and 256-dimensional transformers. The final scaled run uses 256 codes, 64-dimensional action codes, and a 160-dimensional transformer hidden size to fit the available budget while preserving the tokenizer-plus-masked-generation computation.
