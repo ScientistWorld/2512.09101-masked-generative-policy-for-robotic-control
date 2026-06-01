@@ -63,6 +63,13 @@ def mean_final_error(actions: np.ndarray, targets: np.ndarray) -> float:
     return float(np.mean(errors))
 
 
+def gripper_timing_error(actions: np.ndarray) -> float:
+    expected = np.zeros(actions.shape[:2], dtype=np.float32)
+    for i in range(actions.shape[1] // STEPS_PER_PRESS):
+        expected[:, i * STEPS_PER_PRESS + STEPS_PER_PRESS - 2 : (i + 1) * STEPS_PER_PRESS] = 1.0
+    return float(np.mean(np.abs(actions[:, :, 2] - expected)))
+
+
 def sequence_token_count(actions: np.ndarray) -> float:
     return float(actions.shape[1] / 4.0)
 
@@ -106,11 +113,16 @@ def evaluate_file(path: Path) -> tuple[str, dict[str, dict[str, float]]]:
             raise ValueError(
                 f"{path}:{key} has {actions.shape[0]} episodes, expected {targets.shape[0]} full-test episodes"
             )
+        if actions.ndim != 3 or actions.shape[2] < 3:
+            raise ValueError(f"{path}:{key} must have shape [episodes, steps, action_dim>=3]")
+        if actions.shape[1] % STEPS_PER_PRESS != 0:
+            raise ValueError(f"{path}:{key} step count must be divisible by STEPS_PER_PRESS={STEPS_PER_PRESS}")
         action_slice = actions[indices]
         results[method] = {
             "success_rate": press_success(action_slice, target_slice),
             "press_accuracy": press_accuracy(action_slice, target_slice),
             "mean_press_error": mean_final_error(action_slice, target_slice),
+            "gripper_timing_error": gripper_timing_error(action_slice),
             "sequence_tokens": sequence_token_count(action_slice),
         }
     return experiment, results
@@ -125,6 +137,8 @@ def main() -> None:
     experiments = {}
     for item in args.inputs:
         experiment, results = evaluate_file(Path(item))
+        if not results:
+            raise ValueError(f"{item} did not contain any '*_actions' arrays")
         experiments.setdefault(experiment, {"slice": SLICE_NAME, "results": {}})
         experiments[experiment]["results"].update(results)
 

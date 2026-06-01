@@ -5,14 +5,31 @@
       "weight": 0.5,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of full button-order episodes completed within the position tolerance."
+        },
         "press_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Fraction of individual required button presses that land within the success tolerance, catching partial sequence shortcuts hidden by episode-level success."
         },
-        "mean_press_error": {"higher_is_better": false, "coefficient": -0.3},
-        "sequence_tokens": {"higher_is_better": false, "coefficient": -0.1}
+        "mean_press_error": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean Euclidean distance from each predicted terminal press location to the required button target."
+        },
+        "gripper_timing_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean absolute error between the submitted gripper channel and the expected open-then-close press timing."
+        },
+        "sequence_tokens": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Compressed action-token count implied by the submitted action horizon, discouraging longer-horizon score inflation."
+        }
       },
       "results": {
         "memoryless_short": {"type": "baseline", "success_rate": 0.0, "mean_press_error": 1.0, "sequence_tokens": 8.0},
@@ -26,14 +43,31 @@
       "weight": 0.5,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of full color-change button-order episodes completed within the position tolerance."
+        },
         "press_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Fraction of individual required button presses that land within the success tolerance, catching partial sequence shortcuts hidden by episode-level success."
         },
-        "mean_press_error": {"higher_is_better": false, "coefficient": -0.3},
-        "sequence_tokens": {"higher_is_better": false, "coefficient": -0.1}
+        "mean_press_error": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean Euclidean distance from each predicted terminal press location to the required button target."
+        },
+        "gripper_timing_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean absolute error between the submitted gripper channel and the expected open-then-close press timing."
+        },
+        "sequence_tokens": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Compressed action-token count implied by the submitted action horizon, discouraging longer-horizon score inflation."
+        }
       },
       "results": {
         "memoryless_short": {"type": "baseline", "success_rate": 0.0, "mean_press_error": 1.0, "sequence_tokens": 8.0},
