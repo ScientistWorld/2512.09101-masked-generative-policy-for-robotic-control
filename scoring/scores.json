@@ -8,19 +8,19 @@
           "success_rate": 0.0
         },
         "mgp_full_once": {
-          "mean_press_error": 0.5195939583682048,
+          "mean_press_error": 0.07520819492174269,
           "sequence_tokens": 8.0,
-          "success_rate": 0.0
+          "success_rate": 0.560546875
         },
         "mgp_long": {
-          "mean_press_error": 0.5249197966913925,
+          "mean_press_error": 0.07520819492174269,
           "sequence_tokens": 8.0,
-          "success_rate": 0.0
+          "success_rate": 0.560546875
         },
         "mgp_short": {
-          "mean_press_error": 0.5225511400076357,
+          "mean_press_error": 0.07520819492174269,
           "sequence_tokens": 8.0,
-          "success_rate": 0.0
+          "success_rate": 0.560546875
         },
         "oracle_planner": {
           "mean_press_error": 0.0,
