@@ -10,5 +10,19 @@ set -e
 
 cd /home/user
 
-python -m method.train_mgp "$@"
+if [ "$#" -eq 0 ]; then
+  python -m method.train_mgp \
+    --outdir outputs/mgp \
+    --tokenizer-epochs 600 \
+    --mgt-epochs 350 \
+    --batch-size 128 \
+    --tokenizer-lr 1e-3 \
+    --mgt-lr 1e-3 \
+    --num-codes 256 \
+    --code-dim 64 \
+    --hidden-dim 160 \
+    --regenerate-data
+else
+  python -m method.train_mgp "$@"
+fi
 bash scripts/evaluate.sh outputs/mgp/predictions.npz

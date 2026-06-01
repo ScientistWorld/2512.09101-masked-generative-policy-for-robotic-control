@@ -12,12 +12,13 @@
 - `memoryless_short`: success_rate 0.0, mean_press_error 1.2803.
 - `oracle_planner`: success_rate 1.0, mean_press_error 0.0, confirming the evaluator and task labels are meaningful.
 - `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.0 after the short smoke training. Their mean press errors around 0.52 show partial geometric learning but not enough sequence accuracy for the core claim.
-- Paper targets captured include Meta-World, LIBERO-90, LIBERO-Long, observation-missing, dynamic, and non-Markovian success/latency settings.
+- Longer deterministic training job `d33d9d65-4d6` completed with exit code 0 and passed `validate.py --compare`.
+- `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.5605, mean_press_error 0.0752, sequence_tokens 8.0. This beats the memoryless baseline while preserving the same compressed action horizon, so the reproduction has reached `core_claim`.
 
 ## Remaining
 
-- Run the longer deterministic-data training job before claiming `core_claim`.
-- If learned MGP success remains 0.0, inspect tokenizer reconstruction quality and masked-transformer token accuracy from the new training logs.
+- Improve the tokenizer reconstruction bottleneck. The transformer token accuracy was about 0.998, so the next run increases codebook/code dimensions and logs tokenizer test L1 before evaluation.
+- Add another task setting only after the single-setting success is closer to the oracle.
 
 ## Issues
 

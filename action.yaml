@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Longer GPU training job after method_runs: regenerate deterministic procedural data, train tokenizer and masked transformer longer, evaluate MGP artifacts, and validate scores toward core_claim."
+test: false
+milestone: core_claim
+notes: "Scale the tokenizer/codebook after core_claim: train a higher-capacity MGP, log tokenizer reconstruction error, evaluate artifacts, and validate whether success moves closer to the oracle."
