@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Refresh end-to-end run after final-verifier leakage fix: regenerate datasets without held-out stage observations, retrain EMA/2+2 MGP, evaluate all score files, and validate."
+notes: "Verified corrected core_claim_plus gym after refresh job 82f13e8c-258; no held-out observation leakage remains and validation passes."

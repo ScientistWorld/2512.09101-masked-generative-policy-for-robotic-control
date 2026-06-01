@@ -33,6 +33,8 @@
 - Final verification added missing artifact-derived constraint metrics (`press_accuracy`, `gripper_timing_error`, and `action_horizon_units`) to the default evaluator, renamed the horizon metric to be method-neutral, and set `mean_press_error` as the primary ranking metric because binary success saturates on the compact benchmark.
 - Paper-fidelity patch prepared for the next compute job: the tokenizer now uses EMA codebook updates with inactive-code resets, the MGT default is 2 cross-attention plus 2 self-attention layers, and `scripts/run.sh` now retrains baselines and MGP end-to-end before evaluation.
 - Final verification found one important issue in the pending patch before it was run: the trainer could consume precomputed held-out stage observations during evaluation. That privileged signal has been removed; held-out evaluation now uses only the initial observation artifact available to every method.
+- Corrected refresh job `82f13e8c-258` completed with exit code 0. It regenerated data, retrained the EMA/2+2 MGP configuration, produced train/test scores, and passed `python validate.py --compare`.
+- Post-fix scores: On/Off `mgp_long` success_rate 1.0 and mean_press_error 0.0063 versus `mgp_short` success_rate 0.0; Color Change `mgp_long` success_rate 1.0 and mean_press_error 0.0084 versus `mgp_short` success_rate 0.0.
 
 ## Remaining
 
@@ -49,7 +51,7 @@
 - The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`, and the small generated benchmark datasets are now tracked under `data/` so fresh clones can evaluate immediately.
 - Job `48fc9f7e-807` resolved the two-experiment scoring gap and produced complete scores for every experiment listed in `scoring/TARGETS.md`.
 - Final verification recomputed `scoring/scores.json` from the evaluated train/test slices after adding constraint metrics; `python validate.py --compare` passes.
-- The current `scoring/scores.json` was produced before the EMA tokenizer and final-verifier leakage fix. The next submitted job will regenerate the procedural datasets, retrain, and refresh all prediction artifacts and score files from the corrected evaluation interface.
+- Job `82f13e8c-258` resolved the stale-score issue after the EMA tokenizer and final-verifier leakage fix. The regenerated color-change data archive contains `train_stage_obs` for training augmentation but no held-out `test_stage_obs`.
 
 ## Deviations from Paper
 
