@@ -55,7 +55,7 @@ def mean_final_error(actions: np.ndarray, targets: np.ndarray) -> float:
     return float(np.mean(errors))
 
 
-def sequence_token_count(actions: np.ndarray) -> float:
+def action_horizon_units(actions: np.ndarray) -> float:
     return float(actions.shape[1] / 4.0)
 
 
@@ -97,7 +97,7 @@ def evaluate_file(path: Path):
             "press_accuracy": press_accuracy(actions, targets),
             "mean_press_error": mean_final_error(actions, targets),
             "gripper_timing_error": gripper_timing_error(actions),
-            "sequence_tokens": sequence_token_count(actions),
+            "action_horizon_units": action_horizon_units(actions),
         }
     return experiment, results
 

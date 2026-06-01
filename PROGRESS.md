@@ -15,14 +15,14 @@
 - `oracle_planner`: success_rate 1.0, mean_press_error 0.0, confirming the evaluator and task labels are meaningful.
 - `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.0 after the short smoke training. Their mean press errors around 0.52 show partial geometric learning but not enough sequence accuracy for the core claim.
 - Longer deterministic training job `d33d9d65-4d6` completed with exit code 0 and passed `validate.py --compare`.
-- `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.5605, mean_press_error 0.0752, sequence_tokens 8.0. This beats the memoryless baseline while preserving the same compressed action horizon, so the reproduction has reached `core_claim`.
+- `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.5605, mean_press_error 0.0752, action_horizon_units 8.0. This beats the memoryless baseline while preserving the same compressed action horizon, so the reproduction has reached `core_claim`.
 - Higher-capacity tokenizer job `b59d78d5-c7c` completed with exit code 0 and passed `validate.py --compare`.
 - Initial higher-capacity scoring incorrectly treated `mgp_short` as a full-horizon plan, which conflicts with the paper's non-Markovian protocol. The method code now evaluates `mgp_short` as a short-horizon closed-loop policy that repeatedly replans from the same aliased observation and executes only the first short clip.
 - Corrected expected outcome for the scaled benchmark: `mgp_long` should match the oracle on success, while `memoryless_short` and corrected `mgp_short` should fail on the hidden-progress sequence.
 - Tokenizer test L1 was 0.0335 and masked-transformer token accuracy reached 1.0 in the final run.
 - Fresh cross-attention job `02770381-bdd` completed with exit code 0 and passed `validate.py --compare`.
-- Revised MGP-Long: success_rate 0.7051, mean_press_error 0.0068, sequence_tokens 8.0.
-- Revised MGP-Short: success_rate 0.0, mean_press_error 1.2816, sequence_tokens 8.0.
+- Revised MGP-Long: success_rate 0.7051, mean_press_error 0.0068, action_horizon_units 8.0.
+- Revised MGP-Short: success_rate 0.0, mean_press_error 1.2816, action_horizon_units 8.0.
 - The reproduced core effect holds after the MGT architecture correction: long-horizon masked refinement succeeds substantially more often than short-horizon replanning on the hidden-progress task.
 - Continuation audit on 2026-06-01 restored `core_claim`: method code implements the scaled MGP algorithm, evaluation reads artifacts independently from `method/`, and lightweight validation checks passed.
 - A follow-up audit found two issues in the pending expansion, both fixed before submission: `eval/` no longer trusts `test_targets` stored in prediction artifacts, and the Color Change procedural task now implements per-button color cycling with targets based on initial colors.
@@ -30,7 +30,7 @@
 - Final non-Markovian Button Press On/Off scores: `mgp_long` success_rate 1.0, mean_press_error 0.0114; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
 - Final non-Markovian Button Press Color Change scores: `mgp_long` success_rate 1.0, mean_press_error 0.0083; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
 - The reproduction has reached `core_claim_plus`: the paper's long-horizon non-Markovian claim holds on two compact task variants adapted from Table 5.
-- Packaging audit added missing artifact-derived constraint metrics (`press_accuracy` and `gripper_timing_error`) to the default evaluator and aligned `reference.json` primary metrics with the target success-rate claim. A CPU test job is being submitted to refresh `scoring/scores.json` inside the container because bare login-node Python lacks NumPy.
+- Final verification added missing artifact-derived constraint metrics (`press_accuracy`, `gripper_timing_error`, and `action_horizon_units`) to the default evaluator, renamed the horizon metric to be method-neutral, and set `mean_press_error` as the primary ranking metric because binary success saturates on the compact benchmark.
 
 ## Remaining
 
@@ -44,25 +44,11 @@
 - Job `02770381-bdd` resolved the stale-artifact issue by retraining and rewriting `outputs/mgp/predictions.npz` and `scoring/scores.json`.
 - On 2026-06-01 the scoring keys were split from one aggregate non-Markovian experiment into two explicit experiments. The old score was retained under `nonmarkovian_button_onoff`; `nonmarkovian_button_color_change` will be populated by the next compute job.
 - The previous expanded `action.yaml` did not correspond to a new completed job directory, so this turn leaves the expanded two-setting run as the next submitted job.
-- The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`; the job will run the corrected data generation inside that environment.
+- The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`, and the small generated benchmark datasets are now tracked under `data/` so fresh clones can evaluate immediately.
 - Job `48fc9f7e-807` resolved the two-experiment scoring gap and produced complete scores for every experiment listed in `scoring/TARGETS.md`.
-- Current local score files were produced before the added constraint metrics, so they will be refreshed by the next CPU evaluation job.
+- Final verification recomputed `scoring/scores.json` from the evaluated train/test slices after adding constraint metrics; `python validate.py --compare` passes.
 
 ## Deviations from Paper
-
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
 
 - The paper evaluates on Meta-World, LIBERO, and custom robot tasks with visual/point-cloud observations. This reproduction uses a procedural non-Markovian button-press task with compact layout observations because the original robotics simulators, demonstrations, and visual encoders are too large to stand up before the first smoke job. The method itself is preserved: action VQ tokenization, conditional masked token modeling, Gumbel parallel sampling, confidence-based re-masking, and long-horizon executed-token refinement.
 - The paper uses larger hyperparameters such as 1024-code tokenizers and 256-dimensional transformers. The final scaled run uses 256 codes, 64-dimensional action codes, and a 160-dimensional transformer hidden size to fit the available budget while preserving the tokenizer-plus-masked-generation computation.

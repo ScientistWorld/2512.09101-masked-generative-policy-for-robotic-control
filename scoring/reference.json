@@ -2,8 +2,9 @@
   "experiments": {
     "nonmarkovian_button_onoff": {
       "description": "Non-Markovian Button Press On/Off success, compactly adapted from the paper's Table 5.",
+      "notes": "The paper reports success rate only for this task family. The reproduced gym uses a compact procedural substitute with the same reported success-rate pattern; press accuracy, mean press error, gripper timing, and action horizon are added benchmark constraints computed from submitted artifacts.",
       "weight": 0.5,
-      "primary_metric": "success_rate",
+      "primary_metric": "mean_press_error",
       "metrics": {
         "success_rate": {
           "higher_is_better": true,
@@ -25,23 +26,24 @@
           "coefficient": -0.2,
           "description": "Mean absolute error between the submitted gripper channel and the expected open-then-close press timing."
         },
-        "sequence_tokens": {
+        "action_horizon_units": {
           "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Compressed action-token count implied by the submitted action horizon, discouraging longer-horizon score inflation."
+          "description": "Submitted action horizon measured in fixed 4-step units, discouraging longer-horizon score inflation."
         }
       },
       "results": {
-        "memoryless_short": {"type": "baseline", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0},
-        "mgp_short": {"type": "proposed", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0},
-        "mgp_long": {"type": "proposed", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0},
-        "oracle_planner": {"type": "baseline", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0}
+        "memoryless_short": {"type": "baseline", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
+        "mgp_short": {"type": "proposed", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
+        "mgp_long": {"type": "proposed", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
+        "oracle_planner": {"type": "baseline", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0}
       }
     },
     "nonmarkovian_button_color_change": {
       "description": "Non-Markovian Button Press Color Change success, compactly adapted from the paper's Table 5.",
+      "notes": "The paper reports success rate only for this task family. The reproduced gym uses a compact procedural substitute with the same reported success-rate pattern; press accuracy, mean press error, gripper timing, and action horizon are added benchmark constraints computed from submitted artifacts.",
       "weight": 0.5,
-      "primary_metric": "success_rate",
+      "primary_metric": "mean_press_error",
       "metrics": {
         "success_rate": {
           "higher_is_better": true,
@@ -63,17 +65,17 @@
           "coefficient": -0.2,
           "description": "Mean absolute error between the submitted gripper channel and the expected open-then-close press timing."
         },
-        "sequence_tokens": {
+        "action_horizon_units": {
           "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Compressed action-token count implied by the submitted action horizon, discouraging longer-horizon score inflation."
+          "description": "Submitted action horizon measured in fixed 4-step units, discouraging longer-horizon score inflation."
         }
       },
       "results": {
-        "memoryless_short": {"type": "baseline", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0},
-        "mgp_short": {"type": "proposed", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0},
-        "mgp_long": {"type": "proposed", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0},
-        "oracle_planner": {"type": "baseline", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "sequence_tokens": 8.0}
+        "memoryless_short": {"type": "baseline", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
+        "mgp_short": {"type": "proposed", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
+        "mgp_long": {"type": "proposed", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
+        "oracle_planner": {"type": "baseline", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0}
       }
     }
   }

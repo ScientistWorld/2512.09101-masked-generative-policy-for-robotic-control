@@ -70,7 +70,7 @@ def gripper_timing_error(actions: np.ndarray) -> float:
     return float(np.mean(np.abs(actions[:, :, 2] - expected)))
 
 
-def sequence_token_count(actions: np.ndarray) -> float:
+def action_horizon_units(actions: np.ndarray) -> float:
     return float(actions.shape[1] / 4.0)
 
 
@@ -123,7 +123,7 @@ def evaluate_file(path: Path) -> tuple[str, dict[str, dict[str, float]]]:
             "press_accuracy": press_accuracy(action_slice, target_slice),
             "mean_press_error": mean_final_error(action_slice, target_slice),
             "gripper_timing_error": gripper_timing_error(action_slice),
-            "sequence_tokens": sequence_token_count(action_slice),
+            "action_horizon_units": action_horizon_units(action_slice),
         }
     return experiment, results
 

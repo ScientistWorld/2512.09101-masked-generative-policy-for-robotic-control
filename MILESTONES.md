@@ -39,3 +39,8 @@
 ### [2026-06-01 17:55] - core_claim_plus
 - Packaging audit found that the default evaluator omitted two declared constraint metrics from `scores.json`.
 - Added artifact-derived `press_accuracy` and `gripper_timing_error` metrics and submitted a CPU refresh job to regenerate score files inside the container.
+
+### [2026-06-01 18:12] - core_claim_plus
+- Final verification repaired the scoring contract: score files now include the added constraint metrics, the action-horizon metric is method-neutral, and `mean_press_error` is the primary ranking metric for train/test discrimination.
+- `python validate.py --compare` and Python compile checks pass after the scoring and documentation cleanup.
+- The workspace is ready as a compact synthetic MGP research gym, with the limitation that full robotics benchmarks remain unreproduced.

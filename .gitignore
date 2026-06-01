@@ -24,6 +24,11 @@ checkpoints/
 *.tflite
 *.pb
 
+# Small, agent-authored benchmark datasets are tracked for fresh clones.
+!data/button_onoff.npz
+!data/button_color_change.npz
+!data/button_task.npz
+
 # Files too large for git: public fetched data (datasets, weights) and
 # agent-generated data that exceeds git's size limit. Repopulated from
 # scratch by scripts/download.sh. Everything else under data/ IS tracked.
