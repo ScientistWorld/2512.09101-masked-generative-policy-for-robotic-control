@@ -15,7 +15,7 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+- 2026-06-01: Filled placeholder briefing and scoring guidance from `paper/2512.09101.md`. No method or evaluation code has been implemented yet.
 
 ## Stop Justification
 - Completed at milestone `none`.

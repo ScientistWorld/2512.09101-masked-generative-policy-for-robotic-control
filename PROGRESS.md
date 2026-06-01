@@ -2,19 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Initial paper briefing and scoring scaffold have been filled from `paper/2512.09101.md`.
+- No method or evaluation implementation has been inspected or modified for this documentation pass.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced experiment results yet.
+- Paper targets captured include Meta-World, LIBERO-90, LIBERO-Long, observation-missing, dynamic, and non-Markovian success/latency settings.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Implement the paper's method in `method/`.
+- Implement method-agnostic evaluation in `eval/`.
+- Populate `scoring/reference.json`, `scoring/scores.json`, and `scoring/EXPERIMENTS.md` with matching experiment structure.
+- Validate the workspace and submit compute jobs only after `scripts/run.sh` is updated.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- None identified in the documentation scaffold.
 
 ## Deviations from Paper
 
@@ -34,4 +39,3 @@
 
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
-

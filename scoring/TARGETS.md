@@ -1,50 +1,36 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: standard_manipulation_success
+Evaluate whether a policy solves standard simulated manipulation tasks from demonstrations.
+- **Metric**: success_rate (higher is better)
+- **How to run**: train and evaluate on the standard benchmark task set and held-out episodes.
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+## Constraint: inference_latency
+Evaluate whether the policy remains suitable for closed-loop robotic control.
+- **Metric**: inference_time_ms (lower is better)
+- **How to run**: measure policy inference time during evaluation under a fixed hardware and batching setup.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+## Primary: long_horizon_success
+Evaluate whether a policy can complete long-duration or difficult manipulation tasks.
+- **Metric**: success_rate (higher is better)
+- **How to run**: evaluate on the long-horizon benchmark tasks and the hard/very-hard manipulation subset.
 
-Three kinds of targets:
+## Constraint: partial_observability_robustness
+Evaluate whether a policy preserves task performance when current observations are intermittently unavailable.
+- **Metric**: success_rate_under_dropout (higher is better)
+- **How to run**: evaluate trained policies with observation dropout during inference.
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+## Constraint: dynamic_environment_robustness
+Evaluate whether a policy can adapt when goals, obstacles, or relevant scene objects move during execution.
+- **Metric**: success_rate_dynamic (higher is better)
+- **How to run**: evaluate on the dynamic variants of the manipulation tasks.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+## Constraint: non_markovian_success
+Evaluate whether a policy can act correctly when the current observation alone does not reveal task progress.
+- **Metric**: success_rate_non_markovian (higher is better)
+- **How to run**: evaluate on tasks where visually identical states can require different next actions depending on history.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
-
-Example for a steganography paper:
-
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Constraint: model_efficiency
+Evaluate whether performance is achieved without relying on a much larger policy.
+- **Metric**: parameter_count (lower is better)
+- **How to run**: count trainable policy parameters for the submitted method.
