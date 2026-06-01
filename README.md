@@ -14,6 +14,7 @@ The paper addresses visuomotor imitation learning from expert demonstrations, wh
 - On 50 single-task Meta-World tasks, the reported average success rate is 0.637 with 3 ms per-step inference and 135 ms per-sequence inference.
 - On LIBERO-90 multi-task training, the reported average success rate is 0.889 with lower per-step latency than autoregressive baselines.
 - On long-horizon and robustness settings, the paper reports improved success on LIBERO-Long, missing-observation Meta-World, dynamic Meta-World, and two non-Markovian button-press tasks.
+- This reproduction implements a scaled MGP environment for the two non-Markovian button tasks. In the final run, MGP-Long achieved 1.0 success on both compact tasks, while MGP-Short and the memoryless baseline achieved 0.0.
 
 ---
 
@@ -146,12 +147,51 @@ Robustness evaluations should use the same trained-task setup as the standard be
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.1h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 16:58] - method_runs
+- Existing MGP implementation trains and evaluates end-to-end on the scaled non-Markovian button task.
+- Previous artifact scores showed MGP-Long solving the sequence task while memoryless and short-horizon controllers failed.
+
+### [2026-06-01 17:05] - method_runs
+- Updated the masked generative transformer to use explicit observation cross-attention followed by action-token self-attention, matching the paper's MGT structure more closely.
+- Submitted a retraining job before claiming `core_claim` for the revised implementation.
+
+### [2026-06-01 17:24] - core_claim
+- Fresh compute job `02770381-bdd` completed successfully with the revised cross-attention MGT.
+- MGP-Long achieved 0.705 success on the scaled non-Markovian Button Press On/Off task, while `mgp_short` and `memoryless_short` remained at 0.0.
+- The result supports the core claim that long-horizon masked generative refinement preserves hidden sequence progress where short-horizon replanning fails.
+
+### [2026-06-01 17:45] - core_claim
+- Added a second compact non-Markovian button setting corresponding to the paper's Button Press Color Change task family.
+- Updated scripts and scoring so the next job evaluates both non-Markovian settings from prediction artifacts.
+
+### [2026-06-01 17:11] - core_claim
+- Continuation audit confirmed the implementation still contains the paper's scaled MGP computation: VQ action tokenization, conditional masked token modeling, parallel masked sampling, and confidence-based long-horizon token refinement.
+- `eval/` remains artifact-based and independent of `method/`; `python validate.py --compare`, shell syntax checks, and Python compile checks passed.
+- Existing job `02770381-bdd` is sufficient to restore `core_claim`; the pending submit will try to extend coverage to the second non-Markovian button setting.
+
+### [2026-06-01 17:16] - core_claim
+- Fixed audit issues before submission: evaluation now loads fixed targets from benchmark data instead of trusting prediction artifacts, and prediction artifacts no longer include labels.
+- Replaced the placeholder color-change variant with a stateful color-cycle task matching the paper's Button Press Color Change rule.
+- Kept the milestone at `core_claim` until the expanded two-setting job produces fresh `scores.json` entries for both experiments.
+
+### [2026-06-01 17:21] - core_claim_plus
+- Compute job `48fc9f7e-807` completed successfully and passed `python validate.py --compare`.
+- Reproduced the non-Markovian Button Press On/Off pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+- Reproduced the non-Markovian Button Press Color Change pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
-
-## Stop Justification
-- Completed at milestone `method_runs`.
+**Current: core_claim_plus**
