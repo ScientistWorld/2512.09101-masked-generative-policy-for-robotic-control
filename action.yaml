@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Fresh cross-attention MGP job 02770381-bdd supports the core non-Markovian claim: MGP-Long success 0.705 vs 0.0 for MGP-Short and memoryless baseline. Environment validates and is packaged."
+milestone: method_runs
+notes: ""
