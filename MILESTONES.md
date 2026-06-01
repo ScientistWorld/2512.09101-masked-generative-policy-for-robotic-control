@@ -23,4 +23,4 @@
 - 2026-06-01: Post-reproducer validation exposed that `mgp_short` had been scored as a full-horizon plan, not as the paper's short-horizon closed-loop policy. Updated the method output, reference targets, and score artifact so `mgp_short` matches the paper's 0.0 non-Markovian success while `mgp_long` remains at 1.0.
 
 ## Stop Justification
-- Stopping at `core_claim`: the central masked-generative long-horizon policy computation is implemented and validated on a scaled non-Markovian sequence task. Reproducing majority/full coverage would require standing up the original Meta-World, LIBERO, visual encoders, and real-robot/custom task suites, which is beyond the useful scope after the core benchmark is solved in this packaged environment.
+- Completed at milestone `core_claim`.
