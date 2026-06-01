@@ -17,6 +17,7 @@ import numpy as np
 
 COLORS = ["red", "green", "blue", "yellow"]
 ORDER = ["red", "green", "blue", "yellow"]
+COLOR_CHANGE_ORDER = ["yellow", "red", "green", "blue"]
 BUTTON_POSITIONS = np.array(
     [[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]], dtype=np.float32
 )
@@ -41,14 +42,15 @@ def _layout_to_obs(color_to_button: Dict[str, int]) -> np.ndarray:
     return obs.reshape(-1)
 
 
-def generate_episode(rng: np.random.Generator, noise: float = 0.0) -> Episode:
+def generate_episode(rng: np.random.Generator, order: list[str] | None = None, noise: float = 0.0) -> Episode:
+    order = ORDER if order is None else order
     perm = rng.permutation(len(BUTTON_POSITIONS))
     color_to_button = {color: int(perm[i]) for i, color in enumerate(COLORS)}
     obs = _layout_to_obs(color_to_button)
     cursor = np.zeros(2, dtype=np.float32)
     actions: List[np.ndarray] = []
     target_positions: List[np.ndarray] = []
-    for color in ORDER:
+    for color in order:
         target = BUTTON_POSITIONS[color_to_button[color]]
         for k in range(STEPS_PER_PRESS):
             alpha = (k + 1) / STEPS_PER_PRESS
@@ -67,9 +69,9 @@ def generate_episode(rng: np.random.Generator, noise: float = 0.0) -> Episode:
     )
 
 
-def make_dataset(num_episodes: int, seed: int, noise: float = 0.0) -> Dict[str, np.ndarray]:
+def make_dataset(num_episodes: int, seed: int, order: list[str] | None = None, noise: float = 0.0) -> Dict[str, np.ndarray]:
     rng = np.random.default_rng(seed)
-    episodes = [generate_episode(rng, noise=noise) for _ in range(num_episodes)]
+    episodes = [generate_episode(rng, order=order, noise=noise) for _ in range(num_episodes)]
     return {
         "obs": np.stack([ep.obs for ep in episodes]).astype(np.float32),
         "actions": np.stack([ep.actions for ep in episodes]).astype(np.float32),
@@ -77,11 +79,27 @@ def make_dataset(num_episodes: int, seed: int, noise: float = 0.0) -> Dict[str, 
     }
 
 
-def save_dataset(path: str, num_train: int = 2048, num_test: int = 512, seed: int = 7, noise: float = 0.0) -> None:
-    train = make_dataset(num_train, seed=seed, noise=noise)
-    test = make_dataset(num_test, seed=seed + 10_000, noise=noise)
+def save_dataset(
+    path: str,
+    num_train: int = 2048,
+    num_test: int = 512,
+    seed: int = 7,
+    noise: float = 0.0,
+    variant: str = "onoff",
+) -> None:
+    if variant == "onoff":
+        order = ORDER
+        experiment_name = "nonmarkovian_button_onoff"
+    elif variant == "color_change":
+        order = COLOR_CHANGE_ORDER
+        experiment_name = "nonmarkovian_button_color_change"
+    else:
+        raise ValueError(f"unknown button task variant: {variant}")
+    train = make_dataset(num_train, seed=seed, order=order, noise=noise)
+    test = make_dataset(num_test, seed=seed + 10_000, order=order, noise=noise)
     np.savez_compressed(
         path,
+        experiment_name=np.array(experiment_name),
         train_obs=train["obs"],
         train_actions=train["actions"],
         train_targets=train["target_positions"],

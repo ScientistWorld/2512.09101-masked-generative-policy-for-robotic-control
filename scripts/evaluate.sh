@@ -27,7 +27,12 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  INPUTS=(outputs/baseline/predictions.npz outputs/mgp/predictions.npz)
+  INPUTS=(
+    outputs/baseline_onoff/predictions.npz
+    outputs/baseline_color_change/predictions.npz
+    outputs/mgp_onoff/predictions.npz
+    outputs/mgp_color_change/predictions.npz
+  )
 else
   INPUTS=("$@")
 fi

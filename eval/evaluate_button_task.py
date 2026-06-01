@@ -39,6 +39,7 @@ def sequence_token_count(actions: np.ndarray) -> float:
 def evaluate_file(path: Path):
     data = np.load(path)
     targets = data["test_targets"]
+    experiment = str(data["experiment_name"]) if "experiment_name" in data.files else "nonmarkovian_button_onoff"
     results = {}
     for key in data.files:
         if not key.endswith("_actions"):
@@ -50,7 +51,7 @@ def evaluate_file(path: Path):
             "mean_press_error": mean_final_error(actions, targets),
             "sequence_tokens": sequence_token_count(actions),
         }
-    return results
+    return experiment, results
 
 
 def main():
@@ -58,15 +59,13 @@ def main():
     p.add_argument("--inputs", nargs="+", required=True)
     p.add_argument("--output", default="scoring/scores.json")
     args = p.parse_args()
-    all_results = {}
+    experiments = {}
     for item in args.inputs:
-        all_results.update(evaluate_file(Path(item)))
+        experiment, results = evaluate_file(Path(item))
+        experiments.setdefault(experiment, {"results": {}})
+        experiments[experiment]["results"].update(results)
     scores = {
-        "experiments": {
-            "nonmarkovian_button_sequence": {
-                "results": all_results,
-            }
-        }
+        "experiments": experiments
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w") as f:

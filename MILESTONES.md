@@ -1,8 +1,22 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `method_runs`.
+### [2026-06-01 16:58] - method_runs
+- Existing MGP implementation trains and evaluates end-to-end on the scaled non-Markovian button task.
+- Previous artifact scores showed MGP-Long solving the sequence task while memoryless and short-horizon controllers failed.
+
+### [2026-06-01 17:05] - method_runs
+- Updated the masked generative transformer to use explicit observation cross-attention followed by action-token self-attention, matching the paper's MGT structure more closely.
+- Submitted a retraining job before claiming `core_claim` for the revised implementation.
+
+### [2026-06-01 17:24] - core_claim
+- Fresh compute job `02770381-bdd` completed successfully with the revised cross-attention MGT.
+- MGP-Long achieved 0.705 success on the scaled non-Markovian Button Press On/Off task, while `mgp_short` and `memoryless_short` remained at 0.0.
+- The result supports the core claim that long-horizon masked generative refinement preserves hidden sequence progress where short-horizon replanning fails.
+
+### [2026-06-01 17:45] - core_claim
+- Added a second compact non-Markovian button setting corresponding to the paper's Button Press Color Change task family.
+- Updated scripts and scoring so the next job evaluates both non-Markovian settings from prediction artifacts.

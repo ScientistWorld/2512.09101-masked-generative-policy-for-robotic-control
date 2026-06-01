@@ -24,7 +24,13 @@ python - <<'PY'
 from data.button_task import save_dataset
 from pathlib import Path
 
-path = Path("data/button_task.npz")
-if not path.exists():
-    save_dataset(str(path))
+datasets = [
+    ("data/button_onoff.npz", "onoff"),
+    ("data/button_color_change.npz", "color_change"),
+    ("data/button_task.npz", "onoff"),
+]
+for filename, variant in datasets:
+    path = Path(filename)
+    if not path.exists():
+        save_dataset(str(path), variant=variant)
 PY

@@ -14,17 +14,11 @@ set -e
 cd /home/user
 
 bash scripts/download.sh
-bash scripts/baseline.sh outputs/baseline
-python -m method.train_mgp \
-  --outdir outputs/mgp \
-  --tokenizer-epochs 600 \
-  --mgt-epochs 350 \
-  --batch-size 128 \
-  --tokenizer-lr 1e-3 \
-  --mgt-lr 1e-3 \
-  --num-codes 256 \
-  --code-dim 64 \
-  --hidden-dim 160 \
-  --regenerate-data
-bash scripts/evaluate.sh outputs/baseline/predictions.npz outputs/mgp/predictions.npz
+bash scripts/baseline.sh
+bash scripts/method.sh
+bash scripts/evaluate.sh \
+  outputs/baseline_onoff/predictions.npz \
+  outputs/baseline_color_change/predictions.npz \
+  outputs/mgp_onoff/predictions.npz \
+  outputs/mgp_color_change/predictions.npz
 python validate.py --compare

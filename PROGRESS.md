@@ -6,6 +6,7 @@
 - Implemented a scaled MGP reproduction: VQ-VAE action tokenizer, masked token transformer, two-pass MGP-Short sampling, MGP-Long adaptive low-confidence token refinement, and a memoryless baseline on a non-Markovian button-sequence benchmark.
 - `scripts/run.sh` now runs dataset generation, baseline generation, MGP training, artifact-based evaluation, and validation.
 - The MGT implementation has been tightened to match the paper's computation: action tokens cross-attend to observation embeddings before self-attention over the token sequence.
+- Added a second scaled non-Markovian button variant so the next job can test the core effect on both the paper's Button Press On/Off and Button Press Color Change task families.
 
 ## Results
 
@@ -23,10 +24,11 @@
 - Revised MGP-Long: success_rate 0.7051, mean_press_error 0.0068, sequence_tokens 8.0.
 - Revised MGP-Short: success_rate 0.0, mean_press_error 1.2816, sequence_tokens 8.0.
 - The reproduced core effect holds after the MGT architecture correction: long-horizon masked refinement succeeds substantially more often than short-horizon replanning on the hidden-progress task.
+- Pending job: rerun the method and baselines on both `nonmarkovian_button_onoff` and `nonmarkovian_button_color_change` after the multi-experiment scoring update.
 
 ## Remaining
 
-- `scoring/scores.json` now reflects the corrected MGP-Short protocol: the short-horizon closed-loop policy fails on the hidden-progress sequence, while MGP-Long succeeds.
+- `scoring/scores.json` currently reflects the corrected MGP-Short protocol for the on/off setting: the short-horizon closed-loop policy fails on the hidden-progress sequence, while MGP-Long succeeds. The next submitted job will regenerate it with both non-Markovian settings.
 - Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
 
 ## Issues
@@ -34,6 +36,7 @@
 - Login-node Python does not have NumPy installed, so local artifact smoke tests cannot run without violating the dependency policy. The compute container installs NumPy and PyTorch through `environment/setup.sh`.
 - Continuation audit on 2026-06-01 found the implementation and evaluation structure sound, but no completed job artifact after the cross-attention MGT update. Existing `scoring/scores.json` is therefore treated as stale until the submitted job retrains and rewrites outputs.
 - Job `02770381-bdd` resolved the stale-artifact issue by retraining and rewriting `outputs/mgp/predictions.npz` and `scoring/scores.json`.
+- On 2026-06-01 the scoring keys were split from one aggregate non-Markovian experiment into two explicit experiments. The old score was retained under `nonmarkovian_button_onoff`; `nonmarkovian_button_color_change` will be populated by the next compute job.
 
 ## Deviations from Paper
 

@@ -17,6 +17,14 @@ set -e
 
 cd /home/user
 
-OUTDIR="${1:-outputs/baseline}"
-python -m baseline.memoryless --outdir "$OUTDIR"
-bash scripts/evaluate.sh "$OUTDIR/predictions.npz"
+if [ "$#" -eq 0 ]; then
+  python -m baseline.memoryless --dataset data/button_onoff.npz --outdir outputs/baseline_onoff --variant onoff
+  python -m baseline.memoryless --dataset data/button_color_change.npz --outdir outputs/baseline_color_change --variant color_change
+  bash scripts/evaluate.sh outputs/baseline_onoff/predictions.npz outputs/baseline_color_change/predictions.npz
+else
+  OUTDIR="${1:-outputs/baseline}"
+  DATASET="${2:-data/button_task.npz}"
+  VARIANT="${3:-onoff}"
+  python -m baseline.memoryless --dataset "$DATASET" --outdir "$OUTDIR" --variant "$VARIANT"
+  bash scripts/evaluate.sh "$OUTDIR/predictions.npz"
+fi

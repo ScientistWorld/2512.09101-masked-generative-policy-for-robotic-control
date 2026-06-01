@@ -24,6 +24,7 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--dataset", default="data/button_task.npz")
     p.add_argument("--outdir", default="outputs/mgp")
+    p.add_argument("--variant", default="onoff", choices=["onoff", "color_change"])
     p.add_argument("--tokenizer-epochs", type=int, default=80)
     p.add_argument("--mgt-epochs", type=int, default=100)
     p.add_argument("--batch-size", type=int, default=128)
@@ -48,13 +49,14 @@ def main():
     if args.regenerate_data and Path(args.dataset).exists():
         Path(args.dataset).unlink()
     if not Path(args.dataset).exists():
-        save_dataset(args.dataset)
+        save_dataset(args.dataset, variant=args.variant)
     data = np.load(args.dataset)
     train_actions = torch.tensor(data["train_actions"], dtype=torch.float32)
     train_obs = torch.tensor(data["train_obs"], dtype=torch.float32)
     test_actions = torch.tensor(data["test_actions"], dtype=torch.float32)
     test_obs = torch.tensor(data["test_obs"], dtype=torch.float32)
     test_targets = data["test_targets"].astype(np.float32)
+    experiment_name = str(data["experiment_name"]) if "experiment_name" in data.files else "nonmarkovian_button_onoff"
     cfg = MGPConfig(num_codes=args.num_codes, code_dim=args.code_dim, hidden_dim=args.hidden_dim)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer_lr = args.lr if args.tokenizer_lr is None else args.tokenizer_lr
@@ -157,6 +159,7 @@ def main():
 
     np.savez_compressed(
         Path(args.outdir) / "predictions.npz",
+        experiment_name=np.array(experiment_name),
         test_targets=test_targets,
         mgp_short_actions=preds["mgp_short"]["actions"],
         mgp_long_actions=preds["mgp_long"]["actions"],
@@ -168,6 +171,7 @@ def main():
         json.dump(
             {
                 "dataset": args.dataset,
+                "experiment_name": experiment_name,
                 "tokenizer_epochs": args.tokenizer_epochs,
                 "mgt_epochs": args.mgt_epochs,
                 "tokenizer_l1": tokenizer_l1,

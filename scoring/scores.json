@@ -1,6 +1,6 @@
 {
   "experiments": {
-    "nonmarkovian_button_sequence": {
+    "nonmarkovian_button_onoff": {
       "results": {
         "memoryless_short": {
           "mean_press_error": 1.2803300619125366,

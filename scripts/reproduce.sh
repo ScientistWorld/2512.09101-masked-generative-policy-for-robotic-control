@@ -18,6 +18,11 @@ set -e
 
 cd /home/user
 
-bash scripts/baseline.sh outputs/baseline
+bash scripts/download.sh
+bash scripts/baseline.sh
 bash scripts/method.sh
-bash scripts/evaluate.sh outputs/baseline/predictions.npz outputs/mgp/predictions.npz
+bash scripts/evaluate.sh \
+  outputs/baseline_onoff/predictions.npz \
+  outputs/baseline_color_change/predictions.npz \
+  outputs/mgp_onoff/predictions.npz \
+  outputs/mgp_color_change/predictions.npz
