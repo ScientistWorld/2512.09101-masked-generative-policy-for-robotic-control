@@ -27,6 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: core_claim
-notes: "Core claim reproduced on the packaged scaled non-Markovian benchmark: MGP reaches 1.0 success versus 0.0 memoryless baseline and 1.0 oracle while preserving the 8-token horizon. Environment, scripts, scores, and documentation are complete for this scope."
+notes: "Correct validation failure by rerunning with MGP-Short evaluated as a short-horizon closed-loop policy, not a full-horizon plan; expect mgp_short=0.0 and mgp_long=1.0 on the non-Markovian benchmark."

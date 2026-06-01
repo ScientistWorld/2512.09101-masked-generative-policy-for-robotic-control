@@ -15,13 +15,14 @@
 - Longer deterministic training job `d33d9d65-4d6` completed with exit code 0 and passed `validate.py --compare`.
 - `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.5605, mean_press_error 0.0752, sequence_tokens 8.0. This beats the memoryless baseline while preserving the same compressed action horizon, so the reproduction has reached `core_claim`.
 - Higher-capacity tokenizer job `b59d78d5-c7c` completed with exit code 0 and passed `validate.py --compare`.
-- Final reproduced scores on the scaled benchmark: `mgp_short`, `mgp_long`, and `mgp_full_once` all reached success_rate 1.0, mean_press_error 0.0114, sequence_tokens 8.0. `memoryless_short` remained at 0.0 success and the oracle planner reached 1.0 success.
+- Initial higher-capacity scoring incorrectly treated `mgp_short` as a full-horizon plan, which conflicts with the paper's non-Markovian protocol. The method code now evaluates `mgp_short` as a short-horizon closed-loop policy that repeatedly replans from the same aliased observation and executes only the first short clip.
+- Corrected expected outcome for the scaled benchmark: `mgp_long` should match the oracle on success, while `memoryless_short` and corrected `mgp_short` should fail on the hidden-progress sequence.
 - Tokenizer test L1 was 0.0335 and masked-transformer token accuracy reached 1.0 in the final run.
 
 ## Remaining
 
+- Rerun the corrected method/evaluation once so `scoring/scores.json` reflects the fixed MGP-Short protocol.
 - Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
-- The packaged environment is usable for future agents on the scaled non-Markovian sequence benchmark.
 
 ## Issues
 

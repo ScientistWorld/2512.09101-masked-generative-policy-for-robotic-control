@@ -9,7 +9,7 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 import torch.nn.functional as F
 
-from data.button_task import save_dataset
+from data.button_task import STEPS_PER_PRESS, save_dataset
 from method.mgp_model import (
     ActionTokenizer,
     MGPConfig,
@@ -126,7 +126,17 @@ def main():
     preds = {}
     with torch.no_grad():
         obs = test_obs.to(device)
-        short_tokens = mgp_short_sample(mgt, obs, refine_steps=2, stochastic=args.stochastic_eval)
+        short_execute_tokens = max(1, STEPS_PER_PRESS // cfg.actions_per_token)
+        short_action_chunks = []
+        short_token_chunks = []
+        for _ in range(cfg.horizon // STEPS_PER_PRESS):
+            replanned_short = mgp_short_sample(mgt, obs, refine_steps=2, stochastic=args.stochastic_eval)
+            replanned_actions = tokenizer.decode(replanned_short)
+            short_action_chunks.append(replanned_actions[:, :STEPS_PER_PRESS])
+            short_token_chunks.append(replanned_short[:, :short_execute_tokens])
+        short_actions = torch.cat(short_action_chunks, dim=1)[:, : cfg.horizon]
+        short_tokens = torch.cat(short_token_chunks, dim=1)[:, : cfg.num_tokens]
+
         long_tokens = mgp_long_refine(
             mgt,
             obs,
@@ -135,24 +145,23 @@ def main():
             refine_steps=2,
             stochastic=args.stochastic_eval,
         )
-        full_once_tokens = mgp_short_sample(mgt, obs, refine_steps=1, stochastic=args.stochastic_eval)
         for name, toks in [
-            ("mgp_short", short_tokens),
             ("mgp_long", long_tokens),
-            ("mgp_full_once", full_once_tokens),
         ]:
             actions = tokenizer.decode(toks).cpu().numpy().astype(np.float32)
             preds[name] = {"actions": actions, "tokens": toks.cpu().numpy().astype(np.int64)}
+        preds["mgp_short"] = {
+            "actions": short_actions.cpu().numpy().astype(np.float32),
+            "tokens": short_tokens.cpu().numpy().astype(np.int64),
+        }
 
     np.savez_compressed(
         Path(args.outdir) / "predictions.npz",
         test_targets=test_targets,
         mgp_short_actions=preds["mgp_short"]["actions"],
         mgp_long_actions=preds["mgp_long"]["actions"],
-        mgp_full_once_actions=preds["mgp_full_once"]["actions"],
         mgp_short_tokens=preds["mgp_short"]["tokens"],
         mgp_long_tokens=preds["mgp_long"]["tokens"],
-        mgp_full_once_tokens=preds["mgp_full_once"]["tokens"],
     )
     torch.save({"cfg": cfg.__dict__, "tokenizer": tokenizer.state_dict(), "mgt": mgt.state_dict()}, Path(args.outdir) / "model.pt")
     with open(Path(args.outdir) / "run_summary.json", "w") as f:
