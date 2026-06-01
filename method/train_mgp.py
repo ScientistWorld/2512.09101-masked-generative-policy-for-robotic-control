@@ -55,10 +55,17 @@ def main():
     train_obs = torch.tensor(data["train_obs"], dtype=torch.float32)
     test_actions = torch.tensor(data["test_actions"], dtype=torch.float32)
     test_obs = torch.tensor(data["test_obs"], dtype=torch.float32)
-    test_targets = data["test_targets"].astype(np.float32)
     experiment_name = str(data["experiment_name"]) if "experiment_name" in data.files else "nonmarkovian_button_onoff"
-    cfg = MGPConfig(num_codes=args.num_codes, code_dim=args.code_dim, hidden_dim=args.hidden_dim)
+    cfg = MGPConfig(
+        obs_dim=int(train_obs.shape[1]),
+        num_codes=args.num_codes,
+        code_dim=args.code_dim,
+        hidden_dim=args.hidden_dim,
+    )
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    test_stage_obs = None
+    if "test_stage_obs" in data.files:
+        test_stage_obs = torch.tensor(data["test_stage_obs"], dtype=torch.float32, device=device)
     tokenizer_lr = args.lr if args.tokenizer_lr is None else args.tokenizer_lr
     mgt_lr = args.lr if args.mgt_lr is None else args.mgt_lr
 
@@ -131,8 +138,9 @@ def main():
         short_execute_tokens = max(1, STEPS_PER_PRESS // cfg.actions_per_token)
         short_action_chunks = []
         short_token_chunks = []
-        for _ in range(cfg.horizon // STEPS_PER_PRESS):
-            replanned_short = mgp_short_sample(mgt, obs, refine_steps=2, stochastic=args.stochastic_eval)
+        for press_idx in range(cfg.horizon // STEPS_PER_PRESS):
+            replanning_obs = test_stage_obs[:, press_idx] if test_stage_obs is not None else obs
+            replanned_short = mgp_short_sample(mgt, replanning_obs, refine_steps=2, stochastic=args.stochastic_eval)
             replanned_actions = tokenizer.decode(replanned_short)
             short_action_chunks.append(replanned_actions[:, :STEPS_PER_PRESS])
             short_token_chunks.append(replanned_short[:, :short_execute_tokens])
@@ -160,7 +168,6 @@ def main():
     np.savez_compressed(
         Path(args.outdir) / "predictions.npz",
         experiment_name=np.array(experiment_name),
-        test_targets=test_targets,
         mgp_short_actions=preds["mgp_short"]["actions"],
         mgp_long_actions=preds["mgp_long"]["actions"],
         mgp_short_tokens=preds["mgp_short"]["tokens"],

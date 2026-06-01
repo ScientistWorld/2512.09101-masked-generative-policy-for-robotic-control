@@ -25,3 +25,8 @@
 - Continuation audit confirmed the implementation still contains the paper's scaled MGP computation: VQ action tokenization, conditional masked token modeling, parallel masked sampling, and confidence-based long-horizon token refinement.
 - `eval/` remains artifact-based and independent of `method/`; `python validate.py --compare`, shell syntax checks, and Python compile checks passed.
 - Existing job `02770381-bdd` is sufficient to restore `core_claim`; the pending submit will try to extend coverage to the second non-Markovian button setting.
+
+### [2026-06-01 17:16] - core_claim
+- Fixed audit issues before submission: evaluation now loads fixed targets from benchmark data instead of trusting prediction artifacts, and prediction artifacts no longer include labels.
+- Replaced the placeholder color-change variant with a stateful color-cycle task matching the paper's Button Press Color Change rule.
+- Kept the milestone at `core_claim` until the expanded two-setting job produces fresh `scores.json` entries for both experiments.

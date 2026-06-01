@@ -6,7 +6,13 @@ from pathlib import Path
 
 import numpy as np
 
-from data.button_task import STEPS_PER_PRESS
+from data.button_task import DATASET_VERSION, STEPS_PER_PRESS, save_dataset
+
+
+EXPERIMENT_DATASETS = {
+    "nonmarkovian_button_onoff": ("data/button_onoff.npz", "onoff"),
+    "nonmarkovian_button_color_change": ("data/button_color_change.npz", "color_change"),
+}
 
 
 def press_success(actions: np.ndarray, targets: np.ndarray, tol: float = 0.28) -> float:
@@ -36,10 +42,33 @@ def sequence_token_count(actions: np.ndarray) -> float:
     return float(actions.shape[1] / 4.0)
 
 
+def _needs_refresh(path: Path, experiment: str) -> bool:
+    if not path.exists():
+        return True
+    try:
+        data = np.load(path)
+        version = int(data["dataset_version"]) if "dataset_version" in data.files else 0
+        saved_experiment = str(data["experiment_name"]) if "experiment_name" in data.files else ""
+        return version != DATASET_VERSION or saved_experiment != experiment or "test_targets" not in data.files
+    except Exception:
+        return True
+
+
+def fixed_targets_for_experiment(experiment: str) -> np.ndarray:
+    if experiment not in EXPERIMENT_DATASETS:
+        raise ValueError(f"unknown experiment_name in prediction artifact: {experiment}")
+    dataset_path, variant = EXPERIMENT_DATASETS[experiment]
+    path = Path(dataset_path)
+    if _needs_refresh(path, experiment):
+        save_dataset(str(path), variant=variant)
+    data = np.load(path)
+    return data["test_targets"].astype(np.float32)
+
+
 def evaluate_file(path: Path):
     data = np.load(path)
-    targets = data["test_targets"]
     experiment = str(data["experiment_name"]) if "experiment_name" in data.files else "nonmarkovian_button_onoff"
+    targets = fixed_targets_for_experiment(experiment)
     results = {}
     for key in data.files:
         if not key.endswith("_actions"):

@@ -25,6 +25,7 @@
 - Revised MGP-Short: success_rate 0.0, mean_press_error 1.2816, sequence_tokens 8.0.
 - The reproduced core effect holds after the MGT architecture correction: long-horizon masked refinement succeeds substantially more often than short-horizon replanning on the hidden-progress task.
 - Continuation audit on 2026-06-01 restored `core_claim`: method code implements the scaled MGP algorithm, evaluation reads artifacts independently from `method/`, and lightweight validation checks passed.
+- A follow-up audit found two issues in the pending expansion, both fixed before submission: `eval/` no longer trusts `test_targets` stored in prediction artifacts, and the Color Change procedural task now implements per-button color cycling with targets based on initial colors.
 - Pending job: rerun the method and baselines on both `nonmarkovian_button_onoff` and `nonmarkovian_button_color_change` after the multi-experiment scoring update.
 
 ## Remaining
@@ -39,6 +40,7 @@
 - Job `02770381-bdd` resolved the stale-artifact issue by retraining and rewriting `outputs/mgp/predictions.npz` and `scoring/scores.json`.
 - On 2026-06-01 the scoring keys were split from one aggregate non-Markovian experiment into two explicit experiments. The old score was retained under `nonmarkovian_button_onoff`; `nonmarkovian_button_color_change` will be populated by the next compute job.
 - The previous expanded `action.yaml` did not correspond to a new completed job directory, so this turn leaves the expanded two-setting run as the next submitted job.
+- The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`; the job will run the corrected data generation inside that environment.
 
 ## Deviations from Paper
 
@@ -58,3 +60,4 @@
 
 - The paper evaluates on Meta-World, LIBERO, and custom robot tasks with visual/point-cloud observations. This reproduction uses a procedural non-Markovian button-press task with compact layout observations because the original robotics simulators, demonstrations, and visual encoders are too large to stand up before the first smoke job. The method itself is preserved: action VQ tokenization, conditional masked token modeling, Gumbel parallel sampling, confidence-based re-masking, and long-horizon executed-token refinement.
 - The paper uses larger hyperparameters such as 1024-code tokenizers and 256-dimensional transformers. The final scaled run uses 256 codes, 64-dimensional action codes, and a 160-dimensional transformer hidden size to fit the available budget while preserving the tokenizer-plus-masked-generation computation.
+- The compact Color Change task preserves the paper's stateful rule with four distinct initial colors and the yellow -> red -> green -> blue -> off cycle, but it represents observations as button-state one-hot vectors rather than camera or point-cloud observations.

@@ -39,7 +39,6 @@ def main():
     np.savez_compressed(
         Path(args.outdir) / "predictions.npz",
         experiment_name=np.array(experiment_name),
-        test_targets=targets,
         memoryless_short_actions=memoryless,
         oracle_planner_actions=oracle,
     )

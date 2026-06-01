@@ -6,7 +6,7 @@ Tests whether a policy completes a fixed color-order button sequence when the cu
 - **How to run**: generate prediction artifacts with `scripts/baseline.sh` or `scripts/method.sh`, then run `scripts/evaluate.sh` on those artifacts.
 
 ## Primary: nonmarkovian_button_color_change
-Tests the same hidden-progress capability under the paper's second non-Markovian button-task family, represented here by a different initial-color order.
+Tests the same hidden-progress capability under the paper's second non-Markovian button-task family: buttons start with distinct colors, each press advances that button through the color cycle, and success requires pressing buttons in the order of their initial colors.
 - **Metric**: success_rate (higher is better)
 - **How to run**: generate prediction artifacts with `scripts/baseline.sh` or `scripts/method.sh`, then run `scripts/evaluate.sh` on those artifacts.
 
