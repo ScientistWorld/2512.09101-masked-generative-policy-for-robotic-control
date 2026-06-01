@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "slice": "test",
+    "split_seed": 9173
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "memoryless_short": {
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 1.2803300619125366,
+          "press_accuracy": 0.25,
+          "sequence_tokens": 8.0,
+          "success_rate": 0.0
+        },
+        "mgp_long": {
+          "gripper_timing_error": 0.017389800399541855,
+          "mean_press_error": 0.00823872564183148,
+          "press_accuracy": 1.0,
+          "sequence_tokens": 8.0,
+          "success_rate": 1.0
+        },
+        "mgp_short": {
+          "gripper_timing_error": 0.01696678437292576,
+          "mean_press_error": 1.0188192819268806,
+          "press_accuracy": 0.38671875,
+          "sequence_tokens": 8.0,
+          "success_rate": 0.0
+        },
+        "oracle_planner": {
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "sequence_tokens": 8.0,
+          "success_rate": 1.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "memoryless_short": {
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 1.2803300619125366,
+          "press_accuracy": 0.25,
+          "sequence_tokens": 8.0,
+          "success_rate": 0.0
+        },
+        "mgp_long": {
+          "gripper_timing_error": 0.002733678789809346,
+          "mean_press_error": 0.011444389394455357,
+          "press_accuracy": 1.0,
+          "sequence_tokens": 8.0,
+          "success_rate": 1.0
+        },
+        "mgp_short": {
+          "gripper_timing_error": 0.0031012233812361956,
+          "mean_press_error": 1.2816961274693313,
+          "press_accuracy": 0.25,
+          "sequence_tokens": 8.0,
+          "success_rate": 0.0
+        },
+        "oracle_planner": {
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "sequence_tokens": 8.0,
+          "success_rate": 1.0
+        }
+      },
+      "slice": "test"
+    }
+  }
+}
