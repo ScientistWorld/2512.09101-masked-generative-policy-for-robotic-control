@@ -21,7 +21,7 @@
 
 ## Remaining
 
-- Rerun the corrected method/evaluation once so `scoring/scores.json` reflects the fixed MGP-Short protocol.
+- `scoring/scores.json` now reflects the corrected MGP-Short protocol: the short-horizon closed-loop policy fails on the hidden-progress sequence, while MGP-Long succeeds.
 - Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
 
 ## Issues

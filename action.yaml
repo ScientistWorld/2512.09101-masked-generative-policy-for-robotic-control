@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim
-notes: "Correct validation failure by rerunning with MGP-Short evaluated as a short-horizon closed-loop policy, not a full-horizon plan; expect mgp_short=0.0 and mgp_long=1.0 on the non-Markovian benchmark."
+notes: "Validation fixed: scores now match the paper's non-Markovian contrast with mgp_short=0.0 and mgp_long=1.0, and the non-reference mgp_full_once diagnostic was removed from scores.json."
