@@ -1,5 +1,29 @@
 {
   "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "memoryless_short": {
+          "mean_press_error": 1.2803300619125366,
+          "sequence_tokens": 8.0,
+          "success_rate": 0.0
+        },
+        "mgp_long": {
+          "mean_press_error": 0.008265722883379567,
+          "sequence_tokens": 8.0,
+          "success_rate": 1.0
+        },
+        "mgp_short": {
+          "mean_press_error": 1.015338488428597,
+          "sequence_tokens": 8.0,
+          "success_rate": 0.0
+        },
+        "oracle_planner": {
+          "mean_press_error": 0.0,
+          "sequence_tokens": 8.0,
+          "success_rate": 1.0
+        }
+      }
+    },
     "nonmarkovian_button_onoff": {
       "results": {
         "memoryless_short": {
@@ -8,12 +32,12 @@
           "success_rate": 0.0
         },
         "mgp_long": {
-          "mean_press_error": 0.006750197180906525,
+          "mean_press_error": 0.011434608496870169,
           "sequence_tokens": 8.0,
-          "success_rate": 0.705078125
+          "success_rate": 1.0
         },
         "mgp_short": {
-          "mean_press_error": 1.281604485707021,
+          "mean_press_error": 1.2812812013301027,
           "sequence_tokens": 8.0,
           "success_rate": 0.0
         },
