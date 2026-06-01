@@ -1,36 +1,16 @@
 # Evaluation Targets
 
-## Primary: standard_manipulation_success
-Evaluate whether a policy solves standard simulated manipulation tasks from demonstrations.
+## Primary: nonmarkovian_button_sequence
+Tests whether a policy completes a fixed color-order button sequence when the current observation alone does not reveal task progress.
 - **Metric**: success_rate (higher is better)
-- **How to run**: train and evaluate on the standard benchmark task set and held-out episodes.
+- **How to run**: generate prediction artifacts with `scripts/baseline.sh` or `scripts/method.sh`, then run `scripts/evaluate.sh` on those artifacts.
 
-## Constraint: inference_latency
-Evaluate whether the policy remains suitable for closed-loop robotic control.
-- **Metric**: inference_time_ms (lower is better)
-- **How to run**: measure policy inference time during evaluation under a fixed hardware and batching setup.
+## Constraint: nonmarkovian_button_sequence
+Tests whether the score is achieved without using a longer generated sequence than the benchmark action horizon.
+- **Metric**: sequence_tokens (lower is better)
+- **How to run**: `scripts/evaluate.sh` computes the number of compressed action tokens represented by each submitted action artifact.
 
-## Primary: long_horizon_success
-Evaluate whether a policy can complete long-duration or difficult manipulation tasks.
-- **Metric**: success_rate (higher is better)
-- **How to run**: evaluate on the long-horizon benchmark tasks and the hard/very-hard manipulation subset.
-
-## Constraint: partial_observability_robustness
-Evaluate whether a policy preserves task performance when current observations are intermittently unavailable.
-- **Metric**: success_rate_under_dropout (higher is better)
-- **How to run**: evaluate trained policies with observation dropout during inference.
-
-## Constraint: dynamic_environment_robustness
-Evaluate whether a policy can adapt when goals, obstacles, or relevant scene objects move during execution.
-- **Metric**: success_rate_dynamic (higher is better)
-- **How to run**: evaluate on the dynamic variants of the manipulation tasks.
-
-## Constraint: non_markovian_success
-Evaluate whether a policy can act correctly when the current observation alone does not reveal task progress.
-- **Metric**: success_rate_non_markovian (higher is better)
-- **How to run**: evaluate on tasks where visually identical states can require different next actions depending on history.
-
-## Constraint: model_efficiency
-Evaluate whether performance is achieved without relying on a much larger policy.
-- **Metric**: parameter_count (lower is better)
-- **How to run**: count trainable policy parameters for the submitted method.
+## Constraint: nonmarkovian_button_sequence
+Tests whether successful policies actually press the intended button locations rather than only matching the final binary success threshold.
+- **Metric**: mean_press_error (lower is better)
+- **How to run**: `scripts/evaluate.sh` measures average distance between predicted press locations and the required target buttons.

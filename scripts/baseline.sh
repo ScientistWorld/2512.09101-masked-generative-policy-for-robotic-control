@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+OUTDIR="${1:-outputs/baseline}"
+python -m baseline.memoryless --outdir "$OUTDIR"
+bash scripts/evaluate.sh "$OUTDIR/predictions.npz"

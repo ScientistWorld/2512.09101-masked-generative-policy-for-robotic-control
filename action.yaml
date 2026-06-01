@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Filled placeholder briefing and scoring scaffold from paper/2512.09101.md; no method/eval changes."
+notes: "GPU smoke job for the scaled MGP pipeline: generate procedural data, run baseline, train tokenizer and masked transformer briefly, evaluate artifacts, and validate scores."

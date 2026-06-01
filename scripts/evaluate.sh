@@ -26,5 +26,22 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -eq 0 ]; then
+  INPUTS=(outputs/baseline/predictions.npz outputs/mgp/predictions.npz)
+else
+  INPUTS=("$@")
+fi
+
+EXISTING=()
+for path in "${INPUTS[@]}"; do
+  if [ -e "$path" ]; then
+    EXISTING+=("$path")
+  fi
+done
+
+if [ "${#EXISTING[@]}" -eq 0 ]; then
+  echo "No prediction artifacts found to evaluate." >&2
+  exit 1
+fi
+
+python -m eval.evaluate_button_task --inputs "${EXISTING[@]}" --output scoring/scores.json

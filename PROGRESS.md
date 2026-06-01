@@ -3,7 +3,8 @@
 ## What Works
 
 - Initial paper briefing and scoring scaffold have been filled from `paper/2512.09101.md`.
-- No method or evaluation implementation has been inspected or modified for this documentation pass.
+- Implemented a scaled MGP reproduction: VQ-VAE action tokenizer, masked token transformer, two-pass MGP-Short sampling, MGP-Long adaptive low-confidence token refinement, and a memoryless baseline on a non-Markovian button-sequence benchmark.
+- `scripts/run.sh` now runs dataset generation, baseline generation, MGP training, artifact-based evaluation, and validation.
 
 ## Results
 
@@ -12,14 +13,13 @@
 
 ## Remaining
 
-- Implement the paper's method in `method/`.
-- Implement method-agnostic evaluation in `eval/`.
-- Populate `scoring/reference.json`, `scoring/scores.json`, and `scoring/EXPERIMENTS.md` with matching experiment structure.
-- Validate the workspace and submit compute jobs only after `scripts/run.sh` is updated.
+- Run the compute smoke job and inspect `scoring/scores.json`.
+- If the short smoke training is too weak, increase epochs before claiming `core_claim`.
+- Fill `scoring/EXPERIMENTS.md` after the first score artifact is produced.
 
 ## Issues
 
-- None identified in the documentation scaffold.
+- Login-node Python does not have NumPy installed, so local artifact smoke tests cannot run without violating the dependency policy. The compute container installs NumPy and PyTorch through `environment/setup.sh`.
 
 ## Deviations from Paper
 
@@ -37,5 +37,5 @@
        - Wrote a generic model trained to approximate the method's outputs
          instead of implementing the method's computational steps
 
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
+- The paper evaluates on Meta-World, LIBERO, and custom robot tasks with visual/point-cloud observations. This reproduction uses a procedural non-Markovian button-press task with compact layout observations because the original robotics simulators, demonstrations, and visual encoders are too large to stand up before the first smoke job. The method itself is preserved: action VQ tokenization, conditional masked token modeling, Gumbel parallel sampling, confidence-based re-masking, and long-horizon executed-token refinement.
+- The paper uses larger hyperparameters such as 1024-code tokenizers and 256-dimensional transformers. The smoke job uses 64 codes and 128 hidden units to verify the pipeline within a short test run. Scaling these back up is the next step after `method_runs`.

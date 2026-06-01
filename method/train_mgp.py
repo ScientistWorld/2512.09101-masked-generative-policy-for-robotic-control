@@ -1,0 +1,121 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader, TensorDataset
+import torch.nn.functional as F
+
+from data.button_task import save_dataset
+from method.mgp_model import (
+    ActionTokenizer,
+    MGPConfig,
+    MaskedGenerativeTransformer,
+    corrupt_tokens,
+    mgp_long_refine,
+    mgp_short_sample,
+)
+
+
+def parse_args():
+    p = argparse.ArgumentParser()
+    p.add_argument("--dataset", default="data/button_task.npz")
+    p.add_argument("--outdir", default="outputs/mgp")
+    p.add_argument("--tokenizer-epochs", type=int, default=80)
+    p.add_argument("--mgt-epochs", type=int, default=100)
+    p.add_argument("--batch-size", type=int, default=128)
+    p.add_argument("--lr", type=float, default=2e-3)
+    p.add_argument("--seed", type=int, default=11)
+    return p.parse_args()
+
+
+def main():
+    args = parse_args()
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    Path(args.outdir).mkdir(parents=True, exist_ok=True)
+    Path("data").mkdir(exist_ok=True)
+    if not Path(args.dataset).exists():
+        save_dataset(args.dataset)
+    data = np.load(args.dataset)
+    train_actions = torch.tensor(data["train_actions"], dtype=torch.float32)
+    train_obs = torch.tensor(data["train_obs"], dtype=torch.float32)
+    test_obs = torch.tensor(data["test_obs"], dtype=torch.float32)
+    test_targets = data["test_targets"].astype(np.float32)
+    cfg = MGPConfig()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    tokenizer = ActionTokenizer(cfg).to(device)
+    loader = DataLoader(TensorDataset(train_actions), batch_size=args.batch_size, shuffle=True)
+    opt = torch.optim.AdamW(tokenizer.parameters(), lr=args.lr, weight_decay=1e-6)
+    for epoch in range(args.tokenizer_epochs):
+        tokenizer.train()
+        for (actions,) in loader:
+            actions = actions.to(device)
+            recon, z, q, _ = tokenizer(actions)
+            recon_loss = F.l1_loss(recon, actions)
+            commit = F.mse_loss(z, q.detach())
+            codebook = F.mse_loss(q, z.detach())
+            loss = recon_loss + 0.02 * commit + codebook
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+
+    tokenizer.eval()
+    with torch.no_grad():
+        all_tokens = []
+        for (actions,) in DataLoader(TensorDataset(train_actions), batch_size=args.batch_size):
+            all_tokens.append(tokenizer.encode(actions.to(device)).cpu())
+        train_tokens = torch.cat(all_tokens, dim=0)
+
+    mgt = MaskedGenerativeTransformer(cfg).to(device)
+    mgt_loader = DataLoader(TensorDataset(train_obs, train_tokens), batch_size=args.batch_size, shuffle=True)
+    opt = torch.optim.AdamW(mgt.parameters(), lr=args.lr, weight_decay=1e-6)
+    for epoch in range(args.mgt_epochs):
+        mgt.train()
+        for obs, tokens in mgt_loader:
+            obs = obs.to(device)
+            tokens = tokens.to(device)
+            noisy = corrupt_tokens(tokens, cfg.mask_id, cfg.num_codes)
+            logits = mgt(noisy, obs)
+            loss = F.cross_entropy(logits.reshape(-1, cfg.num_codes), tokens.reshape(-1))
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+
+    mgt.eval()
+    tokenizer.eval()
+    preds = {}
+    with torch.no_grad():
+        obs = test_obs.to(device)
+        short_tokens = mgp_short_sample(mgt, obs, refine_steps=2)
+        long_tokens = mgp_long_refine(mgt, obs, execute_tokens=1, mask_ratio=0.7, refine_steps=1)
+        full_once_tokens = mgp_short_sample(mgt, obs, refine_steps=1)
+        for name, toks in [
+            ("mgp_short", short_tokens),
+            ("mgp_long", long_tokens),
+            ("mgp_full_once", full_once_tokens),
+        ]:
+            actions = tokenizer.decode(toks).cpu().numpy().astype(np.float32)
+            preds[name] = {"actions": actions, "tokens": toks.cpu().numpy().astype(np.int64)}
+
+    np.savez_compressed(
+        Path(args.outdir) / "predictions.npz",
+        test_targets=test_targets,
+        mgp_short_actions=preds["mgp_short"]["actions"],
+        mgp_long_actions=preds["mgp_long"]["actions"],
+        mgp_full_once_actions=preds["mgp_full_once"]["actions"],
+        mgp_short_tokens=preds["mgp_short"]["tokens"],
+        mgp_long_tokens=preds["mgp_long"]["tokens"],
+        mgp_full_once_tokens=preds["mgp_full_once"]["tokens"],
+    )
+    torch.save({"cfg": cfg.__dict__, "tokenizer": tokenizer.state_dict(), "mgt": mgt.state_dict()}, Path(args.outdir) / "model.pt")
+    with open(Path(args.outdir) / "run_summary.json", "w") as f:
+        json.dump({"dataset": args.dataset, "tokenizer_epochs": args.tokenizer_epochs, "mgt_epochs": args.mgt_epochs}, f, indent=2)
+
+
+if __name__ == "__main__":
+    main()
