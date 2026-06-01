@@ -33,4 +33,4 @@ if [ -e scoring/scores_train.json ]; then
   EXPECTED_ARGS=(--expected-scores scoring/scores_train.json)
 fi
 
-python eval/test/evaluate.py --inputs "${EXISTING[@]}" --output scoring/scores_test.json "${EXPECTED_ARGS[@]}"
+python -m eval.test.evaluate --inputs "${EXISTING[@]}" --output scoring/scores_test.json "${EXPECTED_ARGS[@]}"

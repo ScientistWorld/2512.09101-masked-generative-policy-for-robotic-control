@@ -28,4 +28,4 @@ if [ "${#EXISTING[@]}" -eq 0 ]; then
   exit 1
 fi
 
-python eval/train/evaluate.py --inputs "${EXISTING[@]}" --output scoring/scores_train.json
+python -m eval.train.evaluate --inputs "${EXISTING[@]}" --output scoring/scores_train.json
