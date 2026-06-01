@@ -20,3 +20,8 @@
 ### [2026-06-01 17:45] - core_claim
 - Added a second compact non-Markovian button setting corresponding to the paper's Button Press Color Change task family.
 - Updated scripts and scoring so the next job evaluates both non-Markovian settings from prediction artifacts.
+
+### [2026-06-01 17:11] - core_claim
+- Continuation audit confirmed the implementation still contains the paper's scaled MGP computation: VQ action tokenization, conditional masked token modeling, parallel masked sampling, and confidence-based long-horizon token refinement.
+- `eval/` remains artifact-based and independent of `method/`; `python validate.py --compare`, shell syntax checks, and Python compile checks passed.
+- Existing job `02770381-bdd` is sufficient to restore `core_claim`; the pending submit will try to extend coverage to the second non-Markovian button setting.

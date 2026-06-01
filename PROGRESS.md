@@ -24,6 +24,7 @@
 - Revised MGP-Long: success_rate 0.7051, mean_press_error 0.0068, sequence_tokens 8.0.
 - Revised MGP-Short: success_rate 0.0, mean_press_error 1.2816, sequence_tokens 8.0.
 - The reproduced core effect holds after the MGT architecture correction: long-horizon masked refinement succeeds substantially more often than short-horizon replanning on the hidden-progress task.
+- Continuation audit on 2026-06-01 restored `core_claim`: method code implements the scaled MGP algorithm, evaluation reads artifacts independently from `method/`, and lightweight validation checks passed.
 - Pending job: rerun the method and baselines on both `nonmarkovian_button_onoff` and `nonmarkovian_button_color_change` after the multi-experiment scoring update.
 
 ## Remaining
@@ -37,6 +38,7 @@
 - Continuation audit on 2026-06-01 found the implementation and evaluation structure sound, but no completed job artifact after the cross-attention MGT update. Existing `scoring/scores.json` is therefore treated as stale until the submitted job retrains and rewrites outputs.
 - Job `02770381-bdd` resolved the stale-artifact issue by retraining and rewriting `outputs/mgp/predictions.npz` and `scoring/scores.json`.
 - On 2026-06-01 the scoring keys were split from one aggregate non-Markovian experiment into two explicit experiments. The old score was retained under `nonmarkovian_button_onoff`; `nonmarkovian_button_color_change` will be populated by the next compute job.
+- The previous expanded `action.yaml` did not correspond to a new completed job directory, so this turn leaves the expanded two-setting run as the next submitted job.
 
 ## Deviations from Paper
 

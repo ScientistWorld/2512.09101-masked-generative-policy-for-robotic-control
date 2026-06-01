@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run expanded two-setting non-Markovian MGP reproduction: regenerate on/off and color-change compact button tasks, train MGP-Long/MGP-Short for each, evaluate combined artifacts, and validate scores. Expected to upgrade to core_claim_plus if MGP-Long beats memoryless and MGP-Short on both settings."
+notes: "Continuation audit restored core_claim from completed job 02770381-bdd. Run the expanded two-setting non-Markovian MGP reproduction now: regenerate on/off and color-change compact button tasks, train MGP-Long/MGP-Short for each, evaluate combined artifacts, and validate scores. Expected to upgrade to core_claim_plus if MGP-Long beats memoryless and MGP-Short on both settings."
