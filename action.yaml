@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Continuation audit restored core_claim from completed job 02770381-bdd and fixed evaluator-label leakage plus the Color Change task definition. Run the expanded two-setting non-Markovian MGP reproduction now: regenerate on/off and stateful color-change compact button tasks, train MGP-Long/MGP-Short for each, evaluate combined artifacts, and validate scores. Expected to upgrade to core_claim_plus if MGP-Long beats memoryless and MGP-Short on both settings."
+action: done
+milestone: core_claim_plus
+notes: "Job 48fc9f7e-807 reproduced the core non-Markovian claim on both compact button settings: MGP-Long reached 1.0 success on On/Off and Color Change while MGP-Short and memoryless stayed at 0.0. Evaluation is artifact-based with fixed data targets, scripts and environment are packaged, and validate.py --compare passes."

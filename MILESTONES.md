@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -30,3 +30,8 @@
 - Fixed audit issues before submission: evaluation now loads fixed targets from benchmark data instead of trusting prediction artifacts, and prediction artifacts no longer include labels.
 - Replaced the placeholder color-change variant with a stateful color-cycle task matching the paper's Button Press Color Change rule.
 - Kept the milestone at `core_claim` until the expanded two-setting job produces fresh `scores.json` entries for both experiments.
+
+### [2026-06-01 17:21] - core_claim_plus
+- Compute job `48fc9f7e-807` completed successfully and passed `python validate.py --compare`.
+- Reproduced the non-Markovian Button Press On/Off pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+- Reproduced the non-Markovian Button Press Color Change pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.

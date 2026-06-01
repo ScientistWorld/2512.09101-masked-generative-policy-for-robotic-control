@@ -26,12 +26,15 @@
 - The reproduced core effect holds after the MGT architecture correction: long-horizon masked refinement succeeds substantially more often than short-horizon replanning on the hidden-progress task.
 - Continuation audit on 2026-06-01 restored `core_claim`: method code implements the scaled MGP algorithm, evaluation reads artifacts independently from `method/`, and lightweight validation checks passed.
 - A follow-up audit found two issues in the pending expansion, both fixed before submission: `eval/` no longer trusts `test_targets` stored in prediction artifacts, and the Color Change procedural task now implements per-button color cycling with targets based on initial colors.
-- Pending job: rerun the method and baselines on both `nonmarkovian_button_onoff` and `nonmarkovian_button_color_change` after the multi-experiment scoring update.
+- Expanded compute job `48fc9f7e-807` completed with exit code 0 and passed `validate.py --compare`.
+- Final non-Markovian Button Press On/Off scores: `mgp_long` success_rate 1.0, mean_press_error 0.0114; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
+- Final non-Markovian Button Press Color Change scores: `mgp_long` success_rate 1.0, mean_press_error 0.0083; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
+- The reproduction has reached `core_claim_plus`: the paper's long-horizon non-Markovian claim holds on two compact task variants adapted from Table 5.
 
 ## Remaining
 
-- `scoring/scores.json` currently reflects the corrected MGP-Short protocol for the on/off setting: the short-horizon closed-loop policy fails on the hidden-progress sequence, while MGP-Long succeeds. The next submitted job will regenerate it with both non-Markovian settings.
 - Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
+- Further milestone progress would require standing up substantially larger robotics simulators/datasets or new compact substitutes for the robustness and ablation sections.
 
 ## Issues
 
@@ -41,6 +44,7 @@
 - On 2026-06-01 the scoring keys were split from one aggregate non-Markovian experiment into two explicit experiments. The old score was retained under `nonmarkovian_button_onoff`; `nonmarkovian_button_color_change` will be populated by the next compute job.
 - The previous expanded `action.yaml` did not correspond to a new completed job directory, so this turn leaves the expanded two-setting run as the next submitted job.
 - The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`; the job will run the corrected data generation inside that environment.
+- Job `48fc9f7e-807` resolved the two-experiment scoring gap and produced complete scores for every experiment listed in `scoring/TARGETS.md`.
 
 ## Deviations from Paper
 
