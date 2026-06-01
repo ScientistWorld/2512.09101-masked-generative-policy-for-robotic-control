@@ -3,8 +3,21 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash scripts/evaluate.sh \
+  outputs/baseline_onoff/predictions.npz \
+  outputs/baseline_color_change/predictions.npz \
+  outputs/mgp_onoff/predictions.npz \
+  outputs/mgp_color_change/predictions.npz
+
+ARTIFACTS=(
+  outputs/baseline_onoff/predictions.npz
+  outputs/baseline_color_change/predictions.npz
+  outputs/mgp_onoff/predictions.npz
+  outputs/mgp_color_change/predictions.npz
+)
+
+bash scripts/evaluate_train.sh "${ARTIFACTS[@]}"
+bash scripts/evaluate_test.sh "${ARTIFACTS[@]}"
 
 python - <<'PY'
 import json
@@ -31,3 +44,5 @@ for exp in sorted(train_exps):
 
 print("train/test score files passed structural checks")
 PY
+
+python validate.py --compare

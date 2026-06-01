@@ -30,6 +30,7 @@
 - Final non-Markovian Button Press On/Off scores: `mgp_long` success_rate 1.0, mean_press_error 0.0114; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
 - Final non-Markovian Button Press Color Change scores: `mgp_long` success_rate 1.0, mean_press_error 0.0083; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
 - The reproduction has reached `core_claim_plus`: the paper's long-horizon non-Markovian claim holds on two compact task variants adapted from Table 5.
+- Packaging audit added missing artifact-derived constraint metrics (`press_accuracy` and `gripper_timing_error`) to the default evaluator and aligned `reference.json` primary metrics with the target success-rate claim. A CPU test job is being submitted to refresh `scoring/scores.json` inside the container because bare login-node Python lacks NumPy.
 
 ## Remaining
 
@@ -45,6 +46,7 @@
 - The previous expanded `action.yaml` did not correspond to a new completed job directory, so this turn leaves the expanded two-setting run as the next submitted job.
 - The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`; the job will run the corrected data generation inside that environment.
 - Job `48fc9f7e-807` resolved the two-experiment scoring gap and produced complete scores for every experiment listed in `scoring/TARGETS.md`.
+- Current local score files were produced before the added constraint metrics, so they will be refreshed by the next CPU evaluation job.
 
 ## Deviations from Paper
 

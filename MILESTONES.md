@@ -35,3 +35,7 @@
 - Compute job `48fc9f7e-807` completed successfully and passed `python validate.py --compare`.
 - Reproduced the non-Markovian Button Press On/Off pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
 - Reproduced the non-Markovian Button Press Color Change pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+
+### [2026-06-01 17:55] - core_claim_plus
+- Packaging audit found that the default evaluator omitted two declared constraint metrics from `scores.json`.
+- Added artifact-derived `press_accuracy` and `gripper_timing_error` metrics and submitted a CPU refresh job to regenerate score files inside the container.

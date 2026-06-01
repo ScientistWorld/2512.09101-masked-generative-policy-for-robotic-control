@@ -16,17 +16,34 @@ EXPERIMENT_DATASETS = {
 
 
 def press_success(actions: np.ndarray, targets: np.ndarray, tol: float = 0.28) -> float:
-    successes = []
+    distances = press_distances(actions, targets)
+    return float(np.mean(np.all(distances <= tol, axis=1)))
+
+
+def press_distances(actions: np.ndarray, targets: np.ndarray) -> np.ndarray:
+    distances = []
     for ep_actions, ep_targets in zip(actions, targets):
-        ok = True
+        ep_distances = []
         for i, target in enumerate(ep_targets):
             segment = ep_actions[i * STEPS_PER_PRESS : (i + 1) * STEPS_PER_PRESS]
             press_xy = segment[-2:, :2].mean(axis=0)
-            if float(np.linalg.norm(press_xy - target)) > tol:
-                ok = False
-                break
-        successes.append(ok)
-    return float(np.mean(successes))
+            ep_distances.append(float(np.linalg.norm(press_xy - target)))
+        distances.append(ep_distances)
+    return np.asarray(distances, dtype=np.float64)
+
+
+def press_accuracy(actions: np.ndarray, targets: np.ndarray, tol: float = 0.28) -> float:
+    distances = press_distances(actions, targets)
+    return float(np.mean(distances <= tol))
+
+
+def gripper_timing_error(actions: np.ndarray) -> float:
+    expected = np.zeros(actions.shape[:2], dtype=np.float32)
+    for i in range(actions.shape[1] // STEPS_PER_PRESS):
+        start = i * STEPS_PER_PRESS + STEPS_PER_PRESS - 2
+        stop = (i + 1) * STEPS_PER_PRESS
+        expected[:, start:stop] = 1.0
+    return float(np.mean(np.abs(actions[:, :, 2] - expected)))
 
 
 def mean_final_error(actions: np.ndarray, targets: np.ndarray) -> float:
@@ -77,7 +94,9 @@ def evaluate_file(path: Path):
         actions = data[key]
         results[method] = {
             "success_rate": press_success(actions, targets),
+            "press_accuracy": press_accuracy(actions, targets),
             "mean_press_error": mean_final_error(actions, targets),
+            "gripper_timing_error": gripper_timing_error(actions),
             "sequence_tokens": sequence_token_count(actions),
         }
     return experiment, results
