@@ -15,16 +15,16 @@
         },
         "mgp_long": {
           "action_horizon_units": 8.0,
-          "gripper_timing_error": 0.017389800399541855,
-          "mean_press_error": 0.00823872564183148,
+          "gripper_timing_error": 0.0013808771036565304,
+          "mean_press_error": 0.008405068002730332,
           "press_accuracy": 1.0,
           "success_rate": 1.0
         },
         "mgp_short": {
           "action_horizon_units": 8.0,
-          "gripper_timing_error": 0.01696678437292576,
-          "mean_press_error": 1.0188192819268806,
-          "press_accuracy": 0.38671875,
+          "gripper_timing_error": 0.0013512390432879329,
+          "mean_press_error": 1.2835261449672544,
+          "press_accuracy": 0.25,
           "success_rate": 0.0
         },
         "oracle_planner": {
@@ -48,15 +48,15 @@
         },
         "mgp_long": {
           "action_horizon_units": 8.0,
-          "gripper_timing_error": 0.002733678789809346,
-          "mean_press_error": 0.011444389394455357,
+          "gripper_timing_error": 0.0017521618865430355,
+          "mean_press_error": 0.006331303414299327,
           "press_accuracy": 1.0,
           "success_rate": 1.0
         },
         "mgp_short": {
           "action_horizon_units": 8.0,
-          "gripper_timing_error": 0.0031012233812361956,
-          "mean_press_error": 1.2816961274693313,
+          "gripper_timing_error": 0.001869154628366232,
+          "mean_press_error": 1.2846794579932066,
           "press_accuracy": 0.25,
           "success_rate": 0.0
         },
