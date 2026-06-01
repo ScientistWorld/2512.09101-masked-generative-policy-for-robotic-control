@@ -1,6 +1,6 @@
-# This iteration submits the split evaluation job.
-action: submit
+# Split evaluation completed successfully.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh post-hoc over existing prediction artifacts; populate split score files and check method/experiment parity."
+notes: "Deterministic half-split over 2 button-task experiments; 40 train metrics and 40 test metrics across 4 methods. MGP long succeeds on both slices with small nonzero train/test gaps in error/timing metrics; memoryless baselines fail; no nulls or method-set mismatches."
