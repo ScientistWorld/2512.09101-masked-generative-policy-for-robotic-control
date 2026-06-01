@@ -18,7 +18,7 @@ class MGPConfig:
     num_codes: int = 64
     hidden_dim: int = 128
     num_heads: int = 4
-    num_layers: int = 3
+    num_layers: int = 4
 
     @property
     def num_tokens(self) -> int:
@@ -47,6 +47,9 @@ class ActionTokenizer(nn.Module):
             nn.Conv1d(cfg.hidden_dim, cfg.code_dim, 1),
         )
         self.codebook = nn.Embedding(cfg.num_codes, cfg.code_dim)
+        self.codebook.weight.requires_grad_(False)
+        self.register_buffer("ema_count", torch.zeros(cfg.num_codes))
+        self.register_buffer("ema_weight", self.codebook.weight.detach().clone())
         self.decoder = nn.Sequential(
             nn.ConvTranspose1d(cfg.code_dim, cfg.hidden_dim, cfg.actions_per_token, stride=cfg.actions_per_token),
             nn.ReLU(),
@@ -68,9 +71,35 @@ class ActionTokenizer(nn.Module):
         q = self.codebook(idx)
         return q, idx
 
+    @torch.no_grad()
+    def update_codebook_ema(self, z: torch.Tensor, idx: torch.Tensor, decay: float = 0.99, eps: float = 1e-5) -> None:
+        flat_z = z.detach().reshape(-1, self.cfg.code_dim)
+        flat_idx = idx.detach().reshape(-1)
+        counts = torch.bincount(flat_idx, minlength=self.cfg.num_codes).to(flat_z.dtype)
+        sums = torch.zeros_like(self.ema_weight)
+        sums.index_add_(0, flat_idx, flat_z)
+
+        self.ema_count.mul_(decay).add_(counts, alpha=1.0 - decay)
+        self.ema_weight.mul_(decay).add_(sums, alpha=1.0 - decay)
+
+        used = self.ema_count > eps
+        updated = self.codebook.weight.detach().clone()
+        updated[used] = self.ema_weight[used] / self.ema_count[used].unsqueeze(1).clamp_min(eps)
+
+        inactive = ~used
+        if inactive.any() and flat_z.numel() > 0:
+            replacement = flat_z[torch.randint(flat_z.shape[0], (int(inactive.sum().item()),), device=flat_z.device)]
+            updated[inactive] = replacement
+            self.ema_weight[inactive] = replacement
+            self.ema_count[inactive] = 1.0
+
+        self.codebook.weight.copy_(updated)
+
     def forward(self, actions: torch.Tensor):
         z = self.encode_latents(actions)
         q, idx = self.quantize(z)
+        if self.training:
+            self.update_codebook_ema(z, idx)
         q_st = z + (q - z).detach()
         recon = self.decoder(q_st.transpose(1, 2)).transpose(1, 2)
         return recon, z, q, idx
@@ -196,7 +225,9 @@ def mgp_short_sample(
 def mgp_long_refine(
     model: MaskedGenerativeTransformer,
     obs: torch.Tensor,
+    obs_sequence: torch.Tensor | None = None,
     execute_tokens: int = 1,
+    actions_per_stage: int | None = None,
     mask_ratio: float = 0.7,
     refine_steps: int = 1,
     stochastic: bool = True,
@@ -209,8 +240,17 @@ def mgp_long_refine(
         if next_executed >= cfg.num_tokens:
             break
         executed = next_executed
+        current_obs = obs
+        if obs_sequence is not None:
+            if actions_per_stage is None:
+                actions_per_stage = cfg.actions_per_token
+            stage_idx = min(
+                obs_sequence.shape[1] - 1,
+                (executed * cfg.actions_per_token) // actions_per_stage,
+            )
+            current_obs = obs_sequence[:, stage_idx]
         for _ in range(refine_steps):
-            logits = model(tokens, obs)
+            logits = model(tokens, current_obs)
             probs = logits.softmax(-1)
             token_probs = probs.gather(-1, tokens.clamp(0, cfg.num_codes - 1).unsqueeze(-1)).squeeze(-1)
             remaining = torch.arange(executed, cfg.num_tokens, device=obs.device)
@@ -218,7 +258,7 @@ def mgp_long_refine(
             local_low = token_probs[:, executed:].topk(remask_count, largest=False).indices + executed
             refined = tokens.clone()
             refined.scatter_(1, local_low, cfg.mask_id)
-            new_logits = model(refined, obs)
+            new_logits = model(refined, current_obs)
             new_tokens = gumbel_sample(new_logits) if stochastic else greedy_sample(new_logits)
             tokens.scatter_(1, local_low, new_tokens.gather(1, local_low))
     return tokens

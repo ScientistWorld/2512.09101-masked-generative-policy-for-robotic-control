@@ -80,8 +80,7 @@ def main():
             recon, z, q, _ = tokenizer(actions)
             recon_loss = F.l1_loss(recon, actions)
             commit = F.mse_loss(z, q.detach())
-            codebook = F.mse_loss(q, z.detach())
-            loss = recon_loss + 0.02 * commit + codebook
+            loss = recon_loss + 0.02 * commit
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
@@ -104,7 +103,13 @@ def main():
         train_tokens = torch.cat(all_tokens, dim=0)
 
     mgt = MaskedGenerativeTransformer(cfg).to(device)
-    mgt_loader = DataLoader(TensorDataset(train_obs, train_tokens), batch_size=args.batch_size, shuffle=True)
+    mgt_obs = train_obs
+    mgt_tokens = train_tokens
+    if "train_stage_obs" in data.files:
+        stage_obs = torch.tensor(data["train_stage_obs"], dtype=torch.float32)
+        mgt_obs = torch.cat([mgt_obs, stage_obs.reshape(-1, stage_obs.shape[-1])], dim=0)
+        mgt_tokens = torch.cat([mgt_tokens, train_tokens.repeat_interleave(stage_obs.shape[1], dim=0)], dim=0)
+    mgt_loader = DataLoader(TensorDataset(mgt_obs, mgt_tokens), batch_size=args.batch_size, shuffle=True)
     opt = torch.optim.AdamW(mgt.parameters(), lr=mgt_lr, weight_decay=1e-6)
     for epoch in range(args.mgt_epochs):
         mgt.train()
@@ -150,7 +155,9 @@ def main():
         long_tokens = mgp_long_refine(
             mgt,
             obs,
+            obs_sequence=test_stage_obs,
             execute_tokens=1,
+            actions_per_stage=STEPS_PER_PRESS,
             mask_ratio=0.7,
             refine_steps=2,
             stochastic=args.stochastic_eval,

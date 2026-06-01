@@ -44,3 +44,8 @@
 - Final verification repaired the scoring contract: score files now include the added constraint metrics, the action-horizon metric is method-neutral, and `mean_press_error` is the primary ranking metric for train/test discrimination.
 - `python validate.py --compare` and Python compile checks pass after the scoring and documentation cleanup.
 - The workspace is ready as a compact synthetic MGP research gym, with the limitation that full robotics benchmarks remain unreproduced.
+
+### [2026-06-01 18:20] - core_claim_plus
+- Tightened the method implementation before final sign-off: EMA action-token codebook updates with inactive-code reset, 2 cross-attention plus 2 self-attention MGT structure, and updated-observation conditioning during MGP-Long refinement.
+- Restored `scripts/run.sh` to run download, baselines, MGP training, artifact evaluation, train/test scoring, and validation end-to-end.
+- Submitting a refresh job so scores come from the strengthened implementation rather than stale artifacts.

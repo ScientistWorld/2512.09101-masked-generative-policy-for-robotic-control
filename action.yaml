@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; scoring/docs cleaned up and the compact MGP gym is ready with synthetic-data limitation."
+notes: "Refresh end-to-end run after paper-fidelity patch: EMA tokenizer codebook, 2+2 MGT layers, updated-observation MGP-Long refinement, and self-contained run.sh."

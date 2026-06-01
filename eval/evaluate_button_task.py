@@ -92,6 +92,14 @@ def evaluate_file(path: Path):
             continue
         method = key[: -len("_actions")]
         actions = data[key]
+        if actions.shape[0] != targets.shape[0]:
+            raise ValueError(
+                f"{path}:{key} has {actions.shape[0]} episodes, expected {targets.shape[0]} benchmark episodes"
+            )
+        if actions.ndim != 3 or actions.shape[2] < 3:
+            raise ValueError(f"{path}:{key} must have shape [episodes, steps, action_dim>=3]")
+        if actions.shape[1] % STEPS_PER_PRESS != 0:
+            raise ValueError(f"{path}:{key} step count must be divisible by STEPS_PER_PRESS={STEPS_PER_PRESS}")
         results[method] = {
             "success_rate": press_success(actions, targets),
             "press_accuracy": press_accuracy(actions, targets),

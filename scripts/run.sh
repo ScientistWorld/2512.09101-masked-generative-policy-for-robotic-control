@@ -3,6 +3,10 @@ set -euo pipefail
 
 cd /home/user
 
+bash scripts/download.sh
+bash scripts/baseline.sh
+bash scripts/method.sh
+
 bash scripts/evaluate.sh \
   outputs/baseline_onoff/predictions.npz \
   outputs/baseline_color_change/predictions.npz \

@@ -31,6 +31,7 @@
 - Final non-Markovian Button Press Color Change scores: `mgp_long` success_rate 1.0, mean_press_error 0.0083; `mgp_short` success_rate 0.0; `memoryless_short` success_rate 0.0; `oracle_planner` success_rate 1.0.
 - The reproduction has reached `core_claim_plus`: the paper's long-horizon non-Markovian claim holds on two compact task variants adapted from Table 5.
 - Final verification added missing artifact-derived constraint metrics (`press_accuracy`, `gripper_timing_error`, and `action_horizon_units`) to the default evaluator, renamed the horizon metric to be method-neutral, and set `mean_press_error` as the primary ranking metric because binary success saturates on the compact benchmark.
+- Paper-fidelity patch prepared for the next compute job: the tokenizer now uses EMA codebook updates with inactive-code resets, the MGT default is 2 cross-attention plus 2 self-attention layers, MGP-Long can condition posterior-confidence refinement on updated per-stage observations, and `scripts/run.sh` now retrains baselines and MGP end-to-end before evaluation.
 
 ## Remaining
 
@@ -47,6 +48,7 @@
 - The bare login-node Python still lacks NumPy, so local data-generation smoke tests cannot execute here. The compute container installs NumPy through `environment/setup.sh`, and the small generated benchmark datasets are now tracked under `data/` so fresh clones can evaluate immediately.
 - Job `48fc9f7e-807` resolved the two-experiment scoring gap and produced complete scores for every experiment listed in `scoring/TARGETS.md`.
 - Final verification recomputed `scoring/scores.json` from the evaluated train/test slices after adding constraint metrics; `python validate.py --compare` passes.
+- The current `scoring/scores.json` was produced before the EMA tokenizer and updated-observation ATR patch. The next submitted job will retrain and refresh all prediction artifacts and score files.
 
 ## Deviations from Paper
 
