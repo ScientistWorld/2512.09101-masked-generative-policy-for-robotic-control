@@ -29,6 +29,7 @@
 ## Issues
 
 - Login-node Python does not have NumPy installed, so local artifact smoke tests cannot run without violating the dependency policy. The compute container installs NumPy and PyTorch through `environment/setup.sh`.
+- Continuation audit on 2026-06-01 found the implementation and evaluation structure sound, but no completed job artifact after the cross-attention MGT update. Existing `scoring/scores.json` is therefore treated as stale until the submitted job retrains and rewrites outputs.
 
 ## Deviations from Paper
 
