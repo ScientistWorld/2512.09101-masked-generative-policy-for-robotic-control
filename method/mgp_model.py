@@ -127,20 +127,30 @@ def corrupt_tokens(tokens: torch.Tensor, mask_id: int, num_codes: int, min_mask:
 
 
 @torch.no_grad()
-def gumbel_sample(logits: torch.Tensor, temperature: float = 0.7) -> torch.Tensor:
+def gumbel_sample(logits: torch.Tensor, temperature: float = 0.1) -> torch.Tensor:
     u = torch.rand_like(logits).clamp_(1e-6, 1.0 - 1e-6)
     g = -torch.log(-torch.log(u))
     return ((logits / max(temperature, 1e-6)) + g).argmax(dim=-1)
 
 
 @torch.no_grad()
-def mgp_short_sample(model: MaskedGenerativeTransformer, obs: torch.Tensor, refine_steps: int = 2) -> torch.Tensor:
+def greedy_sample(logits: torch.Tensor) -> torch.Tensor:
+    return logits.argmax(dim=-1)
+
+
+@torch.no_grad()
+def mgp_short_sample(
+    model: MaskedGenerativeTransformer,
+    obs: torch.Tensor,
+    refine_steps: int = 2,
+    stochastic: bool = True,
+) -> torch.Tensor:
     cfg = model.cfg
     tokens = torch.full((obs.shape[0], cfg.num_tokens), cfg.mask_id, dtype=torch.long, device=obs.device)
     for step in range(refine_steps):
         logits = model(tokens, obs)
         probs = logits.softmax(-1)
-        sampled = gumbel_sample(logits)
+        sampled = gumbel_sample(logits) if stochastic else greedy_sample(logits)
         conf = probs.gather(-1, sampled.unsqueeze(-1)).squeeze(-1)
         tokens = sampled
         if step < refine_steps - 1:
@@ -157,9 +167,10 @@ def mgp_long_refine(
     execute_tokens: int = 1,
     mask_ratio: float = 0.7,
     refine_steps: int = 1,
+    stochastic: bool = True,
 ) -> torch.Tensor:
     cfg = model.cfg
-    tokens = mgp_short_sample(model, obs, refine_steps=2)
+    tokens = mgp_short_sample(model, obs, refine_steps=2, stochastic=stochastic)
     executed = 0
     while executed < cfg.num_tokens:
         next_executed = min(cfg.num_tokens, executed + execute_tokens)
@@ -176,6 +187,6 @@ def mgp_long_refine(
             refined = tokens.clone()
             refined.scatter_(1, local_low, cfg.mask_id)
             new_logits = model(refined, obs)
-            new_tokens = gumbel_sample(new_logits)
+            new_tokens = gumbel_sample(new_logits) if stochastic else greedy_sample(new_logits)
             tokens.scatter_(1, local_low, new_tokens.gather(1, local_low))
     return tokens

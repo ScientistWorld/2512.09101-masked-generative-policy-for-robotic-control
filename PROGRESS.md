@@ -8,14 +8,16 @@
 
 ## Results
 
-- No reproduced experiment results yet.
+- GPU smoke job `cf413aa0-0f5` completed with exit code 0.
+- `memoryless_short`: success_rate 0.0, mean_press_error 1.2803.
+- `oracle_planner`: success_rate 1.0, mean_press_error 0.0, confirming the evaluator and task labels are meaningful.
+- `mgp_short`, `mgp_long`, and `mgp_full_once`: success_rate 0.0 after the short smoke training. Their mean press errors around 0.52 show partial geometric learning but not enough sequence accuracy for the core claim.
 - Paper targets captured include Meta-World, LIBERO-90, LIBERO-Long, observation-missing, dynamic, and non-Markovian success/latency settings.
 
 ## Remaining
 
-- Run the compute smoke job and inspect `scoring/scores.json`.
-- If the short smoke training is too weak, increase epochs before claiming `core_claim`.
-- Fill `scoring/EXPERIMENTS.md` after the first score artifact is produced.
+- Run the longer deterministic-data training job before claiming `core_claim`.
+- If learned MGP success remains 0.0, inspect tokenizer reconstruction quality and masked-transformer token accuracy from the new training logs.
 
 ## Issues
 

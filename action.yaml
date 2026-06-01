@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "GPU smoke job for the scaled MGP pipeline: generate procedural data, run baseline, train tokenizer and masked transformer briefly, evaluate artifacts, and validate scores."
+milestone: method_runs
+notes: "Longer GPU training job after method_runs: regenerate deterministic procedural data, train tokenizer and masked transformer longer, evaluate MGP artifacts, and validate scores toward core_claim."

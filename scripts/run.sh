@@ -17,8 +17,9 @@ bash scripts/download.sh
 bash scripts/baseline.sh outputs/baseline
 python -m method.train_mgp \
   --outdir outputs/mgp \
-  --tokenizer-epochs 8 \
-  --mgt-epochs 12 \
-  --batch-size 128
+  --tokenizer-epochs 200 \
+  --mgt-epochs 300 \
+  --batch-size 128 \
+  --regenerate-data
 bash scripts/evaluate.sh outputs/baseline/predictions.npz outputs/mgp/predictions.npz
 python validate.py --compare

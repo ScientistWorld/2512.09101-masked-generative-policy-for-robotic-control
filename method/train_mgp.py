@@ -29,6 +29,8 @@ def parse_args():
     p.add_argument("--batch-size", type=int, default=128)
     p.add_argument("--lr", type=float, default=2e-3)
     p.add_argument("--seed", type=int, default=11)
+    p.add_argument("--regenerate-data", action="store_true")
+    p.add_argument("--stochastic-eval", action="store_true")
     return p.parse_args()
 
 
@@ -38,6 +40,8 @@ def main():
     np.random.seed(args.seed)
     Path(args.outdir).mkdir(parents=True, exist_ok=True)
     Path("data").mkdir(exist_ok=True)
+    if args.regenerate_data and Path(args.dataset).exists():
+        Path(args.dataset).unlink()
     if not Path(args.dataset).exists():
         save_dataset(args.dataset)
     data = np.load(args.dataset)
@@ -53,6 +57,7 @@ def main():
     opt = torch.optim.AdamW(tokenizer.parameters(), lr=args.lr, weight_decay=1e-6)
     for epoch in range(args.tokenizer_epochs):
         tokenizer.train()
+        epoch_loss = 0.0
         for (actions,) in loader:
             actions = actions.to(device)
             recon, z, q, _ = tokenizer(actions)
@@ -63,6 +68,9 @@ def main():
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
+            epoch_loss += float(loss.detach().cpu())
+        if (epoch + 1) % max(1, args.tokenizer_epochs // 5) == 0:
+            print(f"tokenizer_epoch={epoch + 1} loss={epoch_loss / max(1, len(loader)):.6f}", flush=True)
 
     tokenizer.eval()
     with torch.no_grad():
@@ -76,6 +84,9 @@ def main():
     opt = torch.optim.AdamW(mgt.parameters(), lr=args.lr, weight_decay=1e-6)
     for epoch in range(args.mgt_epochs):
         mgt.train()
+        epoch_loss = 0.0
+        epoch_acc = 0.0
+        batches = 0
         for obs, tokens in mgt_loader:
             obs = obs.to(device)
             tokens = tokens.to(device)
@@ -85,15 +96,31 @@ def main():
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
+            with torch.no_grad():
+                epoch_acc += float((logits.argmax(-1) == tokens).float().mean().cpu())
+            epoch_loss += float(loss.detach().cpu())
+            batches += 1
+        if (epoch + 1) % max(1, args.mgt_epochs // 5) == 0:
+            print(
+                f"mgt_epoch={epoch + 1} loss={epoch_loss / max(1, batches):.6f} token_acc={epoch_acc / max(1, batches):.4f}",
+                flush=True,
+            )
 
     mgt.eval()
     tokenizer.eval()
     preds = {}
     with torch.no_grad():
         obs = test_obs.to(device)
-        short_tokens = mgp_short_sample(mgt, obs, refine_steps=2)
-        long_tokens = mgp_long_refine(mgt, obs, execute_tokens=1, mask_ratio=0.7, refine_steps=1)
-        full_once_tokens = mgp_short_sample(mgt, obs, refine_steps=1)
+        short_tokens = mgp_short_sample(mgt, obs, refine_steps=2, stochastic=args.stochastic_eval)
+        long_tokens = mgp_long_refine(
+            mgt,
+            obs,
+            execute_tokens=1,
+            mask_ratio=0.7,
+            refine_steps=2,
+            stochastic=args.stochastic_eval,
+        )
+        full_once_tokens = mgp_short_sample(mgt, obs, refine_steps=1, stochastic=args.stochastic_eval)
         for name, toks in [
             ("mgp_short", short_tokens),
             ("mgp_long", long_tokens),

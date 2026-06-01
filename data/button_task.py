@@ -41,7 +41,7 @@ def _layout_to_obs(color_to_button: Dict[str, int]) -> np.ndarray:
     return obs.reshape(-1)
 
 
-def generate_episode(rng: np.random.Generator, noise: float = 0.01) -> Episode:
+def generate_episode(rng: np.random.Generator, noise: float = 0.0) -> Episode:
     perm = rng.permutation(len(BUTTON_POSITIONS))
     color_to_button = {color: int(perm[i]) for i, color in enumerate(COLORS)}
     obs = _layout_to_obs(color_to_button)
@@ -67,7 +67,7 @@ def generate_episode(rng: np.random.Generator, noise: float = 0.01) -> Episode:
     )
 
 
-def make_dataset(num_episodes: int, seed: int, noise: float = 0.01) -> Dict[str, np.ndarray]:
+def make_dataset(num_episodes: int, seed: int, noise: float = 0.0) -> Dict[str, np.ndarray]:
     rng = np.random.default_rng(seed)
     episodes = [generate_episode(rng, noise=noise) for _ in range(num_episodes)]
     return {
@@ -77,9 +77,9 @@ def make_dataset(num_episodes: int, seed: int, noise: float = 0.01) -> Dict[str,
     }
 
 
-def save_dataset(path: str, num_train: int = 2048, num_test: int = 512, seed: int = 7) -> None:
-    train = make_dataset(num_train, seed=seed)
-    test = make_dataset(num_test, seed=seed + 10_000)
+def save_dataset(path: str, num_train: int = 2048, num_test: int = 512, seed: int = 7, noise: float = 0.0) -> None:
+    train = make_dataset(num_train, seed=seed, noise=noise)
+    test = make_dataset(num_test, seed=seed + 10_000, noise=noise)
     np.savez_compressed(
         path,
         train_obs=train["obs"],
