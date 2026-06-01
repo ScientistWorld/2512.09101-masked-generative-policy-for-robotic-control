@@ -87,15 +87,44 @@ class ActionTokenizer(nn.Module):
 
 
 class MaskedGenerativeTransformer(nn.Module):
-    """Conditional masked transformer over action tokens."""
+    """Conditional masked transformer over action tokens.
+
+    The paper's MGT first lets action-token embeddings attend to observation
+    embeddings, then applies self-attention across the action sequence.  This
+    keeps the implementation distinct from an autoregressive policy and from a
+    generic encoder with a single prepended condition token.
+    """
 
     def __init__(self, cfg: MGPConfig):
         super().__init__()
         self.cfg = cfg
         self.token_embed = nn.Embedding(cfg.vocab_size, cfg.hidden_dim)
         self.pos_embed = nn.Parameter(torch.randn(1, cfg.num_tokens, cfg.hidden_dim) * 0.02)
-        self.obs_proj = nn.Linear(cfg.obs_dim, cfg.hidden_dim)
-        enc_layer = nn.TransformerEncoderLayer(
+        self.obs_proj = nn.Sequential(
+            nn.Linear(cfg.obs_dim, cfg.hidden_dim),
+            nn.GELU(),
+            nn.Linear(cfg.hidden_dim, cfg.hidden_dim * 2),
+        )
+        self.cross_layers = nn.ModuleList(
+            [
+                nn.ModuleDict(
+                    {
+                        "attn": nn.MultiheadAttention(cfg.hidden_dim, cfg.num_heads, dropout=0.1, batch_first=True),
+                        "norm1": nn.LayerNorm(cfg.hidden_dim),
+                        "ff": nn.Sequential(
+                            nn.Linear(cfg.hidden_dim, cfg.hidden_dim * 4),
+                            nn.GELU(),
+                            nn.Dropout(0.1),
+                            nn.Linear(cfg.hidden_dim * 4, cfg.hidden_dim),
+                        ),
+                        "norm2": nn.LayerNorm(cfg.hidden_dim),
+                    }
+                )
+                for _ in range(2)
+            ]
+        )
+        self_layers = max(1, cfg.num_layers - 2)
+        self_layer = nn.TransformerEncoderLayer(
             d_model=cfg.hidden_dim,
             nhead=cfg.num_heads,
             dim_feedforward=cfg.hidden_dim * 4,
@@ -103,15 +132,18 @@ class MaskedGenerativeTransformer(nn.Module):
             batch_first=True,
             activation="gelu",
         )
-        self.transformer = nn.TransformerEncoder(enc_layer, num_layers=cfg.num_layers)
+        self.self_transformer = nn.TransformerEncoder(self_layer, num_layers=self_layers)
         self.norm = nn.LayerNorm(cfg.hidden_dim)
         self.head = nn.Linear(cfg.hidden_dim, cfg.num_codes)
 
     def forward(self, tokens: torch.Tensor, obs: torch.Tensor) -> torch.Tensor:
         x = self.token_embed(tokens) + self.pos_embed
-        cond = self.obs_proj(obs).unsqueeze(1)
-        x = torch.cat([cond, x], dim=1)
-        h = self.transformer(x)[:, 1:]
+        cond = self.obs_proj(obs).reshape(obs.shape[0], 2, self.cfg.hidden_dim)
+        for layer in self.cross_layers:
+            attended, _ = layer["attn"](query=x, key=cond, value=cond, need_weights=False)
+            x = layer["norm1"](x + attended)
+            x = layer["norm2"](x + layer["ff"](x))
+        h = self.self_transformer(x)
         return self.head(self.norm(h))
 
 

@@ -5,6 +5,7 @@
 - Initial paper briefing and scoring scaffold have been filled from `paper/2512.09101.md`.
 - Implemented a scaled MGP reproduction: VQ-VAE action tokenizer, masked token transformer, two-pass MGP-Short sampling, MGP-Long adaptive low-confidence token refinement, and a memoryless baseline on a non-Markovian button-sequence benchmark.
 - `scripts/run.sh` now runs dataset generation, baseline generation, MGP training, artifact-based evaluation, and validation.
+- The MGT implementation has been tightened to match the paper's computation: action tokens cross-attend to observation embeddings before self-attention over the token sequence.
 
 ## Results
 
@@ -22,6 +23,7 @@
 ## Remaining
 
 - `scoring/scores.json` now reflects the corrected MGP-Short protocol: the short-horizon closed-loop policy fails on the hidden-progress sequence, while MGP-Long succeeds.
+- Retrain and rescore the revised cross-attention MGT implementation; claim `core_claim` only after the compute job confirms the artifact scores.
 - Additional paper settings remain unreproduced: Meta-World, LIBERO-90, LIBERO-Long, missing-observation, dynamic-task, and real-robot experiments.
 
 ## Issues

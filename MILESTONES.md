@@ -4,5 +4,10 @@
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `method_runs`.
+### [2026-06-01 16:58] - method_runs
+- Existing MGP implementation trains and evaluates end-to-end on the scaled non-Markovian button task.
+- Previous artifact scores showed MGP-Long solving the sequence task while memoryless and short-horizon controllers failed.
+
+### [2026-06-01 17:05] - method_runs
+- Updated the masked generative transformer to use explicit observation cross-attention followed by action-token self-attention, matching the paper's MGT structure more closely.
+- Submitting a retraining job before claiming `core_claim` for this revised implementation.
