@@ -8,12 +8,12 @@
           "success_rate": 0.0
         },
         "mgp_long": {
-          "mean_press_error": 0.011429143439954714,
+          "mean_press_error": 0.006750197180906525,
           "sequence_tokens": 8.0,
-          "success_rate": 1.0
+          "success_rate": 0.705078125
         },
         "mgp_short": {
-          "mean_press_error": 1.2803300619125366,
+          "mean_press_error": 1.281604485707021,
           "sequence_tokens": 8.0,
           "success_rate": 0.0
         },
