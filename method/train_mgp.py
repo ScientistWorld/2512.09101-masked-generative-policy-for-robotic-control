@@ -63,9 +63,6 @@ def main():
         hidden_dim=args.hidden_dim,
     )
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    test_stage_obs = None
-    if "test_stage_obs" in data.files:
-        test_stage_obs = torch.tensor(data["test_stage_obs"], dtype=torch.float32, device=device)
     tokenizer_lr = args.lr if args.tokenizer_lr is None else args.tokenizer_lr
     mgt_lr = args.lr if args.mgt_lr is None else args.mgt_lr
 
@@ -143,9 +140,8 @@ def main():
         short_execute_tokens = max(1, STEPS_PER_PRESS // cfg.actions_per_token)
         short_action_chunks = []
         short_token_chunks = []
-        for press_idx in range(cfg.horizon // STEPS_PER_PRESS):
-            replanning_obs = test_stage_obs[:, press_idx] if test_stage_obs is not None else obs
-            replanned_short = mgp_short_sample(mgt, replanning_obs, refine_steps=2, stochastic=args.stochastic_eval)
+        for _ in range(cfg.horizon // STEPS_PER_PRESS):
+            replanned_short = mgp_short_sample(mgt, obs, refine_steps=2, stochastic=args.stochastic_eval)
             replanned_actions = tokenizer.decode(replanned_short)
             short_action_chunks.append(replanned_actions[:, :STEPS_PER_PRESS])
             short_token_chunks.append(replanned_short[:, :short_execute_tokens])
@@ -155,9 +151,7 @@ def main():
         long_tokens = mgp_long_refine(
             mgt,
             obs,
-            obs_sequence=test_stage_obs,
             execute_tokens=1,
-            actions_per_stage=STEPS_PER_PRESS,
             mask_ratio=0.7,
             refine_steps=2,
             stochastic=args.stochastic_eval,

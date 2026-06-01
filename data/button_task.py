@@ -29,7 +29,7 @@ OBS_DIM = 16
 COLOR_CHANGE_OBS_DIM = 20
 STEPS_PER_PRESS = 8
 EPISODE_STEPS = STEPS_PER_PRESS * len(ORDER)
-DATASET_VERSION = 2
+DATASET_VERSION = 3
 
 
 @dataclass
@@ -173,7 +173,6 @@ def save_dataset(
     }
     if "stage_obs" in train:
         payload["train_stage_obs"] = train["stage_obs"]
-        payload["test_stage_obs"] = test["stage_obs"]
     np.savez_compressed(
         path,
         **payload,

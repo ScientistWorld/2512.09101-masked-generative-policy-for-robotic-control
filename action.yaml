@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Refresh end-to-end run after paper-fidelity patch: EMA tokenizer codebook, 2+2 MGT layers, updated-observation MGP-Long refinement, and self-contained run.sh."
+notes: "Refresh end-to-end run after final-verifier leakage fix: regenerate datasets without held-out stage observations, retrain EMA/2+2 MGP, evaluate all score files, and validate."
