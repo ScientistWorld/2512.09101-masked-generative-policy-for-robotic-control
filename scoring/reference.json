@@ -6,6 +6,11 @@
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "press_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Fraction of individual required button presses that land within the success tolerance, catching partial sequence shortcuts hidden by episode-level success."
+        },
         "mean_press_error": {"higher_is_better": false, "coefficient": -0.3},
         "sequence_tokens": {"higher_is_better": false, "coefficient": -0.1}
       },
@@ -22,6 +27,11 @@
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "press_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Fraction of individual required button presses that land within the success tolerance, catching partial sequence shortcuts hidden by episode-level success."
+        },
         "mean_press_error": {"higher_is_better": false, "coefficient": -0.3},
         "sequence_tokens": {"higher_is_better": false, "coefficient": -0.1}
       },
