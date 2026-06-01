@@ -20,10 +20,6 @@ The paper addresses visuomotor imitation learning from expert demonstrations, wh
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
 Can a visuomotor imitation-learning policy generate robot action sequences that are both successful and fast enough for closed-loop control, while remaining robust when observations are missing, environments change during execution, or task progress is not fully observable from the current frame?
@@ -69,15 +65,13 @@ Secondary claims:
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
 - **Success rate (SR)**: fraction of evaluation episodes completed successfully; higher is better.
-- **Per-step inference time**: wall-clock policy inference latency per control step in milliseconds; lower is better.
-- **Per-sequence inference time**: wall-clock latency for generating an action sequence in milliseconds; lower is better.
 - **Robustness success rate**: success rate under observation dropout, moving objects or obstacles, or non-Markovian task aliases; higher is better.
-- **Model and training cost**: parameter count and training time under the same hardware/procedure when measured; lower is better when success is comparable.
+- **Action accuracy**: distance from commanded press locations to required targets, plus gripper timing error where the task has a gripper channel; lower is better for errors.
+- **Action horizon**: number of fixed-size action chunks submitted for an episode; lower is better when success is comparable.
+- **Model and training cost**: parameter count, training-step count, or samples processed; lower is better when success is comparable. Wall-clock latency may be reported for context, but it is not a scored gym metric because hardware differs across runs.
 
 ## Baselines and Targets
 
@@ -97,7 +91,7 @@ Reference baselines include Diffusion Policy, 3D Diffusion Policy/DP3, Simple-DP
 
 Use the same observations, robot state inputs, action space, visual encoders, demonstration counts, and held-out evaluation episodes for all compared methods. Meta-World single-task results use 10 expert demonstrations per task, 20 evaluation episodes every 1000 iterations, 3 seeds, and average the top-5 success rates per task. LIBERO-90 uses 50 demonstrations per task and evaluates each task on 50 held-out episodes from the predefined set.
 
-Robustness evaluations should use the same trained-task setup as the standard benchmark and only alter the evaluation environment: observation dropout during inference, moving scene elements in the five dynamic Meta-World tasks, or the specified non-Markovian button-press tasks. Latency should be measured under a consistent hardware and batching setup and reported separately from success.
+Robustness evaluations should use the same trained-task setup as the standard benchmark and only alter the evaluation environment: observation dropout during inference, moving scene elements in the five dynamic Meta-World tasks, or the specified non-Markovian button-press tasks. Latency should be measured under a consistent hardware and batching setup and reported separately from scored success and artifact-derived constraints.
 
 ---
 
@@ -354,6 +348,57 @@ Robustness evaluations should use the same trained-task setup as the standard be
 - Compute job `48fc9f7e-807` completed successfully and passed `python validate.py --compare`.
 - Reproduced the non-Markovian Button Press On/Off pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
 - Reproduced the non-Markovian Button Press Color Change pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 10m | **GPU**: 0.0h
+- **Jobs**: 7 total (6 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 16:58] - method_runs
+- Existing MGP implementation trains and evaluates end-to-end on the scaled non-Markovian button task.
+- Previous artifact scores showed MGP-Long solving the sequence task while memoryless and short-horizon controllers failed.
+
+### [2026-06-01 17:05] - method_runs
+- Updated the masked generative transformer to use explicit observation cross-attention followed by action-token self-attention, matching the paper's MGT structure more closely.
+- Submitted a retraining job before claiming `core_claim` for the revised implementation.
+
+### [2026-06-01 17:24] - core_claim
+- Fresh compute job `02770381-bdd` completed successfully with the revised cross-attention MGT.
+- MGP-Long achieved 0.705 success on the scaled non-Markovian Button Press On/Off task, while `mgp_short` and `memoryless_short` remained at 0.0.
+- The result supports the core claim that long-horizon masked generative refinement preserves hidden sequence progress where short-horizon replanning fails.
+
+### [2026-06-01 17:45] - core_claim
+- Added a second compact non-Markovian button setting corresponding to the paper's Button Press Color Change task family.
+- Updated scripts and scoring so the next job evaluates both non-Markovian settings from prediction artifacts.
+
+### [2026-06-01 17:11] - core_claim
+- Continuation audit confirmed the implementation still contains the paper's scaled MGP computation: VQ action tokenization, conditional masked token modeling, parallel masked sampling, and confidence-based long-horizon token refinement.
+- `eval/` remains artifact-based and independent of `method/`; `python validate.py --compare`, shell syntax checks, and Python compile checks passed.
+- Existing job `02770381-bdd` is sufficient to restore `core_claim`; the pending submit will try to extend coverage to the second non-Markovian button setting.
+
+### [2026-06-01 17:16] - core_claim
+- Fixed audit issues before submission: evaluation now loads fixed targets from benchmark data instead of trusting prediction artifacts, and prediction artifacts no longer include labels.
+- Replaced the placeholder color-change variant with a stateful color-cycle task matching the paper's Button Press Color Change rule.
+- Kept the milestone at `core_claim` until the expanded two-setting job produces fresh `scores.json` entries for both experiments.
+
+### [2026-06-01 17:21] - core_claim_plus
+- Compute job `48fc9f7e-807` completed successfully and passed `python validate.py --compare`.
+- Reproduced the non-Markovian Button Press On/Off pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+- Reproduced the non-Markovian Button Press Color Change pattern: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` stayed at 0.0.
+
+### [2026-06-01 17:55] - core_claim_plus
+- Packaging audit found that the default evaluator omitted two declared constraint metrics from `scores.json`.
+- Added artifact-derived `press_accuracy` and `gripper_timing_error` metrics and submitted a CPU refresh job to regenerate score files inside the container.
+
+### [2026-06-01 18:12] - core_claim_plus
+- Final verification repaired the scoring contract: score files now include the added constraint metrics, the action-horizon metric is method-neutral, and `mean_press_error` is the primary ranking metric for train/test discrimination.
+- `python validate.py --compare` and Python compile checks pass after the scoring and documentation cleanup.
+- The workspace is ready as a compact synthetic MGP research gym, with the limitation that full robotics benchmarks remain unreproduced.
 
 </details>
 
