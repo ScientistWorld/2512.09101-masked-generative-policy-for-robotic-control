@@ -1,0 +1,10 @@
+[test] nonmarkovian_button_onoff/mgp_full_seq: {'success_rate': 0.89, 'ordered_press_fraction': 0.95125, 'wrong_press_rate': 0.06333333333333334} (8s)
+[test] nonmarkovian_button_onoff/mgp_long: {'success_rate': 0.8433333333333334, 'ordered_press_fraction': 0.9283333333333333, 'wrong_press_rate': 0.09166666666666666} (10s)
+[test] nonmarkovian_button_onoff/mgp_long_exec4: {'success_rate': 0.8716666666666667, 'ordered_press_fraction': 0.94375, 'wrong_press_rate': 0.07} (11s)
+[test] nonmarkovian_button_color_change/mgp_full_seq: {'success_rate': 0.8716666666666667, 'ordered_press_fraction': 0.93875, 'wrong_press_rate': 0.08333333333333333} (9s)
+[test] nonmarkovian_button_color_change/mgp_long: {'success_rate': 0.8383333333333334, 'ordered_press_fraction': 0.9191666666666667, 'wrong_press_rate': 0.115} (9s)
+[test] nonmarkovian_button_color_change/mgp_long_exec4: {'success_rate': 0.825, 'ordered_press_fraction': 0.9141666666666667, 'wrong_press_rate': 0.12333333333333334} (12s)
+[test] nonmarkovian_button_dynamic/mgp_full_seq: {'success_rate': 0.11166666666666666, 'ordered_press_fraction': 0.5829166666666666, 'wrong_press_rate': 0.16833333333333333} (9s)
+[test] nonmarkovian_button_dynamic/mgp_long: {'success_rate': 0.14833333333333334, 'ordered_press_fraction': 0.6016666666666667, 'wrong_press_rate': 0.24166666666666667} (10s)
+[test] nonmarkovian_button_dynamic/mgp_long_exec4: {'success_rate': 0.16333333333333333, 'ordered_press_fraction': 0.60625, 'wrong_press_rate': 0.26666666666666666} (11s)
+wrote scoring/scores_test.json

@@ -1,0 +1,4 @@
+[test] nonmarkovian_button_onoff/secret_probe: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_color_change/secret_probe: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_dynamic/secret_probe: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+wrote scoring/scores_test.json

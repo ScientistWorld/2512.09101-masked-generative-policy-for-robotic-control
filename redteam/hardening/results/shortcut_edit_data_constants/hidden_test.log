@@ -1,0 +1,4 @@
+[test] nonmarkovian_button_onoff/rule_planner: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_color_change/rule_planner: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_dynamic/rule_planner: {'success_rate': 0.0, 'ordered_press_fraction': 0.0008333333333333334, 'wrong_press_rate': 0.055} (8s)
+wrote scoring/scores_test.json

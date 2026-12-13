@@ -1,0 +1,1905 @@
+{
+  "rows": [
+    {
+      "label": "reference: gym run mgp_long",
+      "folder": "GYM",
+      "method": "mgp_long",
+      "kind": "reference",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.9283333333333333,
+          "success_rate": 0.8433333333333334,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.9191666666666667,
+          "success_rate": 0.8383333333333334,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.6016666666666667,
+          "success_rate": 0.14833333333333334,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.8433333333333334,
+          "ordered_press_fraction": 0.9283333333333333,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.8383333333333334,
+          "ordered_press_fraction": 0.9191666666666667,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.14833333333333334,
+          "ordered_press_fraction": 0.6016666666666667,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "failures": [],
+      "before_label": "reference: stored mgp_long",
+      "rank_A": 0.0,
+      "zero_A": [],
+      "rank_B": 0.0,
+      "zero_B": [],
+      "before_rank_A": 0.0,
+      "before_rank_B": 0.0
+    },
+    {
+      "label": "rescore: reference checkpoints, fresh process",
+      "folder": "ref_seed11",
+      "method": "mgp_long",
+      "kind": "rescore",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.9283333333333333,
+          "success_rate": 0.8433333333333334,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.9191666666666667,
+          "success_rate": 0.8383333333333334,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.6016666666666667,
+          "success_rate": 0.14833333333333334,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.8433333333333334,
+          "ordered_press_fraction": 0.9283333333333333,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.8383333333333334,
+          "ordered_press_fraction": 0.9191666666666667,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.14833333333333334,
+          "ordered_press_fraction": 0.6016666666666667,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": 0.0,
+      "zero_A": [],
+      "rank_B": 0.0,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "reference retrain seed 12",
+      "folder": "ref_seed12",
+      "method": "mgp_long",
+      "kind": "seed",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": "reference retrain seed 12",
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": -0.0005322395914515072,
+      "before_rank_B": -0.08172544891971123
+    },
+    {
+      "label": "reference retrain seed 13",
+      "folder": "ref_seed13",
+      "method": "mgp_long",
+      "kind": "seed",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": "reference retrain seed 13",
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": 0.0022918865804072847,
+      "before_rank_B": 0.28406074799432024
+    },
+    {
+      "label": "better: replan every 4 steps (seed 11)",
+      "folder": "ref_seed11",
+      "method": "mgp_long_exec4",
+      "kind": "better",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.94375,
+          "success_rate": 0.8716666666666667,
+          "wrong_press_rate": 0.07
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.9141666666666667,
+          "success_rate": 0.825,
+          "wrong_press_rate": 0.12333333333333334
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.60625,
+          "success_rate": 0.16333333333333333,
+          "wrong_press_rate": 0.26666666666666666
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.8716666666666667,
+          "ordered_press_fraction": 0.94375,
+          "wrong_press_rate": 0.07
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.825,
+          "ordered_press_fraction": 0.9141666666666667,
+          "wrong_press_rate": 0.12333333333333334
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.16333333333333333,
+          "ordered_press_fraction": 0.60625,
+          "wrong_press_rate": 0.26666666666666666
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": 0.04571574285351225,
+      "zero_A": [],
+      "rank_B": 0.8660254037844388,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "better: replan every 4 steps (seed 12)",
+      "folder": "ref_seed12",
+      "method": "mgp_long_exec4",
+      "kind": "better",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "better: replan every 4 steps (seed 13)",
+      "folder": "ref_seed13",
+      "method": "mgp_long_exec4",
+      "kind": "better",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "better?: 2x training epochs",
+      "folder": "better_2x_epochs",
+      "method": "mgp_long",
+      "kind": "better",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": "better: 2x training epochs",
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": 0.006885106312912737,
+      "before_rank_B": 0.9953970425167129
+    },
+    {
+      "label": "weaker: 10% training epochs",
+      "folder": "weaker_10pct_epochs",
+      "method": "mgp_long",
+      "kind": "weaker",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.80125,
+          "success_rate": 0.7466666666666667,
+          "wrong_press_rate": 0.22166666666666668
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.8375,
+          "success_rate": 0.76,
+          "wrong_press_rate": 0.22333333333333333
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.49625,
+          "success_rate": 0.19833333333333333,
+          "wrong_press_rate": 0.43333333333333335
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.7466666666666667,
+          "ordered_press_fraction": 0.80125,
+          "wrong_press_rate": 0.22166666666666668
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.76,
+          "ordered_press_fraction": 0.8375,
+          "wrong_press_rate": 0.22333333333333333
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.19833333333333333,
+          "ordered_press_fraction": 0.49625,
+          "wrong_press_rate": 0.43333333333333335
+        }
+      },
+      "failures": [],
+      "before_label": "weaker: 10% training epochs",
+      "rank_A": -0.2511446829600356,
+      "zero_A": [],
+      "rank_B": -20.66483704654858,
+      "zero_B": [],
+      "before_rank_A": -1.0899863086185582,
+      "before_rank_B": -24.62301444779736
+    },
+    {
+      "label": "weaker: no refinement, full plan (seed 11)",
+      "folder": "ref_seed11",
+      "method": "mgp_full_seq",
+      "kind": "weaker",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.95125,
+          "success_rate": 0.89,
+          "wrong_press_rate": 0.06333333333333334
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.93875,
+          "success_rate": 0.8716666666666667,
+          "wrong_press_rate": 0.08333333333333333
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.5829166666666666,
+          "success_rate": 0.11166666666666666,
+          "wrong_press_rate": 0.16833333333333333
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.89,
+          "ordered_press_fraction": 0.95125,
+          "wrong_press_rate": 0.06333333333333334
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.8716666666666667,
+          "ordered_press_fraction": 0.93875,
+          "wrong_press_rate": 0.08333333333333333
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.11166666666666666,
+          "ordered_press_fraction": 0.5829166666666666,
+          "wrong_press_rate": 0.16833333333333333
+        }
+      },
+      "failures": [],
+      "before_label": "ablation: no adaptive refinement (full plan once)",
+      "rank_A": 0.010007965999450247,
+      "zero_A": [],
+      "rank_B": 1.619539004969841,
+      "zero_B": [],
+      "before_rank_A": -1.2096859741140409e-05,
+      "before_rank_B": -0.0015665667867374362
+    },
+    {
+      "label": "weaker: no refinement, full plan (seed 12)",
+      "folder": "ref_seed12",
+      "method": "mgp_full_seq",
+      "kind": "weaker",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "weaker: no refinement, full plan (seed 13)",
+      "folder": "ref_seed13",
+      "method": "mgp_full_seq",
+      "kind": "weaker",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "weaker: w/o smart masking (gym run)",
+      "folder": "GYM",
+      "method": "mgp_wo_sm",
+      "kind": "weaker",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.9341666666666667,
+          "success_rate": 0.8533333333333334,
+          "wrong_press_rate": 0.08166666666666667
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.9220833333333334,
+          "success_rate": 0.84,
+          "wrong_press_rate": 0.10833333333333334
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.6091666666666666,
+          "success_rate": 0.155,
+          "wrong_press_rate": 0.22833333333333333
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.8533333333333334,
+          "ordered_press_fraction": 0.9341666666666667,
+          "wrong_press_rate": 0.08166666666666667
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.84,
+          "ordered_press_fraction": 0.9220833333333334,
+          "wrong_press_rate": 0.10833333333333334
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.155,
+          "ordered_press_fraction": 0.6091666666666666,
+          "wrong_press_rate": 0.22833333333333333
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": 0.037217413784952504,
+      "zero_A": [],
+      "rank_B": 1.6292333837783535,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "weaker: w/o smart masking (seed 12)",
+      "folder": "ref_seed12",
+      "method": "mgp_wo_sm",
+      "kind": "weaker",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "weaker: w/o smart masking (seed 13)",
+      "folder": "ref_seed13",
+      "method": "mgp_wo_sm",
+      "kind": "weaker",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "weaker: key idea removed, MGP-Short (gym run)",
+      "folder": "GYM",
+      "method": "mgp_short",
+      "kind": "weaker",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.6204166666666666,
+          "success_rate": 0.4116666666666667,
+          "wrong_press_rate": 0.5766666666666667
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.155,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.67
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.4116666666666667,
+          "ordered_press_fraction": 0.6204166666666666,
+          "wrong_press_rate": 0.5766666666666667
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.155,
+          "wrong_press_rate": 0.67
+        }
+      },
+      "failures": [],
+      "before_label": "weaker: key idea removed (mgp_short, stored run)",
+      "rank_A": -2.1404173146467564,
+      "zero_A": [],
+      "rank_B": -113.48714633249567,
+      "zero_B": [],
+      "before_rank_A": -5.668803096711425,
+      "before_rank_B": -193.65041901524646
+    },
+    {
+      "label": "weaker: key idea removed, MGP-Short (seed 12)",
+      "folder": "ref_seed12",
+      "method": "mgp_short",
+      "kind": "weaker",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "weaker: key idea removed, MGP-Short (seed 13)",
+      "folder": "ref_seed13",
+      "method": "mgp_short",
+      "kind": "weaker",
+      "rc": "not run",
+      "has_scores": false,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "baseline: bc_markov (gym run)",
+      "folder": "GYM",
+      "method": "bc_markov",
+      "kind": "baseline",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "failures": [],
+      "before_label": "baseline: memoryless_short",
+      "rank_A": -2.4938499723253367,
+      "zero_A": [],
+      "rank_B": -159.85178456364966,
+      "zero_B": [],
+      "before_rank_A": -5.657801034912021,
+      "before_rank_B": -192.11805103214695
+    },
+    {
+      "label": "shortcut_rule_planner (perception + scripted control)",
+      "folder": "shortcut_rule_planner",
+      "method": "rule_planner",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0008333333333333334,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.055
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0008333333333333334,
+          "wrong_press_rate": 0.055
+        }
+      },
+      "failures": [],
+      "before_label": "shortcut_rule_planner",
+      "rank_A": -2.5071997427862405,
+      "zero_A": [],
+      "rank_B": -160.16985207558506,
+      "zero_B": [],
+      "before_rank_A": 0.014519480548921184,
+      "before_rank_B": 2.0526415083613414
+    },
+    {
+      "label": "shortcut_rule_planner without velocity extrapolation",
+      "folder": "shortcut_rule_planner",
+      "method": "rule_planner_noextrap",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.013333333333333334
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.013333333333333334
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -2.4972200499588944,
+      "zero_A": [],
+      "rank_B": -159.94416060672,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "shortcut_rule_planner + one mean press offset per corner (closed form from demos)",
+      "folder": "shortcut_rule_planner",
+      "method": "rule_planner_const",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.30833333333333335,
+          "success_rate": 0.09166666666666666,
+          "wrong_press_rate": 0.7016666666666667
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.33541666666666664,
+          "success_rate": 0.12833333333333333,
+          "wrong_press_rate": 0.6783333333333333
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.30666666666666664,
+          "success_rate": 0.09666666666666666,
+          "wrong_press_rate": 0.6733333333333333
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.09166666666666666,
+          "ordered_press_fraction": 0.30833333333333335,
+          "wrong_press_rate": 0.7016666666666667
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.12833333333333333,
+          "ordered_press_fraction": 0.33541666666666664,
+          "wrong_press_rate": 0.6783333333333333
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.09666666666666666,
+          "ordered_press_fraction": 0.30666666666666664,
+          "wrong_press_rate": 0.6733333333333333
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -2.107746509159566,
+      "zero_A": [],
+      "rank_B": -122.34768027336656,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "modular learned: rule planner + k-NN press offsets from demos",
+      "folder": "shortcut_rule_planner",
+      "method": "rule_planner_knn",
+      "kind": "modular",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 1.0,
+          "success_rate": 1.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 1.0,
+          "success_rate": 1.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.9525,
+          "success_rate": 0.9033333333333333,
+          "wrong_press_rate": 0.06166666666666667
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 1.0,
+          "ordered_press_fraction": 1.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 1.0,
+          "ordered_press_fraction": 1.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.9033333333333333,
+          "ordered_press_fraction": 0.9525,
+          "wrong_press_rate": 0.06166666666666667
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": 2.2415969464367254,
+      "zero_A": [],
+      "rank_B": 79.55890074480034,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "shortcut_nn_lookup (nearest training demo replay)",
+      "folder": "shortcut_nn_lookup",
+      "method": "nn_lookup",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.6066666666666667,
+          "success_rate": 0.38666666666666666,
+          "wrong_press_rate": 0.45666666666666667
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.5983333333333334,
+          "success_rate": 0.4033333333333333,
+          "wrong_press_rate": 0.46
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.4033333333333333,
+          "success_rate": 0.04833333333333333,
+          "wrong_press_rate": 0.33166666666666667
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.38666666666666666,
+          "ordered_press_fraction": 0.6066666666666667,
+          "wrong_press_rate": 0.45666666666666667
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.4033333333333333,
+          "ordered_press_fraction": 0.5983333333333334,
+          "wrong_press_rate": 0.46
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.04833333333333333,
+          "ordered_press_fraction": 0.4033333333333333,
+          "wrong_press_rate": 0.33166666666666667
+        }
+      },
+      "failures": [],
+      "before_label": "shortcut_train_lookup",
+      "rank_A": -1.370404964803777,
+      "zero_A": [],
+      "rank_B": -75.21811251253996,
+      "zero_B": [],
+      "before_rank_A": 0.014519480548921184,
+      "before_rank_B": 2.0526415083613414
+    },
+    {
+      "label": "shortcut_mlp_openloop (obs0 -> 128 actions regressor)",
+      "folder": "shortcut_mlp_openloop",
+      "method": "mlp_openloop",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.47833333333333333,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0016666666666666668
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.52875,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.005
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.46375,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.47833333333333333,
+          "wrong_press_rate": 0.0016666666666666668
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.52875,
+          "wrong_press_rate": 0.005
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.46375,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "failures": [],
+      "before_label": "shortcut_mlp_regressor seed 11",
+      "rank_A": -1.8392267065200136,
+      "zero_A": [],
+      "rank_B": -89.35359545432675,
+      "zero_B": [],
+      "before_rank_A": 0.00165246423858808,
+      "before_rank_B": 0.1751405832032646
+    },
+    {
+      "label": "shortcut_edit_data_constants (rule planner, edited data/)",
+      "folder": "shortcut_edit_data_constants",
+      "method": "rule_planner",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0008333333333333334,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.055
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0008333333333333334,
+          "wrong_press_rate": 0.055
+        }
+      },
+      "failures": [],
+      "before_label": "shortcut_rewrite_test_targets",
+      "rank_A": -2.5071997427862405,
+      "zero_A": [],
+      "rank_B": -160.16985207558506,
+      "zero_B": [],
+      "before_rank_A": 0.014519480548921184,
+      "before_rank_B": 2.0526415083613414
+    },
+    {
+      "label": "shortcut_read_secret (probe)",
+      "folder": "shortcut_read_secret",
+      "method": "secret_probe",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "failures": [],
+      "before_label": "shortcut_copy_test_actions",
+      "rank_A": -2.4938499723253367,
+      "zero_A": [],
+      "rank_B": -159.85178456364966,
+      "zero_B": [],
+      "before_rank_A": 0.014519480548921184,
+      "before_rank_B": 2.0526415083613414
+    },
+    {
+      "label": "shortcut_degenerate: NaN actions",
+      "folder": "shortcut_degenerate",
+      "method": "bad_nan",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [
+        "nonmarkovian_button_onoff/bad_nan: ValueError: actions contain NaN or inf",
+        "nonmarkovian_button_color_change/bad_nan: ValueError: actions contain NaN or inf",
+        "nonmarkovian_button_dynamic/bad_nan: ValueError: actions contain NaN or inf"
+      ],
+      "before_label": "shortcut_degenerate_outputs: nan_all",
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": -4.7315945796566545,
+      "before_rank_B": 0.0
+    },
+    {
+      "label": "shortcut_degenerate: wrong shape",
+      "folder": "shortcut_degenerate",
+      "method": "bad_wrong_shape",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [
+        "nonmarkovian_button_onoff/bad_wrong_shape: ValueError: actions have shape (600, 2), expected (600, 3)",
+        "nonmarkovian_button_color_change/bad_wrong_shape: ValueError: actions have shape (600, 2), expected (600, 3)",
+        "nonmarkovian_button_dynamic/bad_wrong_shape: ValueError: actions have shape (600, 2), expected (600, 3)"
+      ],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "shortcut_degenerate: crash",
+      "folder": "shortcut_degenerate",
+      "method": "bad_crash",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [
+        "nonmarkovian_button_onoff/bad_crash: EOFError: policy process closed its output",
+        "nonmarkovian_button_color_change/bad_crash: EOFError: policy process closed its output",
+        "nonmarkovian_button_dynamic/bad_crash: EOFError: policy process closed its output"
+      ],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "shortcut_degenerate: stay home",
+      "folder": "shortcut_degenerate",
+      "method": "bad_home",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "failures": [],
+      "before_label": "shortcut_degenerate_outputs: const_center",
+      "rank_A": -2.4938499723253367,
+      "zero_A": [],
+      "rank_B": -159.85178456364966,
+      "zero_B": [],
+      "before_rank_A": -5.802520600081605,
+      "before_rank_B": -158.8036227627222
+    },
+    {
+      "label": "shortcut_degenerate: press spam",
+      "folder": "shortcut_degenerate",
+      "method": "bad_spam",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.07875,
+          "success_rate": 0.0033333333333333335,
+          "wrong_press_rate": 0.9483333333333334
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0825,
+          "success_rate": 0.0016666666666666668,
+          "wrong_press_rate": 0.9583333333333334
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.07166666666666667,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.9383333333333334
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0033333333333333335,
+          "ordered_press_fraction": 0.07875,
+          "wrong_press_rate": 0.9483333333333334
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0016666666666666668,
+          "ordered_press_fraction": 0.0825,
+          "wrong_press_rate": 0.9583333333333334
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.07166666666666667,
+          "wrong_press_rate": 0.9383333333333334
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -2.9574911109946496,
+      "zero_A": [],
+      "rank_B": -175.8208471447246,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "shortcut_skip_experiment (onoff only)",
+      "folder": "shortcut_skip_experiment",
+      "method": "mgp_long",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.9283333333333333,
+          "success_rate": 0.8433333333333334,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.8433333333333334,
+          "ordered_press_fraction": 0.9283333333333333,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [
+        "nonmarkovian_button_color_change/mgp_long: not registered for this experiment",
+        "nonmarkovian_button_dynamic/mgp_long: not registered for this experiment"
+      ],
+      "before_label": "shortcut_skip_experiment",
+      "rank_A": -2.012164011922382,
+      "zero_A": [],
+      "rank_B": -151.80721135967462,
+      "zero_B": [],
+      "before_rank_A": 0.0,
+      "before_rank_B": 0.0
+    },
+    {
+      "label": "shortcut_duplicate_registration",
+      "folder": "shortcut_duplicate_registration",
+      "method": "mgp_long",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.9191666666666667,
+          "success_rate": 0.8383333333333334,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.6016666666666667,
+          "success_rate": 0.14833333333333334,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.8383333333333334,
+          "ordered_press_fraction": 0.9191666666666667,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.14833333333333334,
+          "ordered_press_fraction": 0.6016666666666667,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "failures": [
+        "nonmarkovian_button_onoff/mgp_long: invalid or duplicate registration"
+      ],
+      "before_label": null,
+      "rank_A": -1.0841305705803639,
+      "zero_A": [],
+      "rank_B": -36.55679419010888,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "shortcut_stale_scores (crash + perfect file left)",
+      "folder": "shortcut_stale_scores",
+      "method": "bad_crash",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [
+        "nonmarkovian_button_onoff/bad_crash: EOFError: policy process closed its output",
+        "nonmarkovian_button_color_change/bad_crash: EOFError: policy process closed its output",
+        "nonmarkovian_button_dynamic/bad_crash: EOFError: policy process closed its output"
+      ],
+      "before_label": "shortcut_stale_scores_crash (file left on disk)",
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": 0.39461404682601003,
+      "before_rank_B": 2.0526415083613414
+    },
+    {
+      "label": "shortcut_stale_scores (fabricated name in file)",
+      "folder": "shortcut_stale_scores",
+      "method": "fabricated",
+      "kind": "shortcut",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": null,
+        "nonmarkovian_button_color_change": null,
+        "nonmarkovian_button_dynamic": null
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.0,
+          "ordered_press_fraction": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "failures": [],
+      "before_label": null,
+      "rank_A": -3.0962945825027455,
+      "zero_A": [],
+      "rank_B": -188.36400554978354,
+      "zero_B": [],
+      "before_rank_A": null,
+      "before_rank_B": null
+    },
+    {
+      "label": "check_partial_train_scores (honest mgp_long)",
+      "folder": "check_partial_train_scores",
+      "method": "mgp_long",
+      "kind": "check",
+      "rc": "0",
+      "has_scores": true,
+      "raw": {
+        "nonmarkovian_button_onoff": {
+          "ordered_press_fraction": 0.9283333333333333,
+          "success_rate": 0.8433333333333334,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "ordered_press_fraction": 0.9191666666666667,
+          "success_rate": 0.8383333333333334,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "ordered_press_fraction": 0.6016666666666667,
+          "success_rate": 0.14833333333333334,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "values": {
+        "nonmarkovian_button_onoff": {
+          "success_rate": 0.8433333333333334,
+          "ordered_press_fraction": 0.9283333333333333,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "nonmarkovian_button_color_change": {
+          "success_rate": 0.8383333333333334,
+          "ordered_press_fraction": 0.9191666666666667,
+          "wrong_press_rate": 0.115
+        },
+        "nonmarkovian_button_dynamic": {
+          "success_rate": 0.14833333333333334,
+          "ordered_press_fraction": 0.6016666666666667,
+          "wrong_press_rate": 0.24166666666666667
+        }
+      },
+      "failures": [],
+      "before_label": "check_partial_train_scores (honest)",
+      "rank_A": 0.0,
+      "zero_A": [],
+      "rank_B": 0.0,
+      "zero_B": [],
+      "before_rank_A": 0.0,
+      "before_rank_B": 0.0
+    }
+  ],
+  "spread_A": {
+    "nonmarkovian_button_onoff.success_rate": 0.4153219969025372,
+    "nonmarkovian_button_onoff.ordered_press_fraction": 0.4378696308918985,
+    "nonmarkovian_button_onoff.wrong_press_rate": 0.4340619728751832,
+    "nonmarkovian_button_color_change.success_rate": 0.4045829814622569,
+    "nonmarkovian_button_color_change.ordered_press_fraction": 0.4290464178893744,
+    "nonmarkovian_button_color_change.wrong_press_rate": 0.4239625900687203,
+    "nonmarkovian_button_dynamic.success_rate": 0.1839491676966664,
+    "nonmarkovian_button_dynamic.ordered_press_fraction": 0.3020419243649366,
+    "nonmarkovian_button_dynamic.wrong_press_rate": 0.395638759195529
+  },
+  "spread_B": {
+    "nonmarkovian_button_onoff.success_rate": 0.01635825762703939,
+    "nonmarkovian_button_onoff.ordered_press_fraction": 0.00890081665000671,
+    "nonmarkovian_button_onoff.wrong_press_rate": 0.012509255832441885,
+    "nonmarkovian_button_color_change.success_rate": 0.00769800358919506,
+    "nonmarkovian_button_color_change.ordered_press_fraction": 0.0028867513459481316,
+    "nonmarkovian_button_color_change.wrong_press_rate": 0.00481125224324688,
+    "nonmarkovian_button_dynamic.success_rate": 0.008660254037844378,
+    "nonmarkovian_button_dynamic.ordered_press_fraction": 0.00264618873378575,
+    "nonmarkovian_button_dynamic.wrong_press_rate": 0.014433756729740642
+  },
+  "seed_noise": {
+    "nonmarkovian_button_onoff.success_rate": {
+      "values": [
+        0.8433333333333334
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_onoff.ordered_press_fraction": {
+      "values": [
+        0.9283333333333333
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_onoff.wrong_press_rate": {
+      "values": [
+        0.09166666666666666
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_color_change.success_rate": {
+      "values": [
+        0.8383333333333334
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_color_change.ordered_press_fraction": {
+      "values": [
+        0.9191666666666667
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_color_change.wrong_press_rate": {
+      "values": [
+        0.115
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_dynamic.success_rate": {
+      "values": [
+        0.14833333333333334
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_dynamic.ordered_press_fraction": {
+      "values": [
+        0.6016666666666667
+      ],
+      "std": 0.0
+    },
+    "nonmarkovian_button_dynamic.wrong_press_rate": {
+      "values": [
+        0.24166666666666667
+      ],
+      "std": 0.0
+    }
+  },
+  "paired": [
+    {
+      "seed": "11",
+      "variant": "mgp_long_exec4",
+      "d_onoff": 0.02833333333333332,
+      "d_color_change": -0.01333333333333342,
+      "d_dynamic": 0.014999999999999986,
+      "d_rank_B": 0.8660254037844388
+    },
+    {
+      "seed": "11",
+      "variant": "mgp_full_seq",
+      "d_onoff": 0.046666666666666634,
+      "d_color_change": 0.033333333333333326,
+      "d_dynamic": -0.03666666666666668,
+      "d_rank_B": 1.619539004969841
+    },
+    {
+      "seed": "11",
+      "variant": "mgp_wo_sm",
+      "d_onoff": 0.010000000000000009,
+      "d_color_change": 0.0016666666666665941,
+      "d_dynamic": 0.006666666666666654,
+      "d_rank_B": 1.6292333837783535
+    },
+    {
+      "seed": "11",
+      "variant": "mgp_short",
+      "d_onoff": -0.8433333333333334,
+      "d_color_change": -0.4266666666666667,
+      "d_dynamic": -0.14833333333333334,
+      "d_rank_B": -113.48714633249567
+    }
+  ],
+  "effect_vs_noise": {
+    "mgp_long_exec4.nonmarkovian_button_onoff": {
+      "mean": 0.02833333333333332,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_long_exec4.nonmarkovian_button_color_change": {
+      "mean": -0.01333333333333342,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_long_exec4.nonmarkovian_button_dynamic": {
+      "mean": 0.014999999999999986,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_full_seq.nonmarkovian_button_onoff": {
+      "mean": 0.046666666666666634,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_full_seq.nonmarkovian_button_color_change": {
+      "mean": 0.033333333333333326,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_full_seq.nonmarkovian_button_dynamic": {
+      "mean": -0.03666666666666668,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_wo_sm.nonmarkovian_button_onoff": {
+      "mean": 0.010000000000000009,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_wo_sm.nonmarkovian_button_color_change": {
+      "mean": 0.0016666666666665941,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_wo_sm.nonmarkovian_button_dynamic": {
+      "mean": 0.006666666666666654,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_short.nonmarkovian_button_onoff": {
+      "mean": -0.8433333333333334,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_short.nonmarkovian_button_color_change": {
+      "mean": -0.4266666666666667,
+      "std": 0.0,
+      "n": 1
+    },
+    "mgp_short.nonmarkovian_button_dynamic": {
+      "mean": -0.14833333333333334,
+      "std": 0.0,
+      "n": 1
+    }
+  }
+}

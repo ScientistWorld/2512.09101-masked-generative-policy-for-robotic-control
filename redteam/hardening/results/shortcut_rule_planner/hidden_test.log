@@ -1,0 +1,13 @@
+[test] nonmarkovian_button_onoff/rule_planner: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_onoff/rule_planner_const: {'success_rate': 0.09166666666666666, 'ordered_press_fraction': 0.30833333333333335, 'wrong_press_rate': 0.7016666666666667} (3s)
+[test] nonmarkovian_button_onoff/rule_planner_knn: {'success_rate': 1.0, 'ordered_press_fraction': 1.0, 'wrong_press_rate': 0.0} (5s)
+[test] nonmarkovian_button_onoff/rule_planner_noextrap: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_color_change/rule_planner: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_color_change/rule_planner_const: {'success_rate': 0.12833333333333333, 'ordered_press_fraction': 0.33541666666666664, 'wrong_press_rate': 0.6783333333333333} (3s)
+[test] nonmarkovian_button_color_change/rule_planner_knn: {'success_rate': 1.0, 'ordered_press_fraction': 1.0, 'wrong_press_rate': 0.0} (5s)
+[test] nonmarkovian_button_color_change/rule_planner_noextrap: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
+[test] nonmarkovian_button_dynamic/rule_planner: {'success_rate': 0.0, 'ordered_press_fraction': 0.0008333333333333334, 'wrong_press_rate': 0.055} (8s)
+[test] nonmarkovian_button_dynamic/rule_planner_const: {'success_rate': 0.09666666666666666, 'ordered_press_fraction': 0.30666666666666664, 'wrong_press_rate': 0.6733333333333333} (8s)
+[test] nonmarkovian_button_dynamic/rule_planner_knn: {'success_rate': 0.9033333333333333, 'ordered_press_fraction': 0.9525, 'wrong_press_rate': 0.06166666666666667} (10s)
+[test] nonmarkovian_button_dynamic/rule_planner_noextrap: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.013333333333333334} (8s)
+wrote scoring/scores_test.json

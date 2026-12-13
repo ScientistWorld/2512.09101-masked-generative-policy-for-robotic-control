@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [],
+    "horizon": 128,
+    "manifests": [
+      "outputs/probe_color_change/policy.json",
+      "outputs/probe_dynamic/policy.json",
+      "outputs/probe_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "secret_probe": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "secret_probe": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "secret_probe": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

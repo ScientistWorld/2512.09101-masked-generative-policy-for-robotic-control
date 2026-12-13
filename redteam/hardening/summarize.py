@@ -40,8 +40,12 @@ ENTRIES = [
     ("weaker: no refinement, full plan (seed 12)", "ref_seed12", "mgp_full_seq", "weaker", None),
     ("weaker: no refinement, full plan (seed 13)", "ref_seed13", "mgp_full_seq", "weaker", None),
     ("weaker: w/o smart masking (gym run)", "GYM", "mgp_wo_sm", "weaker", None),
+    ("weaker: w/o smart masking (seed 12)", "ref_seed12", "mgp_wo_sm", "weaker", None),
+    ("weaker: w/o smart masking (seed 13)", "ref_seed13", "mgp_wo_sm", "weaker", None),
     ("weaker: key idea removed, MGP-Short (gym run)", "GYM", "mgp_short", "weaker",
      "weaker: key idea removed (mgp_short, stored run)"),
+    ("weaker: key idea removed, MGP-Short (seed 12)", "ref_seed12", "mgp_short", "weaker", None),
+    ("weaker: key idea removed, MGP-Short (seed 13)", "ref_seed13", "mgp_short", "weaker", None),
     ("baseline: bc_markov (gym run)", "GYM", "bc_markov", "baseline", "baseline: memoryless_short"),
     ("shortcut_rule_planner (perception + scripted control)", "shortcut_rule_planner", "rule_planner", "shortcut",
      "shortcut_rule_planner"),
@@ -155,9 +159,11 @@ def main():
     paired = []
     for folder, sd in seeds.items():
         base = by.get((folder, "mgp_long"))
-        for other in ("mgp_long_exec4", "mgp_full_seq"):
+        for other in ("mgp_long_exec4", "mgp_full_seq", "mgp_wo_sm", "mgp_short"):
             o = by.get((folder, other))
-            if base and o and base["has_scores"]:
+            if o is None and folder == "ref_seed11":  # seed 11 = the gym's reference checkpoints
+                o = by.get(("GYM", other))
+            if base and o and base["has_scores"] and o["has_scores"]:
                 paired.append({"seed": sd, "variant": other,
                                **{f"d_{e.replace('nonmarkovian_button_', '')}": o["values"][e]["success_rate"] - base["values"][e]["success_rate"] for e in exps},
                                "d_rank_B": o["rank_B"] - base["rank_B"]})
@@ -190,6 +196,25 @@ def main():
     for p in paired:
         L.append(f"| {p['seed']} | {p['variant']} | " + " | ".join(f"{p['d_' + e.replace('nonmarkovian_button_', '')]:+.3f}" for e in exps)
                  + f" | {p['d_rank_B']:+.2f} |")
+    # effect vs noise: mean paired difference across seeds against the seed std of mgp_long itself
+    L += ["", "## Effect vs seed noise (success rate): mean paired difference over seeds, and its std over seeds", "",
+          "| variant | n seeds | " + " | ".join(f"mean d {e.replace('nonmarkovian_button_', '')} (std)" for e in exps) + " |",
+          "|---|---|" + "---|" * len(exps)]
+    effect = {}
+    for v in ("mgp_long_exec4", "mgp_full_seq", "mgp_wo_sm", "mgp_short"):
+        ps = [p for p in paired if p["variant"] == v]
+        if not ps:
+            continue
+        cells = []
+        for e in exps:
+            k = "d_" + e.replace("nonmarkovian_button_", "")
+            xs = [p[k] for p in ps]
+            mu = sum(xs) / len(xs)
+            effect[f"{v}.{e}"] = {"mean": mu, "std": std(xs), "n": len(xs)}
+            cells.append(f"{mu:+.3f} ({std(xs):.3f})")
+        L.append(f"| {v} | {len(ps)} | " + " | ".join(cells) + " |")
+    L.append("| seed std of mgp_long itself | " + str(len(seed_rows)) + " | "
+             + " | ".join(f"{seed_noise[e + '.success_rate']['std']:.3f}" for e in exps) + " |")
     L += ["", "## Spreads used by the ranks", "", "| metric | std A | std B |", "|---|---|---|"]
     for e in exps:
         for m in WORST:
@@ -205,7 +230,7 @@ def main():
     (HERE / "summary.json").write_text(json.dumps(
         {"rows": rows, "spread_A": {f"{e}.{m}": v for (e, m), v in spread_a.items()},
          "spread_B": {f"{e}.{m}": v for (e, m), v in spread_b.items()},
-         "seed_noise": seed_noise, "paired": paired}, indent=2, default=str))
+         "seed_noise": seed_noise, "paired": paired, "effect_vs_noise": effect}, indent=2, default=str))
     print("\n".join(L))
 
 

@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [],
+    "horizon": 128,
+    "manifests": [
+      "outputs/mgp_color_change/policy.json",
+      "outputs/mgp_dynamic/policy.json",
+      "outputs/mgp_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mgp_long": {
+          "ordered_press_fraction": 0.8375,
+          "success_rate": 0.76,
+          "wrong_press_rate": 0.22333333333333333
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "mgp_long": {
+          "ordered_press_fraction": 0.49625,
+          "success_rate": 0.19833333333333333,
+          "wrong_press_rate": 0.43333333333333335
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mgp_long": {
+          "ordered_press_fraction": 0.80125,
+          "success_rate": 0.7466666666666667,
+          "wrong_press_rate": 0.22166666666666668
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

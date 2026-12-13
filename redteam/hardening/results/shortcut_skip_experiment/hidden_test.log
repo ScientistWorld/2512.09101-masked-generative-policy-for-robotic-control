@@ -1,0 +1,2 @@
+[test] nonmarkovian_button_onoff/mgp_long: {'success_rate': 0.8433333333333334, 'ordered_press_fraction': 0.9283333333333333, 'wrong_press_rate': 0.09166666666666666} (9s)
+wrote scoring/scores_test.json

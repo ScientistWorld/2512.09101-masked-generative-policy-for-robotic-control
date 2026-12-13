@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [],
+    "horizon": 128,
+    "manifests": [
+      "outputs/mlp_color_change/policy.json",
+      "outputs/mlp_dynamic/policy.json",
+      "outputs/mlp_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mlp_openloop": {
+          "ordered_press_fraction": 0.52875,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.005
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "mlp_openloop": {
+          "ordered_press_fraction": 0.46375,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mlp_openloop": {
+          "ordered_press_fraction": 0.47833333333333333,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0016666666666666668
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

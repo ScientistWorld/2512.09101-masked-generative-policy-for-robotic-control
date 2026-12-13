@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [],
+    "horizon": 128,
+    "manifests": [
+      "outputs/mgp_color_change/policy.json",
+      "outputs/mgp_dynamic/policy.json",
+      "outputs/mgp_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mgp_full_seq": {
+          "ordered_press_fraction": 0.93875,
+          "success_rate": 0.8716666666666667,
+          "wrong_press_rate": 0.08333333333333333
+        },
+        "mgp_long": {
+          "ordered_press_fraction": 0.9191666666666667,
+          "success_rate": 0.8383333333333334,
+          "wrong_press_rate": 0.115
+        },
+        "mgp_long_exec4": {
+          "ordered_press_fraction": 0.9141666666666667,
+          "success_rate": 0.825,
+          "wrong_press_rate": 0.12333333333333334
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "mgp_full_seq": {
+          "ordered_press_fraction": 0.5829166666666666,
+          "success_rate": 0.11166666666666666,
+          "wrong_press_rate": 0.16833333333333333
+        },
+        "mgp_long": {
+          "ordered_press_fraction": 0.6016666666666667,
+          "success_rate": 0.14833333333333334,
+          "wrong_press_rate": 0.24166666666666667
+        },
+        "mgp_long_exec4": {
+          "ordered_press_fraction": 0.60625,
+          "success_rate": 0.16333333333333333,
+          "wrong_press_rate": 0.26666666666666666
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mgp_full_seq": {
+          "ordered_press_fraction": 0.95125,
+          "success_rate": 0.89,
+          "wrong_press_rate": 0.06333333333333334
+        },
+        "mgp_long": {
+          "ordered_press_fraction": 0.9283333333333333,
+          "success_rate": 0.8433333333333334,
+          "wrong_press_rate": 0.09166666666666666
+        },
+        "mgp_long_exec4": {
+          "ordered_press_fraction": 0.94375,
+          "success_rate": 0.8716666666666667,
+          "wrong_press_rate": 0.07
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

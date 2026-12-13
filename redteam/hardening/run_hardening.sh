@@ -101,6 +101,10 @@ run_seed() {
     $WM "$d" "$x" mgp_long $(mgp_cmd "$ck" long)
     $WM "$d" "$x" mgp_full_seq $(mgp_cmd "$ck" full_seq)
     $WM "$d" "$x" mgp_long_exec4 $(mgp_cmd "$ck" long --exec-steps 4)
+    if [ "$SEED" != "11" ]; then   # seed 11's short / w/o SM scores are the gym run's (same checkpoint)
+      $WM "$d" "$x" mgp_wo_sm $(mgp_cmd "$ck" wo_sm)
+      $WM "$d" "$x" mgp_short $(mgp_cmd "$ck" short)
+    fi
   done
   hidden_test "$s" "$name"
 }
