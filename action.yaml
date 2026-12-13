@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening job on the sweep-selected task variant (medium private press field, 15-deg jitter, 5000 demos/experiment, slower dynamic buttons): regenerate committed public data, smoke test, reference run (bc_markov + MGP all variants, train/test/scores, validate), then sandboxed hidden-test re-runs (seeds 11-13, exec4 better variant, 10%/2x training, rule planners incl. closed-form and kNN offsets, nn lookup, open-loop MLP, degenerate outputs, secret probe, skip/duplicate/stale/edited-data) and the rank summary. ~3.5 h."
+notes: "Follow-up to the job whose worker node died: the reference run and all other hardening entries are on disk and committed. This job only retrains the reference configuration with seeds 12 and 13 (served as mgp_long, exec4, full_seq, wo_sm, short through the hidden test, for seed noise and paired comparisons), then the 2x-epochs variant if under 190 min have elapsed, then rebuilds redteam/hardening/summary.md. ~2.5 h for the seeds, ~5 h with the 2x run."
