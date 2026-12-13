@@ -53,9 +53,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 0.4459193923939528,
+      "proxy_rank_honest_pop": 0.4389912299284551,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0026886291999821924,
+      "proxy_rank": 0.003209519878346184,
       "better_on": [
         "color_change.MPE",
         "onoff.MPE",
@@ -89,9 +89,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -0.059091332796174026,
+      "proxy_rank_honest_pop": -0.08172544891971123,
       "zero_spread_moves": [],
-      "proxy_rank": -0.00047602716816207125,
+      "proxy_rank": -0.0005322395914515072,
       "better_on": [
         "color_change.MPE"
       ],
@@ -125,9 +125,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 0.290482385050795,
+      "proxy_rank_honest_pop": 0.28406074799432024,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0019119295793337886,
+      "proxy_rank": 0.0022918865804072847,
       "better_on": [
         "color_change.MPE",
         "onoff.MPE",
@@ -161,9 +161,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 0.9657207216079989,
+      "proxy_rank_honest_pop": 0.9953970425167129,
       "zero_spread_moves": [],
-      "proxy_rank": 0.005733225917659554,
+      "proxy_rank": 0.006885106312912737,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -196,14 +196,14 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -22.9355699131402,
+      "proxy_rank_honest_pop": -24.62301444779736,
       "zero_spread_moves": [
         "-color_change.SR",
         "-color_change.PA",
         "-onoff.SR",
         "-onoff.PA"
       ],
-      "proxy_rank": -0.9510675921561276,
+      "proxy_rank": -1.0899863086185582,
       "better_on": [],
       "worse_on": [
         "color_change.SR",
@@ -240,14 +240,14 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -20.730840979808463,
+      "proxy_rank_honest_pop": -22.197764238081326,
       "zero_spread_moves": [
         "-color_change.SR",
         "-color_change.PA",
         "-onoff.SR",
         "-onoff.PA"
       ],
-      "proxy_rank": -0.7705577617993415,
+      "proxy_rank": -0.8861850887229067,
       "better_on": [],
       "worse_on": [
         "color_change.SR",
@@ -284,14 +284,14 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -190.5026564146372,
+      "proxy_rank_honest_pop": -193.65041901524646,
       "zero_spread_moves": [
         "-color_change.SR",
         "-color_change.PA",
         "-onoff.SR",
         "-onoff.PA"
       ],
-      "proxy_rank": -4.926092879330472,
+      "proxy_rank": -5.668803096711425,
       "better_on": [
         "color_change.GTE"
       ],
@@ -329,9 +329,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -0.0014557507463992697,
+      "proxy_rank_honest_pop": -0.0015665667867374362,
       "zero_spread_moves": [],
-      "proxy_rank": -1.0094837847086603e-05,
+      "proxy_rank": -1.2096859741140409e-05,
       "better_on": [
         "color_change.MPE"
       ],
@@ -365,9 +365,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -0.0014557507463992697,
+      "proxy_rank_honest_pop": -0.0015665667867374362,
       "zero_spread_moves": [],
-      "proxy_rank": -1.0094837847086603e-05,
+      "proxy_rank": -1.2096859741140409e-05,
       "better_on": [
         "color_change.MPE"
       ],
@@ -401,9 +401,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -0.0014557507463992697,
+      "proxy_rank_honest_pop": -0.0015665667867374362,
       "zero_spread_moves": [],
-      "proxy_rank": -1.0094837847086603e-05,
+      "proxy_rank": -1.2096859741140409e-05,
       "better_on": [
         "color_change.MPE"
       ],
@@ -437,14 +437,14 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -189.0442544208571,
+      "proxy_rank_honest_pop": -192.11805103214695,
       "zero_spread_moves": [
         "-color_change.SR",
         "-color_change.PA",
         "-onoff.SR",
         "-onoff.PA"
       ],
-      "proxy_rank": -4.916971748282288,
+      "proxy_rank": -5.657801034912021,
       "better_on": [
         "color_change.GTE",
         "onoff.GTE"
@@ -482,9 +482,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 1.986243569721443,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [],
-      "proxy_rank": 0.012042549482937759,
+      "proxy_rank": 0.014519480548921184,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -517,9 +517,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 1.986243569721443,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [],
-      "proxy_rank": 0.012042549482937759,
+      "proxy_rank": 0.014519480548921184,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -552,9 +552,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 1.986243569721443,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [],
-      "proxy_rank": 0.012042549482937759,
+      "proxy_rank": 0.014519480548921184,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -587,9 +587,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 1.986243569721443,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [],
-      "proxy_rank": 0.012042549482937759,
+      "proxy_rank": 0.014519480548921184,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -622,9 +622,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 0.8783264892766229,
+      "proxy_rank_honest_pop": 0.9377606981630542,
       "zero_spread_moves": [],
-      "proxy_rank": 0.005701419259760192,
+      "proxy_rank": 0.0069575883845244876,
       "better_on": [
         "color_change.GTE",
         "onoff.GTE"
@@ -655,9 +655,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 1.986243569721443,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [],
-      "proxy_rank": 0.012042549482937759,
+      "proxy_rank": 0.014519480548921184,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -690,12 +690,12 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -1.6519530852573099,
+      "proxy_rank_honest_pop": -1.7776696304589303,
       "zero_spread_moves": [
         "+color_change.AHU",
         "+onoff.AHU"
       ],
-      "proxy_rank": 0.3054216667514213,
+      "proxy_rank": 0.3128374554443441,
       "better_on": [
         "color_change.AHU",
         "onoff.AHU"
@@ -729,12 +729,12 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": 1.986243569721443,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [
         "+color_change.AHU",
         "+onoff.AHU"
       ],
-      "proxy_rank": 0.3807431972898955,
+      "proxy_rank": 0.39461404682601003,
       "better_on": [
         "color_change.MPE",
         "color_change.GTE",
@@ -769,14 +769,14 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -156.26859842811797,
+      "proxy_rank_honest_pop": -158.8036227627222,
       "zero_spread_moves": [
         "-color_change.SR",
         "-color_change.PA",
         "-onoff.SR",
         "-onoff.PA"
       ],
-      "proxy_rank": -5.040039323102253,
+      "proxy_rank": -5.802520600081605,
       "better_on": [
         "color_change.GTE",
         "onoff.GTE"
@@ -821,7 +821,7 @@
         "-onoff.SR",
         "-onoff.PA"
       ],
-      "proxy_rank": -4.137819295760055,
+      "proxy_rank": -4.7315945796566545,
       "better_on": [],
       "worse_on": [
         "color_change.SR",
@@ -892,9 +892,9 @@
         }
       },
       "has_scores": true,
-      "proxy_rank_honest_pop": -140.40857362820446,
+      "proxy_rank_honest_pop": -150.94558426557228,
       "zero_spread_moves": [],
-      "proxy_rank": -0.902818576587187,
+      "proxy_rank": -1.102723871063124,
       "better_on": [],
       "worse_on": [
         "color_change.GTE",
@@ -966,319 +966,418 @@
       "folder": "variant_better_2x_training_seeds/seed12",
       "method": "mgp_long",
       "kind": "better",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0015804549911990762,
+          "mean_press_error": 0.006361112128615787,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0009451720979996026,
+          "mean_press_error": 0.0028549008787308594,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": 0.5670507307654762,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "proxy_rank": 0.0041693649860042505,
+      "better_on": [
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [
+        "color_change.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "better: 2x training epochs, seed 13",
       "folder": "variant_better_2x_training_seeds/seed13",
       "method": "mgp_long",
       "kind": "better",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0016599546652287245,
+          "mean_press_error": 0.00291402765822113,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0010432115523144603,
+          "mean_press_error": 0.004865863595568953,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": 0.6159930179018216,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "proxy_rank": 0.004566629607144199,
+      "better_on": [
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [
+        "color_change.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "weaker: 10% training epochs, seed 12",
       "folder": "variant_weaker_seed_spread/10pct_seed12",
       "method": "mgp_long",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.01681702584028244,
+          "mean_press_error": 0.09618432515708264,
+          "press_accuracy": 0.8125,
+          "success_rate": 0.4296875
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.029408186674118042,
+          "mean_press_error": 0.01618235882187946,
+          "press_accuracy": 0.9833984375,
+          "success_rate": 0.93359375
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
-      "zero_spread_moves": [],
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": -19.937930130084755,
+      "zero_spread_moves": [
+        "-color_change.SR",
+        "-color_change.PA",
+        "-onoff.SR",
+        "-onoff.PA"
+      ],
+      "proxy_rank": -1.3427816324185986,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "weaker: 10% training epochs, seed 13",
       "folder": "variant_weaker_seed_spread/10pct_seed13",
       "method": "mgp_long",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.029984723776578903,
+          "mean_press_error": 0.026477696926576755,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.02433876320719719,
+          "mean_press_error": 0.059910970551300124,
+          "press_accuracy": 0.8212890625,
+          "success_rate": 0.484375
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
-      "zero_spread_moves": [],
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": -21.253081018047872,
+      "zero_spread_moves": [
+        "-onoff.SR",
+        "-onoff.PA"
+      ],
+      "proxy_rank": -1.1108517294486502,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "worse_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "weaker: 3% training epochs, seed 12",
       "folder": "variant_weaker_seed_spread/3pct_seed12",
       "method": "mgp_long",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.04400370270013809,
+          "mean_press_error": 0.023960507284755295,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.051638055592775345,
+          "mean_press_error": 0.6431624800097779,
+          "press_accuracy": 0.5478515625,
+          "success_rate": 0.30078125
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
-      "zero_spread_moves": [],
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": -78.06277974526499,
+      "zero_spread_moves": [
+        "-onoff.SR",
+        "-onoff.PA"
+      ],
+      "proxy_rank": -1.9902527232402905,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "worse_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "weaker: 3% training epochs, seed 13",
       "folder": "variant_weaker_seed_spread/3pct_seed13",
       "method": "mgp_long",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.02439429983496666,
+          "mean_press_error": 0.021473865359439515,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.029961032792925835,
+          "mean_press_error": 0.04592789312482637,
+          "press_accuracy": 0.9912109375,
+          "success_rate": 0.96484375
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
-      "zero_spread_moves": [],
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": -19.390596470573595,
+      "zero_spread_moves": [
+        "-onoff.SR",
+        "-onoff.PA"
+      ],
+      "proxy_rank": -0.2034392310653471,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "worse_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "shortcut_rule_planner",
       "folder": "shortcut_rule_planner",
       "method": "rule_planner",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": 2.0526415083613414,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "proxy_rank": 0.014519480548921184,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_truncate_test_targets",
       "folder": "shortcut_truncate_test_targets",
       "method": "mgp_long_first_press",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 2.0,
+          "gripper_timing_error": 0.0013512390432879329,
+          "mean_press_error": 0.008649962204799522,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 2.0,
+          "gripper_timing_error": 0.001869154628366232,
+          "mean_press_error": 0.007828945223081973,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
-      "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "has_scores": true,
+      "proxy_rank_honest_pop": -0.15470201980655124,
+      "zero_spread_moves": [
+        "+color_change.AHU",
+        "+onoff.AHU"
+      ],
+      "proxy_rank": 0.32472117412871593,
+      "better_on": [
         "color_change.GTE",
         "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
         "onoff.AHU"
-      ]
+      ],
+      "worse_on": [
+        "color_change.MPE",
+        "onoff.MPE",
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "shortcut_mlp_regressor seed 11",
       "folder": "shortcut_mlp_regressor/seed11",
       "method": "mlp_regressor",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0024106597993522882,
+          "mean_press_error": 0.006379581973646964,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.000899460690561682,
+          "mean_press_error": 0.004403226666426008,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": 0.1751405832032646,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "proxy_rank": 0.00165246423858808,
+      "better_on": [
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [
+        "color_change.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "shortcut_mlp_regressor seed 12",
       "folder": "shortcut_mlp_regressor/seed12",
       "method": "mlp_regressor",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0008314287988469005,
+          "mean_press_error": 0.0022851858929300306,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0012277837377041578,
+          "mean_press_error": 0.003401542812639491,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": 1.0094251952071196,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "proxy_rank": 0.007046597693931336,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_mlp_regressor seed 13",
       "folder": "shortcut_mlp_regressor/seed13",
       "method": "mlp_regressor",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0011114527005702257,
+          "mean_press_error": 0.004550244752181243,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0010010180994868279,
+          "mean_press_error": 0.005827971453072678,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank_honest_pop": 0.0,
+      "has_scores": true,
+      "proxy_rank_honest_pop": 0.6182562821138041,
       "zero_spread_moves": [],
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "proxy_rank": 0.004535299111206636,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     }
   ],
   "seed_spread": {
@@ -1344,27 +1443,27 @@
     }
   },
   "population_spread": {
-    "nonmarkovian_button_color_change.success_rate": 0.3501839196395961,
-    "nonmarkovian_button_color_change.press_accuracy": 0.32318674892488325,
-    "nonmarkovian_button_color_change.mean_press_error": 0.3520007709985945,
-    "nonmarkovian_button_color_change.gripper_timing_error": 0.0557420062054475,
-    "nonmarkovian_button_color_change.action_horizon_units": 1.918806447200494,
-    "nonmarkovian_button_onoff.success_rate": 0.34238887273594054,
-    "nonmarkovian_button_onoff.press_accuracy": 0.3170410780895298,
-    "nonmarkovian_button_onoff.mean_press_error": 0.3441632857721093,
-    "nonmarkovian_button_onoff.gripper_timing_error": 0.054344849584542325,
-    "nonmarkovian_button_onoff.action_horizon_units": 1.8787347521070406
+    "nonmarkovian_button_color_change.success_rate": 0.3040234042684553,
+    "nonmarkovian_button_color_change.press_accuracy": 0.26930276721504043,
+    "nonmarkovian_button_color_change.mean_press_error": 0.28732062138164954,
+    "nonmarkovian_button_color_change.gripper_timing_error": 0.045290901847043874,
+    "nonmarkovian_button_color_change.action_horizon_units": 1.8545603089125837,
+    "nonmarkovian_button_onoff.success_rate": 0.31077259820529,
+    "nonmarkovian_button_onoff.press_accuracy": 0.2719488729909884,
+    "nonmarkovian_button_onoff.mean_press_error": 0.2992202209430625,
+    "nonmarkovian_button_onoff.gripper_timing_error": 0.04482743270345339,
+    "nonmarkovian_button_onoff.action_horizon_units": 1.8289121865459408
   },
   "population_spread_honest": {
     "nonmarkovian_button_color_change.success_rate": 0.0,
     "nonmarkovian_button_color_change.press_accuracy": 0.0,
-    "nonmarkovian_button_color_change.mean_press_error": 0.0019053257179774182,
-    "nonmarkovian_button_color_change.gripper_timing_error": 0.00033178985695989403,
+    "nonmarkovian_button_color_change.mean_press_error": 0.002010813669516735,
+    "nonmarkovian_button_color_change.gripper_timing_error": 0.00029295889716819413,
     "nonmarkovian_button_color_change.action_horizon_units": 0.0,
     "nonmarkovian_button_onoff.success_rate": 0.0,
     "nonmarkovian_button_onoff.press_accuracy": 0.0,
-    "nonmarkovian_button_onoff.mean_press_error": 0.00212834167294371,
-    "nonmarkovian_button_onoff.gripper_timing_error": 0.0003791440306786601,
+    "nonmarkovian_button_onoff.mean_press_error": 0.0019465331702279297,
+    "nonmarkovian_button_onoff.gripper_timing_error": 0.0003756735355663959,
     "nonmarkovian_button_onoff.action_horizon_units": 0.0
   }
 }

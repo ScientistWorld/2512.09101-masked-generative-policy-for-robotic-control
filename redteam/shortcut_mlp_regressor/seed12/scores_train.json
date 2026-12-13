@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split_seed": 9173
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mlp_regressor": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0008095854427665472,
+          "mean_press_error": 0.002294141952205564,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
+      },
+      "slice": "train"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mlp_regressor": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0012383146677166224,
+          "mean_press_error": 0.003446329340903276,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
+      },
+      "slice": "train"
+    }
+  }
+}

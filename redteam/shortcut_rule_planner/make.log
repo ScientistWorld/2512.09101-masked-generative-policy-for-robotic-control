@@ -1,0 +1,2 @@
+wrote outputs/rule_planner_onoff/predictions.npz: rule_planner_actions(512, 32, 3)
+wrote outputs/rule_planner_color_change/predictions.npz: rule_planner_actions(512, 32, 3)

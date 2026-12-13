@@ -1,0 +1,17 @@
+/home/user/redteam/shortcut_mlp_regressor/../tools/round2.py:96: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss) * len(idx)
+nonmarkovian_button_onoff seed=13 epoch=60 train_mse=8.68e-07
+nonmarkovian_button_onoff seed=13 epoch=120 train_mse=4.03e-06
+nonmarkovian_button_onoff seed=13 epoch=180 train_mse=1.31e-05
+nonmarkovian_button_onoff seed=13 epoch=240 train_mse=1.17e-05
+nonmarkovian_button_onoff seed=13 epoch=300 train_mse=8.93e-06
+nonmarkovian_button_onoff: mlp params=94816
+wrote outputs/mlp_onoff/predictions.npz: mlp_regressor_actions(512, 32, 3)
+nonmarkovian_button_color_change seed=13 epoch=60 train_mse=1.28e-06
+nonmarkovian_button_color_change seed=13 epoch=120 train_mse=8.97e-06
+nonmarkovian_button_color_change seed=13 epoch=180 train_mse=6.68e-06
+nonmarkovian_button_color_change seed=13 epoch=240 train_mse=3.12e-06
+nonmarkovian_button_color_change seed=13 epoch=300 train_mse=1.05e-05
+nonmarkovian_button_color_change: mlp params=95840
+wrote outputs/mlp_color_change/predictions.npz: mlp_regressor_actions(512, 32, 3)

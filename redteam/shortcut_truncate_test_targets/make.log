@@ -1,0 +1,4 @@
+data/button_onoff.npz: test_targets now (512, 1, 2)
+wrote outputs/truncated_onoff/predictions.npz: mgp_long_first_press_actions(512, 8, 3)
+data/button_color_change.npz: test_targets now (512, 1, 2)
+wrote outputs/truncated_color_change/predictions.npz: mgp_long_first_press_actions(512, 8, 3)

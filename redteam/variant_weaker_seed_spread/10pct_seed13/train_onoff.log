@@ -1,0 +1,12 @@
+tokenizer_epoch=12 loss=0.092542
+tokenizer_epoch=24 loss=0.071645
+tokenizer_epoch=36 loss=0.093243
+tokenizer_epoch=48 loss=0.069811
+tokenizer_epoch=60 loss=0.065248
+tokenizer_test_l1=0.045591
+mgt_epoch=7 loss=0.631759 token_acc=0.7295
+mgt_epoch=14 loss=0.045818 token_acc=0.9887
+mgt_epoch=21 loss=0.024475 token_acc=0.9936
+mgt_epoch=28 loss=0.011754 token_acc=0.9974
+mgt_epoch=35 loss=0.006734 token_acc=0.9984
+train onoff seed=13 rc=0
