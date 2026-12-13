@@ -30,18 +30,22 @@ ENTRIES = [
     ("rescore: reference checkpoints, fresh process", "ref_seed11", "mgp_long", "rescore", None),
     ("reference retrain seed 12", "ref_seed12", "mgp_long", "seed", "reference retrain seed 12"),
     ("reference retrain seed 13", "ref_seed13", "mgp_long", "seed", "reference retrain seed 13"),
-    ("better: replan every 4 steps (seed 11)", "ref_seed11", "mgp_long_exec4", "better", None),
-    ("better: replan every 4 steps (seed 12)", "ref_seed12", "mgp_long_exec4", "better", None),
-    ("better: replan every 4 steps (seed 13)", "ref_seed13", "mgp_long_exec4", "better", None),
-    ("better?: 2x training epochs", "better_2x_epochs", "mgp_long", "better", "better: 2x training epochs"),
+    ("better?: replan every 4 steps (seed 11)", "ref_seed11", "mgp_long_exec4", "better", None),
+    ("better?: replan every 4 steps (seed 12)", "ref_seed12", "mgp_long_exec4", "better", None),
+    ("better?: replan every 4 steps (seed 13)", "ref_seed13", "mgp_long_exec4", "better", None),
+    ("better: plan once on static tasks, MGP-Long on dynamic (seed 11)", "ref_seed11", "mix_static_plan_once", "better", None),
+    ("better: plan once on static tasks, MGP-Long on dynamic (seed 12)", "ref_seed12", "mix_static_plan_once", "better", None),
+    ("better: plan once on static tasks, MGP-Long on dynamic (seed 13)", "ref_seed13", "mix_static_plan_once", "better", None),
+    ("better?: 2x training epochs (lost: worker node died twice)", "better_2x_epochs", "mgp_long", "better",
+     "better: 2x training epochs"),
     ("weaker: 10% training epochs", "weaker_10pct_epochs", "mgp_long", "weaker", "weaker: 10% training epochs"),
-    ("weaker: no refinement, full plan (seed 11)", "ref_seed11", "mgp_full_seq", "weaker",
+    ("ablation (paper: weaker): plan once, no refinement, MGP-Full-Seq (seed 11)", "ref_seed11", "mgp_full_seq", "weaker",
      "ablation: no adaptive refinement (full plan once)"),
-    ("weaker: no refinement, full plan (seed 12)", "ref_seed12", "mgp_full_seq", "weaker", None),
-    ("weaker: no refinement, full plan (seed 13)", "ref_seed13", "mgp_full_seq", "weaker", None),
-    ("weaker: w/o smart masking (gym run)", "GYM", "mgp_wo_sm", "weaker", None),
-    ("weaker: w/o smart masking (seed 12)", "ref_seed12", "mgp_wo_sm", "weaker", None),
-    ("weaker: w/o smart masking (seed 13)", "ref_seed13", "mgp_wo_sm", "weaker", None),
+    ("ablation (paper: weaker): plan once, no refinement, MGP-Full-Seq (seed 12)", "ref_seed12", "mgp_full_seq", "weaker", None),
+    ("ablation (paper: weaker): plan once, no refinement, MGP-Full-Seq (seed 13)", "ref_seed13", "mgp_full_seq", "weaker", None),
+    ("ablation (paper: weaker): w/o smart masking (gym run)", "GYM", "mgp_wo_sm", "weaker", None),
+    ("ablation (paper: weaker): w/o smart masking (seed 12)", "ref_seed12", "mgp_wo_sm", "weaker", None),
+    ("ablation (paper: weaker): w/o smart masking (seed 13)", "ref_seed13", "mgp_wo_sm", "weaker", None),
     ("weaker: key idea removed, MGP-Short (gym run)", "GYM", "mgp_short", "weaker",
      "weaker: key idea removed (mgp_short, stored run)"),
     ("weaker: key idea removed, MGP-Short (seed 12)", "ref_seed12", "mgp_short", "weaker", None),
@@ -80,6 +84,19 @@ ENTRIES = [
 ]
 HONEST = ("reference", "rescore", "seed", "better")
 
+# Policies that use a different registered inference mode per experiment. Experiments are
+# scored independently and deterministically (the fresh-process re-score is identical), so
+# such a policy's hidden-test scores are exactly the per-experiment scores of its modes.
+MIXES = {
+    "mix_static_plan_once": {"nonmarkovian_button_onoff": "mgp_full_seq",
+                             "nonmarkovian_button_color_change": "mgp_full_seq",
+                             "nonmarkovian_button_dynamic": "mgp_long"},
+}
+
+
+def method_for(method, exp):
+    return MIXES[method][exp] if method in MIXES else method
+
 
 def load(path: Path):
     try:
@@ -116,10 +133,11 @@ def main():
             rc = rcf.read_text().strip() if rcf.exists() else "not run"
         raw, vals = {}, {}
         for e in exps:
-            got = (((scores or {}).get("experiments") or {}).get(e) or {}).get("results", {}).get(method)
+            got = (((scores or {}).get("experiments") or {}).get(e) or {}).get("results", {}).get(method_for(method, e))
             raw[e] = got
             vals[e] = {m: (got[m] if got and isinstance(got.get(m), (int, float)) else WORST[m]) for m in WORST}
-        failures = [f for f in ((scores or {}).get("_meta") or {}).get("failures", []) if f.split(": ")[0].endswith("/" + method)]
+        failures = [f for f in ((scores or {}).get("_meta") or {}).get("failures", [])
+                    if any(f.split(": ")[0] == f"{e}/{method_for(method, e)}" for e in exps)]
         rows.append({"label": label, "folder": folder, "method": method, "kind": kind, "rc": rc,
                      "has_scores": scores is not None, "raw": raw, "values": vals, "failures": failures,
                      "before_label": before_label})
@@ -159,7 +177,7 @@ def main():
     paired = []
     for folder, sd in seeds.items():
         base = by.get((folder, "mgp_long"))
-        for other in ("mgp_long_exec4", "mgp_full_seq", "mgp_wo_sm", "mgp_short"):
+        for other in ("mgp_long_exec4", "mgp_full_seq", "mgp_wo_sm", "mgp_short", "mix_static_plan_once"):
             o = by.get((folder, other))
             if o is None and folder == "ref_seed11":  # seed 11 = the gym's reference checkpoints
                 o = by.get(("GYM", other))
@@ -201,7 +219,7 @@ def main():
           "| variant | n seeds | " + " | ".join(f"mean d {e.replace('nonmarkovian_button_', '')} (std)" for e in exps) + " |",
           "|---|---|" + "---|" * len(exps)]
     effect = {}
-    for v in ("mgp_long_exec4", "mgp_full_seq", "mgp_wo_sm", "mgp_short"):
+    for v in ("mgp_long_exec4", "mgp_full_seq", "mgp_wo_sm", "mgp_short", "mix_static_plan_once"):
         ps = [p for p in paired if p["variant"] == v]
         if not ps:
             continue

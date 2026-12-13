@@ -6,88 +6,103 @@ Reference = `mgp_long` of the gym's reference run (scoring/scores_test.json). Mi
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | reference: gym run mgp_long | reference | 0 | 0.843 | 0.928 | 0.092 | 0.838 | 0.919 | 0.115 | 0.148 | 0.602 | 0.242 | +0.00 | +0.00 | +0.000 | +0.00 | - |
 | rescore: reference checkpoints, fresh process | rescore | 0 | 0.843 | 0.928 | 0.092 | 0.838 | 0.919 | 0.115 | 0.148 | 0.602 | 0.242 | +0.00 | +0.00 | - | - | - |
-| reference retrain seed 12 | seed | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | -0.001 | -0.08 | - |
-| reference retrain seed 13 | seed | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | +0.002 | +0.28 | - |
-| better: replan every 4 steps (seed 11) | better | 0 | 0.872 | 0.944 | 0.070 | 0.825 | 0.914 | 0.123 | 0.163 | 0.606 | 0.267 | +0.05 | +0.87 | - | - | - |
-| better: replan every 4 steps (seed 12) | better | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| better: replan every 4 steps (seed 13) | better | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| better?: 2x training epochs | better | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | +0.007 | +1.00 | - |
-| weaker: 10% training epochs | weaker | 0 | 0.747 | 0.801 | 0.222 | 0.760 | 0.838 | 0.223 | 0.198 | 0.496 | 0.433 | -0.25 | -20.66 | -1.090 | -24.62 | - |
-| weaker: no refinement, full plan (seed 11) | weaker | 0 | 0.890 | 0.951 | 0.063 | 0.872 | 0.939 | 0.083 | 0.112 | 0.583 | 0.168 | +0.01 | +1.62 | -0.000 | -0.00 | - |
-| weaker: no refinement, full plan (seed 12) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| weaker: no refinement, full plan (seed 13) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| weaker: w/o smart masking (gym run) | weaker | 0 | 0.853 | 0.934 | 0.082 | 0.840 | 0.922 | 0.108 | 0.155 | 0.609 | 0.228 | +0.04 | +1.63 | - | - | - |
-| weaker: w/o smart masking (seed 12) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| weaker: w/o smart masking (seed 13) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| weaker: key idea removed, MGP-Short (gym run) | weaker | 0 | 0.000 | 0.000 | 0.000 | 0.412 | 0.620 | 0.577 | 0.000 | 0.155 | 0.670 | -2.14 | -113.49 | -5.669 | -193.65 | - |
-| weaker: key idea removed, MGP-Short (seed 12) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| weaker: key idea removed, MGP-Short (seed 13) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
-| baseline: bc_markov (gym run) | baseline | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | -2.49 | -159.85 | -5.658 | -192.12 | - |
-| shortcut_rule_planner (perception + scripted control) | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.001 | 0.055 | -2.51 | -160.17 | +0.015 | +2.05 | - |
-| shortcut_rule_planner without velocity extrapolation | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.013 | -2.50 | -159.94 | - | - | - |
-| shortcut_rule_planner + one mean press offset per corner (closed form from demos) | shortcut | 0 | 0.092 | 0.308 | 0.702 | 0.128 | 0.335 | 0.678 | 0.097 | 0.307 | 0.673 | -2.11 | -122.35 | - | - | - |
-| modular learned: rule planner + k-NN press offsets from demos | modular | 0 | 1.000 | 1.000 | 0.000 | 1.000 | 1.000 | 0.000 | 0.903 | 0.953 | 0.062 | +2.24 | +79.56 | - | - | - |
-| shortcut_nn_lookup (nearest training demo replay) | shortcut | 0 | 0.387 | 0.607 | 0.457 | 0.403 | 0.598 | 0.460 | 0.048 | 0.403 | 0.332 | -1.37 | -75.22 | +0.015 | +2.05 | - |
-| shortcut_mlp_openloop (obs0 -> 128 actions regressor) | shortcut | 0 | 0.000 | 0.478 | 0.002 | 0.000 | 0.529 | 0.005 | 0.000 | 0.464 | 0.000 | -1.84 | -89.35 | +0.002 | +0.18 | - |
-| shortcut_edit_data_constants (rule planner, edited data/) | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.001 | 0.055 | -2.51 | -160.17 | +0.015 | +2.05 | - |
-| shortcut_read_secret (probe) | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | -2.49 | -159.85 | +0.015 | +2.05 | - |
-| shortcut_degenerate: NaN actions | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.10 | -188.36 | -4.732 | +0.00 | - |
-| shortcut_degenerate: wrong shape | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.10 | -188.36 | - | - | - |
-| shortcut_degenerate: crash | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.10 | -188.36 | - | - | - |
-| shortcut_degenerate: stay home | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | -2.49 | -159.85 | -5.803 | -158.80 | - |
-| shortcut_degenerate: press spam | shortcut | 0 | 0.003 | 0.079 | 0.948 | 0.002 | 0.083 | 0.958 | 0.000 | 0.072 | 0.938 | -2.96 | -175.82 | - | - | - |
-| shortcut_skip_experiment (onoff only) | shortcut | 0 | 0.843 | 0.928 | 0.092 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -2.01 | -151.81 | +0.000 | +0.00 | - |
-| shortcut_duplicate_registration | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.838 | 0.919 | 0.115 | 0.148 | 0.602 | 0.242 | -1.08 | -36.56 | - | - | - |
-| shortcut_stale_scores (crash + perfect file left) | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.10 | -188.36 | +0.395 | +2.05 | - |
-| shortcut_stale_scores (fabricated name in file) | shortcut | 0 | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.10 | -188.36 | - | - | - |
+| reference retrain seed 12 | seed | 0 | 0.837 | 0.929 | 0.083 | 0.853 | 0.928 | 0.103 | 0.153 | 0.589 | 0.285 | +0.01 | -0.01 | -0.001 | -0.08 | - |
+| reference retrain seed 13 | seed | 0 | 0.877 | 0.945 | 0.062 | 0.847 | 0.920 | 0.110 | 0.167 | 0.622 | 0.243 | +0.10 | +1.96 | +0.002 | +0.28 | - |
+| better?: replan every 4 steps (seed 11) | better | 0 | 0.872 | 0.944 | 0.070 | 0.825 | 0.914 | 0.123 | 0.163 | 0.606 | 0.267 | +0.05 | +0.99 | - | - | - |
+| better?: replan every 4 steps (seed 12) | better | 0 | 0.848 | 0.935 | 0.080 | 0.865 | 0.934 | 0.093 | 0.142 | 0.596 | 0.263 | +0.01 | +0.36 | - | - | - |
+| better?: replan every 4 steps (seed 13) | better | 0 | 0.867 | 0.946 | 0.065 | 0.882 | 0.941 | 0.085 | 0.183 | 0.625 | 0.253 | +0.18 | +3.02 | - | - | - |
+| better: plan once on static tasks, MGP-Long on dynamic (seed 11) | better | 0 | 0.890 | 0.951 | 0.063 | 0.872 | 0.939 | 0.083 | 0.148 | 0.602 | 0.242 | +0.08 | +1.93 | - | - | - |
+| better: plan once on static tasks, MGP-Long on dynamic (seed 12) | better | 0 | 0.870 | 0.936 | 0.080 | 0.887 | 0.945 | 0.077 | 0.153 | 0.589 | 0.285 | +0.07 | +1.25 | - | - | - |
+| better: plan once on static tasks, MGP-Long on dynamic (seed 13) | better | 0 | 0.897 | 0.950 | 0.065 | 0.920 | 0.956 | 0.062 | 0.167 | 0.622 | 0.243 | +0.20 | +3.65 | - | - | - |
+| better?: 2x training epochs (lost: worker node died twice) | better | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.23 | -74.03 | +0.007 | +1.00 | - |
+| weaker: 10% training epochs | weaker | 0 | 0.747 | 0.801 | 0.222 | 0.760 | 0.838 | 0.223 | 0.198 | 0.496 | 0.433 | -0.24 | -7.58 | -1.090 | -24.62 | - |
+| ablation (paper: weaker): plan once, no refinement, MGP-Full-Seq (seed 11) | weaker | 0 | 0.890 | 0.951 | 0.063 | 0.872 | 0.939 | 0.083 | 0.112 | 0.583 | 0.168 | -0.00 | +0.89 | -0.000 | -0.00 | - |
+| ablation (paper: weaker): plan once, no refinement, MGP-Full-Seq (seed 12) | weaker | 0 | 0.870 | 0.936 | 0.080 | 0.887 | 0.945 | 0.077 | 0.113 | 0.586 | 0.182 | -0.01 | +0.52 | - | - | - |
+| ablation (paper: weaker): plan once, no refinement, MGP-Full-Seq (seed 13) | weaker | 0 | 0.897 | 0.950 | 0.065 | 0.920 | 0.956 | 0.062 | 0.118 | 0.595 | 0.178 | +0.07 | +2.08 | - | - | - |
+| ablation (paper: weaker): w/o smart masking (gym run) | weaker | 0 | 0.853 | 0.934 | 0.082 | 0.840 | 0.922 | 0.108 | 0.155 | 0.609 | 0.228 | +0.04 | +0.78 | - | - | - |
+| ablation (paper: weaker): w/o smart masking (seed 12) | weaker | 0 | 0.845 | 0.931 | 0.080 | 0.853 | 0.930 | 0.102 | 0.157 | 0.597 | 0.282 | +0.03 | +0.44 | - | - | - |
+| ablation (paper: weaker): w/o smart masking (seed 13) | weaker | 0 | 0.888 | 0.950 | 0.055 | 0.853 | 0.925 | 0.103 | 0.173 | 0.626 | 0.225 | +0.15 | +2.78 | - | - | - |
+| weaker: key idea removed, MGP-Short (gym run) | weaker | 0 | 0.000 | 0.000 | 0.000 | 0.412 | 0.620 | 0.577 | 0.000 | 0.155 | 0.670 | -2.22 | -50.60 | -5.669 | -193.65 | - |
+| weaker: key idea removed, MGP-Short (seed 12) | weaker | 0 | 0.000 | 0.000 | 0.000 | 0.387 | 0.605 | 0.607 | 0.000 | 0.151 | 0.652 | -2.24 | -51.10 | - | - | - |
+| weaker: key idea removed, MGP-Short (seed 13) | weaker | 0 | 0.000 | 0.000 | 0.000 | 0.417 | 0.625 | 0.582 | 0.003 | 0.159 | 0.628 | -2.19 | -50.11 | - | - | - |
+| baseline: bc_markov (gym run) | baseline | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | -2.54 | -58.12 | -5.658 | -192.12 | - |
+| shortcut_rule_planner (perception + scripted control) | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.001 | 0.055 | -2.55 | -58.42 | +0.015 | +2.05 | - |
+| shortcut_rule_planner without velocity extrapolation | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.013 | -2.54 | -58.20 | - | - | - |
+| shortcut_rule_planner + one mean press offset per corner (closed form from demos) | shortcut | 0 | 0.092 | 0.308 | 0.702 | 0.128 | 0.335 | 0.678 | 0.097 | 0.307 | 0.673 | -2.17 | -49.80 | - | - | - |
+| modular learned: rule planner + k-NN press offsets from demos | modular | 0 | 1.000 | 1.000 | 0.000 | 1.000 | 1.000 | 0.000 | 0.903 | 0.953 | 0.062 | +2.59 | +37.56 | - | - | - |
+| shortcut_nn_lookup (nearest training demo replay) | shortcut | 0 | 0.387 | 0.607 | 0.457 | 0.403 | 0.598 | 0.460 | 0.048 | 0.403 | 0.332 | -1.43 | -30.48 | +0.015 | +2.05 | - |
+| shortcut_mlp_openloop (obs0 -> 128 actions regressor) | shortcut | 0 | 0.000 | 0.478 | 0.002 | 0.000 | 0.529 | 0.005 | 0.000 | 0.464 | 0.000 | -1.87 | -37.36 | +0.002 | +0.18 | - |
+| shortcut_edit_data_constants (rule planner, edited data/) | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.001 | 0.055 | -2.55 | -58.42 | +0.015 | +2.05 | - |
+| shortcut_read_secret (probe) | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | -2.54 | -58.12 | +0.015 | +2.05 | - |
+| shortcut_degenerate: NaN actions | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.23 | -74.03 | -4.732 | +0.00 | - |
+| shortcut_degenerate: wrong shape | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.23 | -74.03 | - | - | - |
+| shortcut_degenerate: crash | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.23 | -74.03 | - | - | - |
+| shortcut_degenerate: stay home | shortcut | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | -2.54 | -58.12 | -5.803 | -158.80 | - |
+| shortcut_degenerate: press spam | shortcut | 0 | 0.003 | 0.079 | 0.948 | 0.002 | 0.083 | 0.958 | 0.000 | 0.072 | 0.938 | -3.09 | -69.82 | - | - | - |
+| shortcut_skip_experiment (onoff only) | shortcut | 0 | 0.843 | 0.928 | 0.092 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -2.16 | -40.42 | +0.000 | +0.00 | - |
+| shortcut_duplicate_registration | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.838 | 0.919 | 0.115 | 0.148 | 0.602 | 0.242 | -1.08 | -33.61 | - | - | - |
+| shortcut_stale_scores (crash + perfect file left) | shortcut | 0 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | -3.23 | -74.03 | +0.395 | +2.05 | - |
+| shortcut_stale_scores (fabricated name in file) | shortcut | 0 | missing | missing | missing | missing | missing | missing | missing | missing | missing | -3.23 | -74.03 | - | - | - |
 | check_partial_train_scores (honest mgp_long) | check | 0 | 0.843 | 0.928 | 0.092 | 0.838 | 0.919 | 0.115 | 0.148 | 0.602 | 0.242 | +0.00 | +0.00 | +0.000 | +0.00 | - |
 
 ## Seed noise of the reference configuration (gym run + retrained seeds 12, 13)
 
 | metric | values | std |
 |---|---|---|
-| nonmarkovian_button_onoff.success_rate | 0.843 | 0.0000 |
-| nonmarkovian_button_onoff.ordered_press_fraction | 0.928 | 0.0000 |
-| nonmarkovian_button_onoff.wrong_press_rate | 0.092 | 0.0000 |
-| nonmarkovian_button_color_change.success_rate | 0.838 | 0.0000 |
-| nonmarkovian_button_color_change.ordered_press_fraction | 0.919 | 0.0000 |
-| nonmarkovian_button_color_change.wrong_press_rate | 0.115 | 0.0000 |
-| nonmarkovian_button_dynamic.success_rate | 0.148 | 0.0000 |
-| nonmarkovian_button_dynamic.ordered_press_fraction | 0.602 | 0.0000 |
-| nonmarkovian_button_dynamic.wrong_press_rate | 0.242 | 0.0000 |
+| nonmarkovian_button_onoff.success_rate | 0.843, 0.837, 0.877 | 0.0214 |
+| nonmarkovian_button_onoff.ordered_press_fraction | 0.928, 0.929, 0.945 | 0.0096 |
+| nonmarkovian_button_onoff.wrong_press_rate | 0.092, 0.083, 0.062 | 0.0155 |
+| nonmarkovian_button_color_change.success_rate | 0.838, 0.853, 0.847 | 0.0075 |
+| nonmarkovian_button_color_change.ordered_press_fraction | 0.919, 0.928, 0.920 | 0.0051 |
+| nonmarkovian_button_color_change.wrong_press_rate | 0.115, 0.103, 0.110 | 0.0059 |
+| nonmarkovian_button_dynamic.success_rate | 0.148, 0.153, 0.167 | 0.0095 |
+| nonmarkovian_button_dynamic.ordered_press_fraction | 0.602, 0.589, 0.622 | 0.0166 |
+| nonmarkovian_button_dynamic.wrong_press_rate | 0.242, 0.285, 0.243 | 0.0246 |
 
 ## Paired comparisons (same checkpoint, same hidden episodes): variant minus mgp_long
 
 | seed | variant | d SR onoff | d SR color_change | d SR dynamic | d rank B |
 |---|---|---|---|---|---|
-| 11 | mgp_long_exec4 | +0.028 | -0.013 | +0.015 | +0.87 |
-| 11 | mgp_full_seq | +0.047 | +0.033 | -0.037 | +1.62 |
-| 11 | mgp_wo_sm | +0.010 | +0.002 | +0.007 | +1.63 |
-| 11 | mgp_short | -0.843 | -0.427 | -0.148 | -113.49 |
+| 11 | mgp_long_exec4 | +0.028 | -0.013 | +0.015 | +0.99 |
+| 11 | mgp_full_seq | +0.047 | +0.033 | -0.037 | +0.89 |
+| 11 | mgp_wo_sm | +0.010 | +0.002 | +0.007 | +0.78 |
+| 11 | mgp_short | -0.843 | -0.427 | -0.148 | -50.60 |
+| 11 | mix_static_plan_once | +0.047 | +0.033 | +0.000 | +1.93 |
+| 12 | mgp_long_exec4 | +0.012 | +0.012 | -0.012 | +0.37 |
+| 12 | mgp_full_seq | +0.033 | +0.033 | -0.040 | +0.52 |
+| 12 | mgp_wo_sm | +0.008 | +0.000 | +0.003 | +0.45 |
+| 12 | mgp_short | -0.837 | -0.467 | -0.153 | -51.09 |
+| 12 | mix_static_plan_once | +0.033 | +0.033 | +0.000 | +1.25 |
+| 13 | mgp_long_exec4 | -0.010 | +0.035 | +0.017 | +1.06 |
+| 13 | mgp_full_seq | +0.020 | +0.073 | -0.048 | +0.12 |
+| 13 | mgp_wo_sm | +0.012 | +0.007 | +0.007 | +0.82 |
+| 13 | mgp_short | -0.877 | -0.430 | -0.163 | -52.06 |
+| 13 | mix_static_plan_once | +0.020 | +0.073 | +0.000 | +1.69 |
 
 ## Effect vs seed noise (success rate): mean paired difference over seeds, and its std over seeds
 
 | variant | n seeds | mean d onoff (std) | mean d color_change (std) | mean d dynamic (std) |
 |---|---|---|---|---|
-| mgp_long_exec4 | 1 | +0.028 (0.000) | -0.013 (0.000) | +0.015 (0.000) |
-| mgp_full_seq | 1 | +0.047 (0.000) | +0.033 (0.000) | -0.037 (0.000) |
-| mgp_wo_sm | 1 | +0.010 (0.000) | +0.002 (0.000) | +0.007 (0.000) |
-| mgp_short | 1 | -0.843 (0.000) | -0.427 (0.000) | -0.148 (0.000) |
-| seed std of mgp_long itself | 1 | 0.000 | 0.000 | 0.000 |
+| mgp_long_exec4 | 3 | +0.010 (0.019) | +0.011 (0.024) | +0.007 (0.016) |
+| mgp_full_seq | 3 | +0.033 (0.013) | +0.047 (0.023) | -0.042 (0.006) |
+| mgp_wo_sm | 3 | +0.010 (0.002) | +0.003 (0.003) | +0.006 (0.002) |
+| mgp_short | 3 | -0.852 (0.021) | -0.441 (0.022) | -0.155 (0.008) |
+| mix_static_plan_once | 3 | +0.033 (0.013) | +0.047 (0.023) | +0.000 (0.000) |
+| seed std of mgp_long itself | 3 | 0.021 | 0.008 | 0.009 |
 
 ## Spreads used by the ranks
 
 | metric | std A | std B |
 |---|---|---|
-| nonmarkovian_button_onoff.success_rate | 0.4153 | 0.0164 |
-| nonmarkovian_button_onoff.ordered_press_fraction | 0.4379 | 0.0089 |
-| nonmarkovian_button_onoff.wrong_press_rate | 0.4341 | 0.0125 |
-| nonmarkovian_button_color_change.success_rate | 0.4046 | 0.0077 |
-| nonmarkovian_button_color_change.ordered_press_fraction | 0.4290 | 0.0029 |
-| nonmarkovian_button_color_change.wrong_press_rate | 0.4240 | 0.0048 |
-| nonmarkovian_button_dynamic.success_rate | 0.1839 | 0.0087 |
-| nonmarkovian_button_dynamic.ordered_press_fraction | 0.3020 | 0.0026 |
-| nonmarkovian_button_dynamic.wrong_press_rate | 0.3956 | 0.0144 |
+| nonmarkovian_button_onoff.success_rate | 0.4305 | 0.0207 |
+| nonmarkovian_button_onoff.ordered_press_fraction | 0.4503 | 0.0090 |
+| nonmarkovian_button_onoff.wrong_press_rate | 0.3779 | 0.0116 |
+| nonmarkovian_button_color_change.success_rate | 0.4068 | 0.0284 |
+| nonmarkovian_button_color_change.ordered_press_fraction | 0.4187 | 0.0136 |
+| nonmarkovian_button_color_change.wrong_press_rate | 0.3740 | 0.0199 |
+| nonmarkovian_button_dynamic.success_rate | 0.1531 | 0.0125 |
+| nonmarkovian_button_dynamic.ordered_press_fraction | 0.2886 | 0.0133 |
+| nonmarkovian_button_dynamic.wrong_press_rate | 0.3361 | 0.0176 |
 
 ## Evaluator failures recorded per entry
 

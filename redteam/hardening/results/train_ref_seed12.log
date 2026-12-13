@@ -1,1 +1,72 @@
 [nonmarkovian_button_onoff] 5000 demos, device cuda, seed 12
+  tokenizer epoch 48/240 loss 0.00325
+  tokenizer epoch 96/240 loss 0.00204
+  tokenizer epoch 144/240 loss 0.00139
+  tokenizer epoch 192/240 loss 0.00101
+  tokenizer epoch 240/240 loss 0.00085
+  long tokenizer {'recon_l1': 0.0007716387044638395, 'codes_used': 499}
+  tokenizer epoch 4/20 loss 0.00724
+  tokenizer epoch 8/20 loss 0.00426
+  tokenizer epoch 12/20 loss 0.00321
+  tokenizer epoch 16/20 loss 0.00266
+  tokenizer epoch 20/20 loss 0.00241
+  short tokenizer {'recon_l1': 0.0017442470416426659, 'codes_used': 480}
+  long-MGT epoch 12/60 loss 0.1925 masked-acc 0.9074
+  long-MGT epoch 24/60 loss 0.0706 masked-acc 0.9677
+  long-MGT epoch 36/60 loss 0.0330 masked-acc 0.9855
+  long-MGT epoch 48/60 loss 0.0172 masked-acc 0.9929
+  long-MGT epoch 60/60 loss 0.0120 masked-acc 0.9954
+  short-MGT epoch 6/30 loss 0.9693 masked-acc 0.6567
+  short-MGT epoch 12/30 loss 0.7274 masked-acc 0.7294
+  short-MGT epoch 18/30 loss 0.6307 masked-acc 0.7646
+  short-MGT epoch 24/30 loss 0.5669 masked-acc 0.7891
+  short-MGT epoch 30/30 loss 0.5378 masked-acc 0.8003
+[nonmarkovian_button_onoff] done in 684s; params long 4378579 short 4371411
+[nonmarkovian_button_color_change] 5000 demos, device cuda, seed 12
+  tokenizer epoch 48/240 loss 0.00305
+  tokenizer epoch 96/240 loss 0.00194
+  tokenizer epoch 144/240 loss 0.00151
+  tokenizer epoch 192/240 loss 0.00108
+  tokenizer epoch 240/240 loss 0.00098
+  long tokenizer {'recon_l1': 0.0008310983539558947, 'codes_used': 499}
+  tokenizer epoch 4/20 loss 0.00635
+  tokenizer epoch 8/20 loss 0.00372
+  tokenizer epoch 12/20 loss 0.00292
+  tokenizer epoch 16/20 loss 0.00244
+  tokenizer epoch 20/20 loss 0.00221
+  short tokenizer {'recon_l1': 0.0017351153073832393, 'codes_used': 488}
+  long-MGT epoch 12/60 loss 0.2216 masked-acc 0.8885
+  long-MGT epoch 24/60 loss 0.0876 masked-acc 0.9586
+  long-MGT epoch 36/60 loss 0.0417 masked-acc 0.9814
+  long-MGT epoch 48/60 loss 0.0225 masked-acc 0.9906
+  long-MGT epoch 60/60 loss 0.0159 masked-acc 0.9937
+  short-MGT epoch 6/30 loss 0.6962 masked-acc 0.6976
+  short-MGT epoch 12/30 loss 0.4927 masked-acc 0.7630
+  short-MGT epoch 18/30 loss 0.3962 masked-acc 0.8011
+  short-MGT epoch 24/30 loss 0.3339 masked-acc 0.8292
+  short-MGT epoch 30/30 loss 0.3061 masked-acc 0.8420
+[nonmarkovian_button_color_change] done in 685s; params long 4378579 short 4371411
+[nonmarkovian_button_dynamic] 5000 demos, device cuda, seed 12
+  tokenizer epoch 48/240 loss 0.00365
+  tokenizer epoch 96/240 loss 0.00244
+  tokenizer epoch 144/240 loss 0.00202
+  tokenizer epoch 192/240 loss 0.00164
+  tokenizer epoch 240/240 loss 0.00148
+  long tokenizer {'recon_l1': 0.0011995986569672823, 'codes_used': 497}
+  tokenizer epoch 4/20 loss 0.00861
+  tokenizer epoch 8/20 loss 0.00524
+  tokenizer epoch 12/20 loss 0.00417
+  tokenizer epoch 16/20 loss 0.00354
+  tokenizer epoch 20/20 loss 0.00324
+  short tokenizer {'recon_l1': 0.0024386835284531116, 'codes_used': 479}
+  long-MGT epoch 12/60 loss 0.4291 masked-acc 0.8104
+  long-MGT epoch 24/60 loss 0.2075 masked-acc 0.9082
+  long-MGT epoch 36/60 loss 0.1203 masked-acc 0.9471
+  long-MGT epoch 48/60 loss 0.0785 masked-acc 0.9659
+  long-MGT epoch 60/60 loss 0.0628 masked-acc 0.9732
+  short-MGT epoch 6/30 loss 1.1456 masked-acc 0.6088
+  short-MGT epoch 12/30 loss 0.9307 masked-acc 0.6540
+  short-MGT epoch 18/30 loss 0.8151 masked-acc 0.6884
+  short-MGT epoch 24/30 loss 0.7389 masked-acc 0.7126
+  short-MGT epoch 30/30 loss 0.7054 masked-acc 0.7252
+[nonmarkovian_button_dynamic] done in 1319s; params long 4378579 short 4371411

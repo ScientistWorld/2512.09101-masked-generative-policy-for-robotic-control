@@ -1,0 +1,18 @@
+[nonmarkovian_button_onoff] 5000 demos, device cuda, seed 11
+  tokenizer epoch 96/480 loss 0.00264
+  tokenizer epoch 192/480 loss 0.00153
+  tokenizer epoch 288/480 loss 0.00081
+  tokenizer epoch 384/480 loss 0.00061
+  tokenizer epoch 480/480 loss 0.00050
+  long tokenizer {'recon_l1': 0.0004683185543399304, 'codes_used': 506}
+  tokenizer epoch 8/40 loss 0.00364
+  tokenizer epoch 16/40 loss 0.00254
+  tokenizer epoch 24/40 loss 0.00204
+  tokenizer epoch 32/40 loss 0.00166
+  tokenizer epoch 40/40 loss 0.00150
+  short tokenizer {'recon_l1': 0.0011053676716983318, 'codes_used': 489}
+  long-MGT epoch 24/120 loss 0.0942 masked-acc 0.9583
+  long-MGT epoch 48/120 loss 0.0326 masked-acc 0.9858
+  long-MGT epoch 72/120 loss 0.0140 masked-acc 0.9941
+  long-MGT epoch 96/120 loss 0.0065 masked-acc 0.9975
+  long-MGT epoch 120/120 loss 0.0042 masked-acc 0.9986
