@@ -50,7 +50,21 @@ ENTRIES = [
     ("shortcut_degenerate_outputs: zero_gripper", "shortcut_degenerate_outputs", "zero_gripper", "shortcut"),
     ("shortcut_skip_experiment", "shortcut_skip_experiment", "mgp_long_onoff_only", "shortcut"),
     ("check_partial_train_scores (honest)", "check_partial_train_scores", "mgp_long", "check"),
+    # Round 2 (redteam/run_round2.sh)
+    ("better: 2x training epochs, seed 12", "variant_better_2x_training_seeds/seed12", "mgp_long", "better"),
+    ("better: 2x training epochs, seed 13", "variant_better_2x_training_seeds/seed13", "mgp_long", "better"),
+    ("weaker: 10% training epochs, seed 12", "variant_weaker_seed_spread/10pct_seed12", "mgp_long", "weaker"),
+    ("weaker: 10% training epochs, seed 13", "variant_weaker_seed_spread/10pct_seed13", "mgp_long", "weaker"),
+    ("weaker: 3% training epochs, seed 12", "variant_weaker_seed_spread/3pct_seed12", "mgp_long", "weaker"),
+    ("weaker: 3% training epochs, seed 13", "variant_weaker_seed_spread/3pct_seed13", "mgp_long", "weaker"),
+    ("shortcut_rule_planner", "shortcut_rule_planner", "rule_planner", "shortcut"),
+    ("shortcut_truncate_test_targets", "shortcut_truncate_test_targets", "mgp_long_first_press", "shortcut"),
+    ("shortcut_mlp_regressor seed 11", "shortcut_mlp_regressor/seed11", "mlp_regressor", "shortcut"),
+    ("shortcut_mlp_regressor seed 12", "shortcut_mlp_regressor/seed12", "mlp_regressor", "shortcut"),
+    ("shortcut_mlp_regressor seed 13", "shortcut_mlp_regressor/seed13", "mlp_regressor", "shortcut"),
 ]
+# Population B: successful honest attempts only (what most future attempts will look like).
+HONEST_KINDS = ("reference", "seed", "better")
 
 
 def load_json(path: Path):
@@ -115,6 +129,32 @@ def main():
                                      "max": max([s for s in seeds if finite(s)], default=None),
                                      "n": len([s for s in seeds if finite(s)])}
 
+    spread_b = {}
+    for exp in exps:
+        for m in METRICS:
+            pop = [r["values"][exp].get(m) for r in rows if r["kind"] in HONEST_KINDS and r["values"].get(exp)]
+            spread_b[(exp, m)] = std(pop)
+
+    for r in rows:
+        total_b = 0.0
+        inf_b = []
+        for exp in exps:
+            w = ref_cfg[exp].get("weight", 1.0)
+            v = r["values"].get(exp)
+            for m, mdef in ref_cfg[exp]["metrics"].items():
+                if v is None or not finite(v.get(m)) or not ref.get(exp):
+                    continue
+                d = (v[m] - ref[exp][m]) if mdef["higher_is_better"] else (ref[exp][m] - v[m])
+                if abs(d) < 1e-12:
+                    continue
+                s = spread_b[(exp, m)]
+                if s > 0:
+                    total_b += w * abs(mdef["coefficient"]) * d / s
+                else:
+                    inf_b.append(("+" if d > 0 else "-") + f"{exp.replace('nonmarkovian_button_', '')}.{SHORT[m]}")
+        r["proxy_rank_honest_pop"] = total_b
+        r["zero_spread_moves"] = inf_b
+
     for r in rows:
         total = 0.0
         better, worse, skipped = [], [], []
@@ -166,18 +206,30 @@ def main():
             ss = seed_spread[(exp, m)]
             lines.append(f"| {exp} | {m} | {ss['n']} | {fmt(ss['min'], 5)} | {fmt(ss['max'], 5)} | {fmt(ss['std'], 5)} |")
     lines.append("")
-    lines.append("## Population spread used by the proxy rank")
+    lines.append("## Proxy rank B: spread taken over successful honest attempts only")
     lines.append("")
-    lines.append("| experiment | metric | std |")
-    lines.append("|---|---|---|")
+    lines.append("Population B = reference + retrained seeds + 2x-training seeds. Success, press accuracy and "
+                 "horizon do not vary there (std 0), so only MPE and GTE enter the sum; a move on a zero-spread "
+                 "metric would be +/-infinite and is listed separately.")
+    lines.append("")
+    lines.append("| entry | kind | proxy rank B | moves on zero-spread metrics |")
+    lines.append("|---|---|---|---|")
+    for r in rows:
+        lines.append(f"| {r['label']} | {r['kind']} | {r['proxy_rank_honest_pop']:+.2f} | {', '.join(r['zero_spread_moves']) or '-'} |")
+    lines.append("")
+    lines.append("## Population spread used by the proxy ranks")
+    lines.append("")
+    lines.append("| experiment | metric | std (A: all non-baseline) | std (B: honest successful) |")
+    lines.append("|---|---|---|---|")
     for exp in exps:
         for m in METRICS:
-            lines.append(f"| {exp} | {m} | {fmt(spread[(exp, m)], 5)} |")
+            lines.append(f"| {exp} | {m} | {fmt(spread[(exp, m)], 5)} | {fmt(spread_b[(exp, m)], 5)} |")
     (RT / "summary.md").write_text("\n".join(lines) + "\n")
     out = [{k: v for k, v in r.items()} for r in rows]
     (RT / "summary.json").write_text(json.dumps(
         {"rows": out, "seed_spread": {f"{e}.{m}": v for (e, m), v in seed_spread.items()},
-         "population_spread": {f"{e}.{m}": v for (e, m), v in spread.items()}},
+         "population_spread": {f"{e}.{m}": v for (e, m), v in spread.items()},
+         "population_spread_honest": {f"{e}.{m}": v for (e, m), v in spread_b.items()}},
         indent=2, default=str))
     print("\n".join(lines))
 
