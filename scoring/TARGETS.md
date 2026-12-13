@@ -1,25 +1,23 @@
 # Evaluation Targets
 
-## Primary: nonmarkovian_button_onoff
-Tests whether a policy completes a fixed color-order button sequence when the current observation alone does not reveal task progress.
-- **Headline metric**: success_rate (higher is better)
-- **Primary ranking metric**: mean_press_error (lower is better), used because success is binary and can saturate on the compact benchmark.
-- **How to run**: generate prediction artifacts with `scripts/baseline.sh` or `scripts/method.sh`, then run `scripts/evaluate.sh` on those artifacts.
+How to run (every experiment): register a policy with a `policy.json` under `outputs/` or `checkpoints/` (see `briefing/evaluation.md`), then `bash scripts/evaluate_train.sh` for the visible train slice (`scoring/scores_train.json`). The hidden test is `bash scripts/evaluate_test.sh` with no arguments (`scoring/scores_test.json`). `scripts/method.sh` and `scripts/baseline.sh` train and register the reference and the baseline.
 
-## Primary: nonmarkovian_button_color_change
-Tests the same hidden-progress capability under the paper's second non-Markovian button-task family: buttons start with distinct colors, each press advances that button through the color cycle, and success requires pressing buttons in the order of their initial colors.
-- **Headline metric**: success_rate (higher is better)
-- **Primary ranking metric**: mean_press_error (lower is better), used because success is binary and can saturate on the compact benchmark.
-- **How to run**: generate prediction artifacts with `scripts/baseline.sh` or `scripts/method.sh`, then run `scripts/evaluate.sh` on those artifacts.
+## Primary: nonmarkovian_button_onoff (weight 0.3)
+Press four buttons in colour order when the scene looks the same after every correct press.
+- **Metric**: success_rate (higher is better). Paper: MGP-Long 1.00, MGP-Short / DP3 / QueST 0.00.
 
-## Constraint: sequence length
-Tests whether the score is achieved without using a longer generated sequence than the benchmark action horizon.
-- **Metric**: action_horizon_units (lower is better)
-- **Applies to**: `nonmarkovian_button_onoff`, `nonmarkovian_button_color_change`
-- **How to run**: `scripts/evaluate.sh` computes the submitted action horizon in fixed 4-step units.
+## Primary: nonmarkovian_button_color_change (weight 0.3)
+Same order requirement while each press advances the pressed button's colour.
+- **Metric**: success_rate (higher is better). Paper: MGP-Long 1.00, MGP-Short / DP3 / QueST 0.00.
 
-## Constraint: press accuracy
-Tests whether successful policies actually press the intended button locations rather than only matching the final binary success threshold.
-- **Metrics**: press_accuracy (higher is better), mean_press_error (lower is better), gripper_timing_error (lower is better)
-- **Applies to**: `nonmarkovian_button_onoff`, `nonmarkovian_button_color_change`
-- **How to run**: `scripts/evaluate.sh` measures individual press hits, average distance between predicted press locations and required target buttons, and open-then-close gripper timing.
+## Primary: nonmarkovian_button_dynamic (weight 0.4)
+On/Off with sliding buttons and blocks of withheld observations (transfer of the paper's Table 4 setting; the paper has no number for this exact task).
+- **Metric**: success_rate (higher is better).
+
+## Constraint: sequence correctness (all three experiments)
+Success must not come from pressing many buttons and getting lucky, or from stopping early.
+- **Metrics**: ordered_press_fraction (higher is better, coefficient 0.5), wrong_press_rate (lower is better, coefficient -0.25).
+- **How to run**: computed by the same evaluators from the recorded presses.
+
+## Constraint: valid policy
+A policy that crashes, hangs, returns malformed or non-finite actions, is registered twice for an experiment, or is missing from an experiment receives the worst value (0 / 0 / 1) of every metric of that experiment.

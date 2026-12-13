@@ -1,3 +1,5 @@
+> **Superseded.** These notes describe the earlier open-loop gym (prediction artifacts, `data/button_task.py`). The final closed-loop gym, its evaluators and the hardening checks are documented in `HARDENING.md`, `briefing/evaluation.md` and `scoring/`.
+
 # Train/Test Evaluation Design Notes
 
 ## Checked

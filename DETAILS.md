@@ -14,9 +14,7 @@ The paper addresses visuomotor imitation learning from expert demonstrations, wh
 - On 50 single-task Meta-World tasks, the reported average success rate is 0.637 with 3 ms per-step inference and 135 ms per-sequence inference.
 - On LIBERO-90 multi-task training, the reported average success rate is 0.889 with lower per-step latency than autoregressive baselines.
 - On long-horizon and robustness settings, the paper reports improved success on LIBERO-Long, missing-observation Meta-World, dynamic Meta-World, and two non-Markovian button-press tasks.
-- This reproduction implements a scaled MGP environment for the two non-Markovian button tasks. In the final run, MGP-Long achieved 1.0 success on both compact tasks, while MGP-Short and the memoryless baseline achieved 0.0.
-
----
+- This gym reproduces the paper's non-Markovian button-press claim (Table 5) in a closed-loop 2-D tabletop simulator with coloured point-cloud observations and random continuous layouts, plus a third experiment that transfers the paper's dynamic-object and missing-observation robustness setting (Table 4) to the same task. On the hidden test (600 episodes per experiment), the reproduced MGP-Long reaches about 0.84 success on On/Off and Color Change against 0.0 and about 0.41 for MGP-Short and 0.0 for a Markovian behaviour-cloning baseline; the dynamic experiment is far from solved (about 0.15). See HARDENING.md for seed noise and the shortcut checks.
 
 # Problem Definition
 
@@ -32,7 +30,9 @@ Robots executing manipulation tasks need low-latency decisions, high success rat
 
 A successful solution should achieve high task success on standard simulated manipulation benchmarks, keep inference latency low per control step and per planned sequence, and maintain performance under partial observability, dynamic scene changes, and non-Markovian task structure.
 
----
+## In This Gym
+
+The gym asks the non-Markovian part of this question in a compact closed-loop simulator: a policy sees a coloured point cloud and the robot state each step and must press four buttons in a fixed colour order, although the scene does not show how far the sequence has progressed. A third experiment adds sliding buttons and blocks of missing observations. Latency is not scored (hardware differs between runs); success and the press-error constraints are.
 
 # Paper's Method
 
@@ -61,37 +61,33 @@ Secondary claims:
 - Two-stage tokenization introduces negligible action reconstruction error in the reported setting.
 - The confidence scores used for refinement are meaningful: low-confidence tokens change more often when resampled and correspond to difficult or changing parts of the trajectory.
 
----
-
 # Evaluation
 
-## Metrics
+## Metrics (scored by this gym)
 
-- **Success rate (SR)**: fraction of evaluation episodes completed successfully; higher is better.
-- **Robustness success rate**: success rate under observation dropout, moving objects or obstacles, or non-Markovian task aliases; higher is better.
-- **Action accuracy**: distance from commanded press locations to required targets, plus gripper timing error where the task has a gripper channel; lower is better for errors.
-- **Action horizon**: number of fixed-size action chunks submitted for an episode; lower is better when success is comparable.
-- **Model and training cost**: parameter count, training-step count, or samples processed; lower is better when success is comparable. Wall-clock latency may be reported for context, but it is not a scored gym metric because hardware differs across runs.
+Every policy is rolled out closed loop in the button simulator; the evaluator records every press and computes, per experiment:
+
+- **success_rate** (higher is better, primary): fraction of episodes in which all four buttons were pressed in the required order within the horizon (128 steps), with no wrong press. This is the paper's metric.
+- **ordered_press_fraction** (higher is better, constraint): mean fraction of the four required presses completed in order before the episode ended or failed.
+- **wrong_press_rate** (lower is better, constraint): fraction of episodes with a press on a button that was not the next required one (this ends the episode's chance of success).
+
+A policy that crashes, hangs, returns a wrong shape or non-finite actions, is registered twice or is missing from an experiment receives the worst value of every metric of that experiment (0, 0, 1). Latency is reported by the paper but not scored here, because hardware differs across runs.
+
+Experiment weights in the overall ranking: On/Off 0.3, Color Change 0.3, Dynamic 0.4.
 
 ## Baselines and Targets
 
-Primary simulation targets from the paper:
+Paper targets (Table 5, non-Markovian button press, 20 rollouts): MGP-Long 1.00 on both tasks; DP3, QueST and MGP-Short 0.00. Paper Table 4 (Meta-World): dynamic objects MGP-Long 0.436, MGP w/o SM 0.396, MGP-Full-Seq 0.10; observation missing (p = 0.35) MGP-Long 0.525, w/o SM 0.477, Full-Seq 0.34. The paper's other benchmarks (Meta-World 50 tasks, LIBERO-90, LIBERO-Long, real robot) are not part of this gym.
 
-- Meta-World single-task, 50 tasks: average SR 0.637, 3 ms/step, 135 ms/sequence.
-- Meta-World long-horizon subset, 10 hard/very-hard tasks: average SR 0.563.
-- LIBERO-90 multi-task: average SR 0.889.
-- LIBERO-Long multi-task: average SR 0.820.
-- Observation-missing Meta-World hard/very-hard tasks at dropout probability 0.35: average SR 0.525.
-- Dynamic Meta-World, five modified tasks: average SR 0.436.
-- Two non-Markovian button-press tasks: SR 1.00 on both tasks.
-
-Reference baselines include Diffusion Policy, 3D Diffusion Policy/DP3, Simple-DP3, Consistency Policy, FlowPolicy, QueST, VQ-BeT, PRISE, ACT, ResNet-T, and full-sequence planning variants where applicable.
+Gym reference (hidden test, seed 11): `mgp_long` 0.843 / 0.838 / 0.148 success on On/Off / Color Change / Dynamic; `mgp_short` 0.0 / 0.41 / 0.0; `bc_markov` (Markovian point-cloud behaviour cloning, the gym's stand-in for DP3) 0.0 on all three.
 
 ## Evaluation Protocol
 
-Use the same observations, robot state inputs, action space, visual encoders, demonstration counts, and held-out evaluation episodes for all compared methods. Meta-World single-task results use 10 expert demonstrations per task, 20 evaluation episodes every 1000 iterations, 3 seeds, and average the top-5 success rates per task. LIBERO-90 uses 50 demonstrations per task and evaluates each task on 50 held-out episodes from the predefined set.
-
-Robustness evaluations should use the same trained-task setup as the standard benchmark and only alter the evaluation environment: observation dropout during inference, moving scene elements in the five dynamic Meta-World tasks, or the specified non-Markovian button-press tasks. Latency should be measured under a consistent hardware and batching setup and reported separately from scored success and artifact-derived constraints.
+- Train data: 5000 expert demonstrations per experiment (`data/demos/<experiment>.npz`: per-step states, actions, button layouts and where each button actually registers a press). Nothing else may be used for training.
+- Visible train slice: 300 fixed episodes per experiment (`eval/train/episodes/`), scored by `bash scripts/evaluate_train.sh` into `scoring/scores_train.json`.
+- Hidden test: 600 episodes per experiment drawn from a private distribution of layouts and press points; `bash scripts/evaluate_test.sh` (no arguments) scores every policy registered under `outputs/` or `checkpoints/` and writes `scoring/scores_test.json`. It never retrains anything.
+- Submission interface: a `policy.json` next to the checkpoint registers one or more policy commands for one experiment; the evaluator starts each command as a subprocess and drives it step by step (reset / step / close messages; see `eval/train/evaluate.py` and `data/policy_io.py`). All episodes of an experiment run as one batch. Each step the policy receives the point cloud, the robot state and an `obs_valid` flag (False when the observation is withheld) and returns an absolute end-effector target and a press command for every episode.
+- Policies must not read files under `eval/test/`; the hidden-test evaluator hides its private data while policies run.
 
 ---
 

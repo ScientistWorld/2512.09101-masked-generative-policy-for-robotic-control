@@ -59,3 +59,7 @@
 - Refresh job `82f13e8c-258` completed successfully after the leakage fix and passed `python validate.py --compare`.
 - Regenerated data archives no longer contain held-out `test_stage_obs`; evaluation uses artifact predictions and fixed benchmark labels only.
 - Corrected scores still support the reproduced claim on both compact settings: `mgp_long` reached 1.0 success, while `mgp_short` and `memoryless_short` remained at 0.0.
+
+### [2026-12-13] - core_claim_plus
+- Final hardening iteration rebuilt the gym as a closed-loop button simulator with coloured point-cloud observations, random continuous layouts, private actuation points learnable only from the 5000 committed demonstrations per experiment, and a third experiment (sliding buttons + observation dropout) transferring the paper's Table 4 setting. See `HARDENING.md`.
+- The paper's MGP algorithm is unchanged (VQ action tokenizers, masked generative transformer, MGP-Long confidence-based re-masking and refinement, MGP-Short). Hidden-test success: `mgp_long` 0.843 / 0.838 / 0.148 vs `mgp_short` 0.000 / 0.412 / 0.000 and `bc_markov` 0 on On/Off / Color Change / Dynamic: the paper's Table 5 direction holds (MGP-Short on Color Change is above the paper's 0.00; documented).

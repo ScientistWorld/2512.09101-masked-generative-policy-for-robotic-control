@@ -1,5 +1,17 @@
 # Progress
 
+## Current State (final hardening iteration, 2026-12)
+
+The gym was rebuilt in the final iteration so that the hidden test rewards science (details, numbers and every shortcut check in `HARDENING.md`):
+
+- **Task.** Closed-loop 2-D button simulator (`data/button_env.py`, byte-identical copies in `eval/train/` and `eval/test/`) with coloured point-cloud observations, random continuous layouts and three experiments: On/Off, Color Change (paper Table 5) and Dynamic (sliding buttons + blocked observation dropout, transfer of Table 4). Buttons register presses only at private actuation points (a smooth random field keyed by a secret in `eval/test/`), which the 5000 committed demonstrations per experiment reveal but observations do not.
+- **Method.** Unchanged paper algorithm: VQ-VAE action tokenizers (long 128->32 tokens, short 16-step windows), masked generative transformer with point encoder, MGP-Long (2-iteration initial plan, posterior-confidence re-masking of 70% of unexecuted tokens, r = 2, execute 12) and MGP-Short (16-step chunks, execute 8), ablations `mgp_full_seq` and `mgp_wo_sm`; baseline `bc_markov`. Policies are served as subprocesses through `policy.json`.
+- **Evaluators.** `eval/train` (300 committed episodes) and `eval/test` (600 private episodes per experiment) recompute every metric from the simulator's press log; failures and missing entries score the worst value.
+- **Reference (hidden test, seed 11).** `mgp_long` success 0.843 / 0.838 / 0.148 (On/Off / Color Change / Dynamic); `mgp_short` 0.0 / 0.412 / 0.0; `bc_markov` 0.0 / 0.0 / 0.0.
+- **Known deviation.** In the closed-loop Color Change task MGP-Short succeeds about 41% of the time (paper: 0.00), because every stage has a distinct colour multiset and only which of two same-coloured buttons is the original is ambiguous; `validate.py --post-design` flags this gap. The direction of the paper's claim (Long >> Short) holds.
+
+Everything below is the history of earlier iterations on the previous open-loop gym.
+
 ## What Works
 
 - Initial paper briefing and scoring scaffold have been filled from `paper/2512.09101.md`.

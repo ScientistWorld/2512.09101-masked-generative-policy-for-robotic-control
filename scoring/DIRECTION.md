@@ -1,16 +1,16 @@
 # Research Direction
 
 ## Research Problem
-This benchmark focuses on fast, robust generative visuomotor imitation learning. The central question is whether a policy can generate useful action sequences for manipulation with low inference latency while retaining enough temporal structure to handle long-horizon, dynamic, and partially observable tasks.
+This benchmark focuses on generative visuomotor imitation policies that must keep a coherent multi-step plan while reacting closed loop: the task's progress is not visible in the current frame, buttons may move, and observations may drop out. The question is how a learned policy should represent, generate, maintain and revise sequence-level action plans from demonstrations.
 
 ## Core Contribution
-Scientist improvements should stay within sequence-level generative imitation policies for robot control. The intended research direction is to improve how a policy represents, generates, maintains, and updates multi-step action plans while remaining lightweight enough for closed-loop use.
+Improvements should come from the learned policy: how it represents action sequences, how it generates and revises its plan from new observations, how it uses its own history, and how it is trained from the demonstrations.
 
 ## Approach Scope
-Work may focus on action representation, sequence generation, uncertainty or confidence estimation, update cadence, observation conditioning, or training objectives for this family of policies. Architectural changes are in scope when the submitted policy remains a single lightweight generative visuomotor policy that outputs complete action sequences or sequence segments.
+In scope: action representation and tokenisation, sequence generation and refinement, confidence or uncertainty estimation, replanning cadence, memory of executed actions or past observations, observation encoders, training objectives and data augmentation of the given demonstrations. The policy must remain a single lightweight learned visuomotor policy.
 
 ## Out of Bounds
-- Replacing the core policy with a substantially different paradigm whose performance comes from slow iterative sampling, purely step-by-step next-action generation, or an external planner rather than compact sequence generation.
-- Using a classical planner, model-predictive controller, reinforcement-learning fine-tuning loop, or privileged simulator state as the main source of performance.
-- Using ensembles or test-time selection among multiple independently trained policies.
-- Changing the benchmark task definitions to make long-horizon, dynamic, missing-observation, or non-Markovian settings easier.
+- Hand-written controllers or task scripts as the main source of performance: hard-coding the colour order, the progress logic or the press geometry, with learning confined to a small side component (for example a scripted perception-and-sequencing pipeline that only looks up press offsets in the demonstrations). Such a pipeline beats the reference on the hidden test (see HARDENING.md) but bypasses the research question.
+- Classical planners, model-predictive control, reinforcement-learning fine-tuning in the simulator, or privileged simulator state.
+- Ensembles or test-time selection among independently trained policies.
+- Changing task definitions, evaluators or the private test data.
