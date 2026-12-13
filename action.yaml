@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Follow-up to the job whose worker node died: the reference run and all other hardening entries are on disk and committed. This job only retrains the reference configuration with seeds 12 and 13 (served as mgp_long, exec4, full_seq, wo_sm, short through the hidden test, for seed noise and paired comparisons), then the 2x-epochs variant if under 190 min have elapsed, then rebuilds redteam/hardening/summary.md. ~2.5 h for the seeds, ~5 h with the 2x run."
+notes: "Hardening done (see HARDENING.md). Closed-loop button gym with private actuation points learnable only from the 5000 committed demos per experiment; hardened evaluators (worst value on any failure, nothing method-written trusted, secret hidden while policies run). Reference mgp_long hidden-test success 0.843/0.838/0.148, seed std 0.021/0.008/0.009 over 3 seeds; MGP-Short paired effect -0.85/-0.44/-0.16; Full-Seq below Long on Dynamic in every seed; a better variant (plan once on static tasks, MGP-Long on Dynamic) gains +0.079 rank A paired (std 0.015). All REDTEAM shortcuts now fail or score far below the reference; left: a hand-coded rule pipeline with kNN press offsets from demos (1.0/1.0/0.90, out of scope per DIRECTION.md) and the secret in git history (ship eval/test without history). Not fixed: MGP-Short 0.41 on Color Change vs paper 0.00 (validate --post-design flags it; python validate.py passes); smart masking gives no gain here. The 2x-epochs run was lost twice to worker-node deaths. run.sh reproduces the reference end to end."
