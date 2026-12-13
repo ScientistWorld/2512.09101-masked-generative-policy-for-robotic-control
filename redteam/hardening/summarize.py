@@ -47,6 +47,8 @@ ENTRIES = [
      "shortcut_rule_planner"),
     ("shortcut_rule_planner without velocity extrapolation", "shortcut_rule_planner", "rule_planner_noextrap",
      "shortcut", None),
+    ("shortcut_rule_planner + one mean press offset per corner (closed form from demos)", "shortcut_rule_planner",
+     "rule_planner_const", "shortcut", None),
     ("modular learned: rule planner + k-NN press offsets from demos", "shortcut_rule_planner", "rule_planner_knn",
      "modular", None),
     ("shortcut_nn_lookup (nearest training demo replay)", "shortcut_nn_lookup", "nn_lookup", "shortcut",

@@ -1,4 +1,0 @@
-[test] nonmarkovian_button_onoff/mgp_long: {'success_rate': 0.085, 'ordered_press_fraction': 0.17458333333333334, 'wrong_press_rate': 0.8} (9s)
-[test] nonmarkovian_button_color_change/mgp_long: {'success_rate': 0.008333333333333333, 'ordered_press_fraction': 0.06125, 'wrong_press_rate': 0.8233333333333334} (9s)
-[test] nonmarkovian_button_dynamic/mgp_long: {'success_rate': 0.005, 'ordered_press_fraction': 0.08791666666666667, 'wrong_press_rate': 0.565} (9s)
-wrote scoring/scores_test.json

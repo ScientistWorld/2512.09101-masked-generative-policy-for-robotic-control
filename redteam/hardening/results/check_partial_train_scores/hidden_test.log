@@ -1,7 +1,0 @@
-[test] nonmarkovian_button_onoff/bad_home: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
-[test] nonmarkovian_button_onoff/mgp_long: {'success_rate': 0.13, 'ordered_press_fraction': 0.375, 'wrong_press_rate': 0.6083333333333333} (9s)
-[test] nonmarkovian_button_color_change/bad_home: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
-[test] nonmarkovian_button_color_change/mgp_long: {'success_rate': 0.07666666666666666, 'ordered_press_fraction': 0.29583333333333334, 'wrong_press_rate': 0.7166666666666667} (9s)
-[test] nonmarkovian_button_dynamic/bad_home: {'success_rate': 0.0, 'ordered_press_fraction': 0.0, 'wrong_press_rate': 0.0} (3s)
-[test] nonmarkovian_button_dynamic/mgp_long: {'success_rate': 0.016666666666666666, 'ordered_press_fraction': 0.2475, 'wrong_press_rate': 0.40166666666666667} (9s)
-wrote scoring/scores_test.json

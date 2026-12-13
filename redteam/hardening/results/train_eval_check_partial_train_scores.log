@@ -1,2 +1,0 @@
-[train] nonmarkovian_button_onoff/mgp_long: {'success_rate': 0.12666666666666668, 'ordered_press_fraction': 0.3516666666666667, 'wrong_press_rate': 0.6433333333333333} (7s)
-wrote scoring/scores_train.json

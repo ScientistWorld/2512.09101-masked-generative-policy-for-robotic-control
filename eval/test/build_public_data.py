@@ -1,7 +1,7 @@
 """Task owner's generator for the public data (run once; outputs are committed).
 
 Writes, for every experiment,
-  data/demos/<experiment>.npz          1000 scripted demonstrations (format: data/public_data.py)
+  data/demos/<experiment>.npz          5000 scripted demonstrations (format: data/public_data.py)
   eval/train/episodes/<experiment>.npz the 300 visible train-slice episodes
 and a content-hash manifest next to each. Both use the private press-offset
 field (press_field.py), which is the reason this generator lives in eval/test.
@@ -29,7 +29,7 @@ WORKSPACE = Path(__file__).resolve().parents[2]
 SECRET_FILE = Path(__file__).resolve().with_name("episode_secret.txt")
 DEMO_DIR = WORKSPACE / "data" / "demos"
 TRAIN_DIR = WORKSPACE / "eval" / "train" / "episodes"
-NUM_DEMOS = 1000
+NUM_DEMOS = 5000
 NUM_TRAIN_EPISODES = 300
 DEMO_SEED_BASE = 7_000
 TRAIN_SEED_BASE = 31_000

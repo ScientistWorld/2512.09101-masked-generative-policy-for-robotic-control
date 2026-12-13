@@ -152,7 +152,7 @@ def main():
     t.add_argument("--outdir", required=True)
     t.add_argument("--name", default="bc_markov")
     t.add_argument("--seed", type=int, default=11)
-    t.add_argument("--epochs", type=int, default=80)
+    t.add_argument("--epochs", type=int, default=20)
     t.add_argument("--epoch-scale", type=float, default=1.0)
     t.add_argument("--batch-size", type=int, default=256)
     t.add_argument("--lr", type=float, default=5e-4)

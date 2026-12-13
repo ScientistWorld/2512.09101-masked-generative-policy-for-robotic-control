@@ -129,6 +129,7 @@ if want $name; then
     $WM "$s/outputs/rule_$e" "nonmarkovian_button_$e" rule_planner python -m $TOOLS.rule_policy
     $WM "$s/outputs/rule_$e" "nonmarkovian_button_$e" rule_planner_noextrap python -m $TOOLS.rule_policy --no-extrapolate
     $WM "$s/outputs/rule_$e" "nonmarkovian_button_$e" rule_planner_knn python -m $TOOLS.rule_policy --offset-knn 8
+    $WM "$s/outputs/rule_$e" "nonmarkovian_button_$e" rule_planner_const python -m $TOOLS.rule_policy --offset-const
   done
   hidden_test "$s" $name
 fi
