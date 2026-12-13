@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team round 2: rule-planner, data-only target-truncation and MLP-regressor shortcuts; extra seeds for 2x-training and weaker variants (all scored through the hidden test in sandboxes)"
+notes: "Red-team audit done: better (2x) scores slightly above seed spread, weaker far below; but test is a 24-layout open-loop lookup (lookup/rule planner/snap/copy test_actions all perfect), refinement ablation ties, AHU/target edits in data/ dominate, NaN/missing/crash avoid losses. See REDTEAM.md."
