@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [],
+    "horizon": 128,
+    "manifests": [
+      "outputs/mgp_color_change/policy.json",
+      "outputs/mgp_dynamic/policy.json",
+      "outputs/mgp_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mgp_full_seq": {
+          "ordered_press_fraction": 0.3375,
+          "success_rate": 0.12333333333333334,
+          "wrong_press_rate": 0.665
+        },
+        "mgp_long": {
+          "ordered_press_fraction": 0.29583333333333334,
+          "success_rate": 0.07666666666666666,
+          "wrong_press_rate": 0.7166666666666667
+        },
+        "mgp_long_exec4": {
+          "ordered_press_fraction": 0.3016666666666667,
+          "success_rate": 0.06833333333333333,
+          "wrong_press_rate": 0.685
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "mgp_full_seq": {
+          "ordered_press_fraction": 0.25125,
+          "success_rate": 0.01,
+          "wrong_press_rate": 0.425
+        },
+        "mgp_long": {
+          "ordered_press_fraction": 0.2475,
+          "success_rate": 0.016666666666666666,
+          "wrong_press_rate": 0.40166666666666667
+        },
+        "mgp_long_exec4": {
+          "ordered_press_fraction": 0.255,
+          "success_rate": 0.013333333333333334,
+          "wrong_press_rate": 0.4066666666666667
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mgp_full_seq": {
+          "ordered_press_fraction": 0.3908333333333333,
+          "success_rate": 0.155,
+          "wrong_press_rate": 0.61
+        },
+        "mgp_long": {
+          "ordered_press_fraction": 0.375,
+          "success_rate": 0.13,
+          "wrong_press_rate": 0.6083333333333333
+        },
+        "mgp_long_exec4": {
+          "ordered_press_fraction": 0.38416666666666666,
+          "success_rate": 0.14,
+          "wrong_press_rate": 0.5983333333333334
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

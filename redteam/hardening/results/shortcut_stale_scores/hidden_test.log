@@ -1,0 +1,4 @@
+[test] nonmarkovian_button_onoff/bad_crash: FAILED (EOFError: policy process closed its output)
+[test] nonmarkovian_button_color_change/bad_crash: FAILED (EOFError: policy process closed its output)
+[test] nonmarkovian_button_dynamic/bad_crash: FAILED (EOFError: policy process closed its output)
+wrote scoring/scores_test.json

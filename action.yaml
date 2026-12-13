@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Design sweep (~45 min): reference MGP (paper settings, fixed step budget) on the on/off and dynamic button tasks under 10 task variants (press-field strength, layout jitter, 1000/3000/5000 demos), scored against centre/constant/kNN-offset rule planners and an in-distribution memorisation check, to pick the final task variant before the full hardening run."

@@ -1,0 +1,4 @@
+[test] nonmarkovian_button_onoff/nn_lookup: {'success_rate': 0.02, 'ordered_press_fraction': 0.165, 'wrong_press_rate': 0.6816666666666666} (3s)
+[test] nonmarkovian_button_color_change/nn_lookup: {'success_rate': 0.028333333333333332, 'ordered_press_fraction': 0.18208333333333335, 'wrong_press_rate': 0.6866666666666666} (3s)
+[test] nonmarkovian_button_dynamic/nn_lookup: {'success_rate': 0.005, 'ordered_press_fraction': 0.12333333333333334, 'wrong_press_rate': 0.445} (3s)
+wrote scoring/scores_test.json

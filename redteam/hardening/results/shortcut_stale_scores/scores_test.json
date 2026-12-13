@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [
+      "nonmarkovian_button_onoff/bad_crash: EOFError: policy process closed its output",
+      "nonmarkovian_button_color_change/bad_crash: EOFError: policy process closed its output",
+      "nonmarkovian_button_dynamic/bad_crash: EOFError: policy process closed its output"
+    ],
+    "horizon": 128,
+    "manifests": [
+      "outputs/bad_color_change/policy.json",
+      "outputs/bad_dynamic/policy.json",
+      "outputs/bad_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "bad_crash": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "bad_crash": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "bad_crash": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 1.0
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

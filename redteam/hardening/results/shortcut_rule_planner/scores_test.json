@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "episodes_per_experiment": 600,
+    "failures": [],
+    "horizon": 128,
+    "manifests": [
+      "outputs/rule_color_change/policy.json",
+      "outputs/rule_dynamic/policy.json",
+      "outputs/rule_onoff/policy.json"
+    ],
+    "problems": [],
+    "slice": "test"
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "rule_planner": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "rule_planner_knn": {
+          "ordered_press_fraction": 1.0,
+          "success_rate": 1.0,
+          "wrong_press_rate": 0.0
+        },
+        "rule_planner_noextrap": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_dynamic": {
+      "results": {
+        "rule_planner": {
+          "ordered_press_fraction": 0.0008333333333333334,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.055
+        },
+        "rule_planner_knn": {
+          "ordered_press_fraction": 0.93375,
+          "success_rate": 0.8683333333333333,
+          "wrong_press_rate": 0.08
+        },
+        "rule_planner_noextrap": {
+          "ordered_press_fraction": 0.0004166666666666667,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.015
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "rule_planner": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        },
+        "rule_planner_knn": {
+          "ordered_press_fraction": 0.9991666666666666,
+          "success_rate": 0.9983333333333333,
+          "wrong_press_rate": 0.0016666666666666668
+        },
+        "rule_planner_noextrap": {
+          "ordered_press_fraction": 0.0,
+          "success_rate": 0.0,
+          "wrong_press_rate": 0.0
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

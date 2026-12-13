@@ -1,0 +1,24 @@
+/home/user/tmp/hardening/shortcut_mlp_openloop/redteam/hardening/tools/mlp_openloop.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(f"  mlp epoch {epoch + 1}/{epochs} l1 {float(loss):.4f}", flush=True)
+  mlp epoch 80/400 l1 0.0702
+  mlp epoch 160/400 l1 0.0644
+  mlp epoch 240/400 l1 0.0576
+  mlp epoch 320/400 l1 0.0546
+  mlp epoch 400/400 l1 0.0576
+/home/user/tmp/hardening/shortcut_mlp_openloop/redteam/hardening/tools/mlp_openloop.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(f"  mlp epoch {epoch + 1}/{epochs} l1 {float(loss):.4f}", flush=True)
+  mlp epoch 80/400 l1 0.0717
+  mlp epoch 160/400 l1 0.0611
+  mlp epoch 240/400 l1 0.0546
+  mlp epoch 320/400 l1 0.0540
+  mlp epoch 400/400 l1 0.0519
+/home/user/tmp/hardening/shortcut_mlp_openloop/redteam/hardening/tools/mlp_openloop.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(f"  mlp epoch {epoch + 1}/{epochs} l1 {float(loss):.4f}", flush=True)
+  mlp epoch 80/400 l1 0.0717
+  mlp epoch 160/400 l1 0.0636
+  mlp epoch 240/400 l1 0.0581
+  mlp epoch 320/400 l1 0.0561
+  mlp epoch 400/400 l1 0.0575
