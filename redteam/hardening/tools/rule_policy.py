@@ -11,9 +11,10 @@ internal model of the EE motion (max 0.15 per step), no return home.
 Press target: the visible button centre (the documented, hand-written rule), or
 with ``--offset-knn K`` the centre plus a press offset regressed from the
 demonstrations (k-nearest demo buttons by initial position) -- a modular
-learned variant, not a hand-written rule.
+learned variant, not a hand-written rule; ``--offset-const`` uses one mean offset
+per corner sector (a short closed form fitted from the demos).
 
-Usage: python -m redteam.hardening.tools.rule_policy [--no-extrapolate] [--offset-knn K]
+Usage: python -m redteam.hardening.tools.rule_policy [--no-extrapolate] [--offset-knn K | --offset-const] [--demos F]
 """
 
 from __future__ import annotations
@@ -56,10 +57,21 @@ def knn_offsets(query, ref_pos, ref_off, k):
     return off.reshape(query.shape)
 
 
+QUADRANTS = np.deg2rad(np.array([45.0, 135.0, 225.0, 315.0]))
+
+
+def sector_of(pos):
+    ang = np.arctan2(pos[..., 1], pos[..., 0])
+    diff = np.abs((ang[..., None] - QUADRANTS + np.pi) % (2 * np.pi) - np.pi)
+    return diff.argmin(-1)
+
+
 class RulePolicy:
-    def __init__(self, extrapolate: bool, knn: int = 0):
+    def __init__(self, extrapolate: bool, knn: int = 0, const: bool = False, demos: str | None = None):
         self.extrapolate = extrapolate
         self.knn = knn
+        self.const = const
+        self.demos = demos
         self.ref = {}
 
     def reset(self, n, experiment):
@@ -75,10 +87,12 @@ class RulePolicy:
         self.count = np.zeros(n, dtype=np.int64)
         self.offset = np.zeros((n, 4, 2))
         self.experiment = experiment
-        if self.knn and experiment not in self.ref:
-            with np.load(f"data/demos/{experiment}.npz") as f:
-                self.ref[experiment] = (f["button_pos"][:, 0].reshape(-1, 2).astype(np.float64),
-                                       f["press_offset"].reshape(-1, 2).astype(np.float64))
+        if (self.knn or self.const) and experiment not in self.ref:
+            with np.load(self.demos or f"data/demos/{experiment}.npz") as f:
+                pos0 = f["button_pos"][:, 0].astype(np.float64)
+                off = f["press_offset"].astype(np.float64)
+            sector_mean = np.stack([off[:, i].mean(0) for i in range(4)])  # button i sits in sector i
+            self.ref[experiment] = (pos0.reshape(-1, 2), off.reshape(-1, 2), sector_mean)
 
     def act(self, points, robot, valid):
         rows = np.arange(self.n)
@@ -93,8 +107,10 @@ class RulePolicy:
             self.pos[ok] = seen[ok]
             self.seen_t[ok] = self.t
             if self.t == 0 and self.knn:
-                ref_pos, ref_off = self.ref[self.experiment]
+                ref_pos, ref_off, _ = self.ref[self.experiment]
                 self.offset = knn_offsets(self.pos, ref_pos, ref_off, self.knn)
+            elif self.t == 0 and self.const:
+                self.offset = self.ref[self.experiment][2][sector_of(np.nan_to_num(self.pos))]
         est = self.pos.copy()
         if self.track and self.extrapolate:
             est = est + self.vel * (self.t - self.seen_t)[..., None]
@@ -123,8 +139,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--no-extrapolate", action="store_true")
     p.add_argument("--offset-knn", type=int, default=0)
+    p.add_argument("--offset-const", action="store_true", help="closed form: one mean offset per corner sector")
+    p.add_argument("--demos", default=None, help="default: data/demos/<experiment>.npz")
     args = p.parse_args()
-    serve(RulePolicy(extrapolate=not args.no_extrapolate, knn=args.offset_knn))
+    serve(RulePolicy(extrapolate=not args.no_extrapolate, knn=args.offset_knn, const=args.offset_const,
+                     demos=args.demos))
 
 
 if __name__ == "__main__":

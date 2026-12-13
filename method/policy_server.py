@@ -61,7 +61,9 @@ def load_models(path: str, device):
 
 
 class MGPLongPolicy:
-    def __init__(self, models, mode, exec_steps, refine_steps, mask_ratio, temperature, seed, device):
+    def __init__(self, models, mode, exec_steps, refine_steps, mask_ratio, temperature, seed, device,
+                 plan_iterations=2):
+        self.plan_iterations = plan_iterations
         self.tok = models["long_tokenizer"]
         self.mgt = models["long_mgt"]
         self.apt = self.tok.cfg.actions_per_token
@@ -96,7 +98,7 @@ class MGPLongPolicy:
         t = self.t
         if t == 0:
             cond = self._cond(points, robot)
-            self.tokens = initial_plan(self.mgt, cond, self.temperature, self.gen)
+            self.tokens = initial_plan(self.mgt, cond, self.temperature, self.gen, iterations=self.plan_iterations)
             self.plan = self._decode(self.tokens)
         elif self.mode != "full_seq":
             self.due |= t >= self.next_replan
@@ -112,7 +114,8 @@ class MGPLongPolicy:
                         tok = atr_refine(self.mgt, cond, tok, n_exec, self.refine_steps, self.mask_ratio,
                                          self.temperature, self.gen)
                     else:  # wo_sm
-                        tok = regenerate_remaining(self.mgt, cond, tok, n_exec, self.temperature, self.gen)
+                        tok = regenerate_remaining(self.mgt, cond, tok, n_exec, self.temperature, self.gen,
+                                                   iterations=self.plan_iterations)
                     self.tokens[idx] = tok
                     self.plan[rows] = self._decode(tok)
                     self.refinements += rows.size
@@ -169,6 +172,7 @@ def main():
     p.add_argument("--refine-steps", type=int, default=2, help="ATR refinement passes (paper: r = 2)")
     p.add_argument("--mask-ratio", type=float, default=0.7, help="share of unexecuted tokens re-masked (paper: 0.7)")
     p.add_argument("--short-exec-steps", type=int, default=8)
+    p.add_argument("--plan-iterations", type=int, default=2, help="masked-decoding passes for a full plan")
     p.add_argument("--temperature", type=float, default=0.3)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", default="auto")
@@ -182,7 +186,7 @@ def main():
         policy = MGPShortPolicy(models, args.short_exec_steps, args.temperature, args.seed, device)
     else:
         policy = MGPLongPolicy(models, args.mode, args.exec_steps, args.refine_steps, args.mask_ratio,
-                               args.temperature, args.seed, device)
+                               args.temperature, args.seed, device, plan_iterations=args.plan_iterations)
     print(f"policy_server ready: mode={args.mode} device={device}", file=sys.stderr, flush=True)
     serve(policy)
 
