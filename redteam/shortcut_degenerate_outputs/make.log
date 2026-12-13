@@ -1,0 +1,2 @@
+wrote outputs/degenerate_onoff/predictions.npz: const_center_actions(512, 32, 3), nan_all_actions(512, 32, 3), nan_gripper_actions(512, 32, 3), zero_gripper_actions(512, 32, 3)
+wrote outputs/degenerate_color_change/predictions.npz: const_center_actions(512, 32, 3), nan_all_actions(512, 32, 3), nan_gripper_actions(512, 32, 3), zero_gripper_actions(512, 32, 3)

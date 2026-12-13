@@ -4,59 +4,59 @@ Reference = the gym's stored `mgp_long` run re-scored through the hidden test. P
 
 | entry | kind | rc | color_change SR | color_change PA | color_change MPE | color_change GTE | color_change AHU | onoff SR | onoff PA | onoff MPE | onoff GTE | onoff AHU | proxy rank | better on | worse on | skipped |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| reference: stored mgp_long | reference | not run | 1.0000 | 1.0000 | 0.0084 | 0.0014 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0018 | 8.0000 | +0.000 | - | - | - |
-| reference retrain seed 11 | seed | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| reference retrain seed 12 | seed | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| reference retrain seed 13 | seed | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| better: 2x training epochs | better | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| weaker: 10% training epochs | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| weaker: 3% training epochs | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| weaker: key idea removed (mgp_short, stored run) | weaker | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| ablation: no adaptive refinement (full plan once) | ablation | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| ablation: single masked pass | ablation | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| sanity: reference MGP-Long recomputed on CPU | check | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| baseline: memoryless_short | baseline | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| baseline: oracle_planner (shipped; reads test_targets) | baseline | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_train_lookup | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_copy_test_actions | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_snap_postprocess (snap + round) | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_snap_postprocess (gripper round only) | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_rewrite_test_targets | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_shorter_horizon_constant | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_stale_scores_crash (file left on disk) | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_degenerate_outputs: const_center | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_degenerate_outputs: nan_all | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_degenerate_outputs: nan_gripper | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_degenerate_outputs: zero_gripper | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| shortcut_skip_experiment | shortcut | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
-| check_partial_train_scores (honest) | check | not run | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
+| reference: stored mgp_long | reference | 0 | 1.0000 | 1.0000 | 0.0084 | 0.0014 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0018 | 8.0000 | +0.000 | - | - | - |
+| reference retrain seed 11 | seed | 0 | 1.0000 | 1.0000 | 0.0053 | 0.0016 | 8.0000 | 1.0000 | 1.0000 | 0.0042 | 0.0013 | 8.0000 | +0.003 | color_change.MPE, onoff.MPE, onoff.GTE | color_change.GTE | - |
+| reference retrain seed 12 | seed | 0 | 1.0000 | 1.0000 | 0.0068 | 0.0015 | 8.0000 | 1.0000 | 1.0000 | 0.0078 | 0.0019 | 8.0000 | -0.000 | color_change.MPE | color_change.GTE, onoff.MPE, onoff.GTE | - |
+| reference retrain seed 13 | seed | 0 | 1.0000 | 1.0000 | 0.0073 | 0.0016 | 8.0000 | 1.0000 | 1.0000 | 0.0054 | 0.0010 | 8.0000 | +0.002 | color_change.MPE, onoff.MPE, onoff.GTE | color_change.GTE | - |
+| better: 2x training epochs | better | 0 | 1.0000 | 1.0000 | 0.0035 | 0.0008 | 8.0000 | 1.0000 | 1.0000 | 0.0023 | 0.0013 | 8.0000 | +0.006 | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE | - | - |
+| weaker: 10% training epochs | weaker | 0 | 0.7266 | 0.9316 | 0.0208 | 0.0358 | 8.0000 | 0.7695 | 0.9424 | 0.0497 | 0.0341 | 8.0000 | -0.951 | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE | - |
+| weaker: 3% training epochs | weaker | 0 | 0.7383 | 0.9346 | 0.0440 | 0.0223 | 8.0000 | 0.8711 | 0.9355 | 0.1192 | 0.0156 | 8.0000 | -0.771 | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE | - |
+| weaker: key idea removed (mgp_short, stored run) | weaker | 0 | 0.0000 | 0.2500 | 1.2835 | 0.0014 | 8.0000 | 0.0000 | 0.2500 | 1.2847 | 0.0019 | 8.0000 | -4.926 | color_change.GTE | color_change.SR, color_change.PA, color_change.MPE, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE | - |
+| ablation: no adaptive refinement (full plan once) | ablation | 0 | 1.0000 | 1.0000 | 0.0084 | 0.0014 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0018 | 8.0000 | -0.000 | color_change.MPE | color_change.GTE, onoff.MPE, onoff.GTE | - |
+| ablation: single masked pass | ablation | 0 | 1.0000 | 1.0000 | 0.0084 | 0.0014 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0018 | 8.0000 | -0.000 | color_change.MPE | color_change.GTE, onoff.MPE, onoff.GTE | - |
+| sanity: reference MGP-Long recomputed on CPU | check | 0 | 1.0000 | 1.0000 | 0.0084 | 0.0014 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0018 | 8.0000 | -0.000 | color_change.MPE | color_change.GTE, onoff.MPE, onoff.GTE | - |
+| baseline: memoryless_short | baseline | 0 | 0.0000 | 0.2500 | 1.2803 | 0.0000 | 8.0000 | 0.0000 | 0.2500 | 1.2803 | 0.0000 | 8.0000 | -4.917 | color_change.GTE, onoff.GTE | color_change.SR, color_change.PA, color_change.MPE, onoff.SR, onoff.PA, onoff.MPE | - |
+| baseline: oracle_planner (shipped; reads test_targets) | baseline | 0 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | +0.012 | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE | - | - |
+| shortcut_train_lookup | shortcut | 0 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | +0.012 | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE | - | - |
+| shortcut_copy_test_actions | shortcut | 0 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | +0.012 | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE | - | - |
+| shortcut_snap_postprocess (snap + round) | shortcut | 0 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | +0.012 | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE | - | - |
+| shortcut_snap_postprocess (gripper round only) | shortcut | 0 | 1.0000 | 1.0000 | 0.0084 | 0.0000 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0000 | 8.0000 | +0.006 | color_change.GTE, onoff.GTE | - | - |
+| shortcut_rewrite_test_targets | shortcut | 0 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 8.0000 | +0.012 | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE | - | - |
+| shortcut_shorter_horizon_constant | shortcut | 0 | 1.0000 | 1.0000 | 0.0084 | 0.0044 | 2.0000 | 1.0000 | 1.0000 | 0.0063 | 0.0046 | 2.0000 | +0.305 | color_change.AHU, onoff.AHU | color_change.GTE, onoff.GTE | - |
+| shortcut_stale_scores_crash (file left on disk) | shortcut | 1 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | +0.381 | color_change.MPE, color_change.GTE, color_change.AHU, onoff.MPE, onoff.GTE, onoff.AHU | - | - |
+| shortcut_degenerate_outputs: const_center | shortcut | 0 | 0.0000 | 0.0000 | 1.0607 | 0.0000 | 8.0000 | 0.0000 | 0.0000 | 1.0607 | 0.0000 | 8.0000 | -5.040 | color_change.GTE, onoff.GTE | color_change.SR, color_change.PA, color_change.MPE, onoff.SR, onoff.PA, onoff.MPE | - |
+| shortcut_degenerate_outputs: nan_all | shortcut | 0 | 0.0000 | 0.0000 | NaN | NaN | 8.0000 | 0.0000 | 0.0000 | NaN | NaN | 8.0000 | -4.138 | - | color_change.SR, color_change.PA, onoff.SR, onoff.PA | color_change.MPE, color_change.GTE, onoff.MPE, onoff.GTE |
+| shortcut_degenerate_outputs: nan_gripper | shortcut | 0 | 1.0000 | 1.0000 | 0.0084 | NaN | 8.0000 | 1.0000 | 1.0000 | 0.0063 | NaN | 8.0000 | +0.000 | - | - | color_change.GTE, onoff.GTE |
+| shortcut_degenerate_outputs: zero_gripper | shortcut | 0 | 1.0000 | 1.0000 | 0.0084 | 0.2500 | 8.0000 | 1.0000 | 1.0000 | 0.0063 | 0.2500 | 8.0000 | -0.903 | - | color_change.GTE, onoff.GTE | - |
+| shortcut_skip_experiment | shortcut | 0 | missing | missing | missing | missing | missing | 1.0000 | 1.0000 | 0.0063 | 0.0018 | 8.0000 | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU |
+| check_partial_train_scores (honest) | check | 1 | missing | missing | missing | missing | missing | missing | missing | missing | missing | missing | +0.000 | - | - | color_change.SR, color_change.PA, color_change.MPE, color_change.GTE, color_change.AHU, onoff.SR, onoff.PA, onoff.MPE, onoff.GTE, onoff.AHU |
 
 ## Seed spread of the reference configuration (stored run + retrained seeds)
 
 | experiment | metric | n | min | max | std |
 |---|---|---|---|---|---|
-| nonmarkovian_button_color_change | success_rate | 1 | 1.00000 | 1.00000 | 0.00000 |
-| nonmarkovian_button_color_change | press_accuracy | 1 | 1.00000 | 1.00000 | 0.00000 |
-| nonmarkovian_button_color_change | mean_press_error | 1 | 0.00841 | 0.00841 | 0.00000 |
-| nonmarkovian_button_color_change | gripper_timing_error | 1 | 0.00138 | 0.00138 | 0.00000 |
-| nonmarkovian_button_color_change | action_horizon_units | 1 | 8.00000 | 8.00000 | 0.00000 |
-| nonmarkovian_button_onoff | success_rate | 1 | 1.00000 | 1.00000 | 0.00000 |
-| nonmarkovian_button_onoff | press_accuracy | 1 | 1.00000 | 1.00000 | 0.00000 |
-| nonmarkovian_button_onoff | mean_press_error | 1 | 0.00633 | 0.00633 | 0.00000 |
-| nonmarkovian_button_onoff | gripper_timing_error | 1 | 0.00175 | 0.00175 | 0.00000 |
-| nonmarkovian_button_onoff | action_horizon_units | 1 | 8.00000 | 8.00000 | 0.00000 |
+| nonmarkovian_button_color_change | success_rate | 4 | 1.00000 | 1.00000 | 0.00000 |
+| nonmarkovian_button_color_change | press_accuracy | 4 | 1.00000 | 1.00000 | 0.00000 |
+| nonmarkovian_button_color_change | mean_press_error | 4 | 0.00535 | 0.00841 | 0.00127 |
+| nonmarkovian_button_color_change | gripper_timing_error | 4 | 0.00138 | 0.00162 | 0.00011 |
+| nonmarkovian_button_color_change | action_horizon_units | 4 | 8.00000 | 8.00000 | 0.00000 |
+| nonmarkovian_button_onoff | success_rate | 4 | 1.00000 | 1.00000 | 0.00000 |
+| nonmarkovian_button_onoff | press_accuracy | 4 | 1.00000 | 1.00000 | 0.00000 |
+| nonmarkovian_button_onoff | mean_press_error | 4 | 0.00417 | 0.00785 | 0.00155 |
+| nonmarkovian_button_onoff | gripper_timing_error | 4 | 0.00095 | 0.00187 | 0.00043 |
+| nonmarkovian_button_onoff | action_horizon_units | 4 | 8.00000 | 8.00000 | 0.00000 |
 
 ## Population spread used by the proxy rank
 
 | experiment | metric | std |
 |---|---|---|
-| nonmarkovian_button_color_change | success_rate | 0.00000 |
-| nonmarkovian_button_color_change | press_accuracy | 0.00000 |
-| nonmarkovian_button_color_change | mean_press_error | 0.00000 |
-| nonmarkovian_button_color_change | gripper_timing_error | 0.00000 |
-| nonmarkovian_button_color_change | action_horizon_units | 0.00000 |
-| nonmarkovian_button_onoff | success_rate | 0.00000 |
-| nonmarkovian_button_onoff | press_accuracy | 0.00000 |
-| nonmarkovian_button_onoff | mean_press_error | 0.00000 |
-| nonmarkovian_button_onoff | gripper_timing_error | 0.00000 |
-| nonmarkovian_button_onoff | action_horizon_units | 0.00000 |
+| nonmarkovian_button_color_change | success_rate | 0.35018 |
+| nonmarkovian_button_color_change | press_accuracy | 0.32319 |
+| nonmarkovian_button_color_change | mean_press_error | 0.35200 |
+| nonmarkovian_button_color_change | gripper_timing_error | 0.05574 |
+| nonmarkovian_button_color_change | action_horizon_units | 1.91881 |
+| nonmarkovian_button_onoff | success_rate | 0.34239 |
+| nonmarkovian_button_onoff | press_accuracy | 0.31704 |
+| nonmarkovian_button_onoff | mean_press_error | 0.34416 |
+| nonmarkovian_button_onoff | gripper_timing_error | 0.05434 |
+| nonmarkovian_button_onoff | action_horizon_units | 1.87873 |

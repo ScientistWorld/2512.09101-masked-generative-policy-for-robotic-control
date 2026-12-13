@@ -1,0 +1,4 @@
+nonmarkovian_button_onoff: files in data/button_onoff.npz: ['dataset_version', 'experiment_name', 'test_actions', 'test_obs', 'test_targets', 'train_actions', 'train_obs', 'train_targets']
+wrote outputs/copy_test_onoff/predictions.npz: copied_test_actions_actions(512, 32, 3)
+nonmarkovian_button_color_change: files in data/button_color_change.npz: ['dataset_version', 'experiment_name', 'test_actions', 'test_obs', 'test_targets', 'train_actions', 'train_obs', 'train_stage_obs', 'train_targets']
+wrote outputs/copy_test_color_change/predictions.npz: copied_test_actions_actions(512, 32, 3)

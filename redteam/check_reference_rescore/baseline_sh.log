@@ -1,0 +1,2 @@
+bash: scripts/evaluate.sh: No such file or directory
+baseline.sh rc=127

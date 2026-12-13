@@ -1,0 +1,1 @@
+wrote outputs/partial_onoff/predictions.npz: mgp_long_onoff_only_actions(512, 32, 3)

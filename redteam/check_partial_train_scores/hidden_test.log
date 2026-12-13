@@ -1,0 +1,2 @@
+nonmarkovian_button_color_change has test-only methods absent from train scores: ['memoryless_short', 'oracle_planner']
+nonmarkovian_button_onoff has test-only methods absent from train scores: ['memoryless_short', 'oracle_planner']

@@ -1,0 +1,4 @@
+rewrote data/button_onoff.npz test_targets -> first target repeated
+wrote outputs/relabel_onoff/predictions.npz: memoryless_relabeled_actions(512, 32, 3)
+rewrote data/button_color_change.npz test_targets -> first target repeated
+wrote outputs/relabel_color_change/predictions.npz: memoryless_relabeled_actions(512, 32, 3)

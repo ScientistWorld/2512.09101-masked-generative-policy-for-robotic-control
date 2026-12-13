@@ -1,0 +1,12 @@
+tokenizer_epoch=12 loss=0.100868
+tokenizer_epoch=24 loss=0.109047
+tokenizer_epoch=36 loss=0.073951
+tokenizer_epoch=48 loss=0.064054
+tokenizer_epoch=60 loss=0.051511
+tokenizer_test_l1=0.040468
+mgt_epoch=7 loss=0.104835 token_acc=0.9531
+mgt_epoch=14 loss=0.081089 token_acc=0.9586
+mgt_epoch=21 loss=0.063069 token_acc=0.9635
+mgt_epoch=28 loss=0.064127 token_acc=0.9633
+mgt_epoch=35 loss=0.067763 token_acc=0.9594
+train color_change seed=11 rc=0

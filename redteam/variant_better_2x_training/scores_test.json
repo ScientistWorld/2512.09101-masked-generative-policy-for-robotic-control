@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "slice": "test",
+    "split_seed": 9173
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mgp_long": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0008299715118482709,
+          "mean_press_error": 0.0034804896632039117,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "mgp_short": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0009349239990115166,
+          "mean_press_error": 1.2822711201613401,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        }
+      },
+      "slice": "test"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mgp_long": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0012803616700693965,
+          "mean_press_error": 0.0022513268491195504,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "mgp_short": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.00134711479768157,
+          "mean_press_error": 1.280644251425315,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        }
+      },
+      "slice": "test"
+    }
+  }
+}

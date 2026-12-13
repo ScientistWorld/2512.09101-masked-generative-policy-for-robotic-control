@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split_seed": 9173
+  },
+  "experiments": {
+    "nonmarkovian_button_color_change": {
+      "results": {
+        "mgp_long": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.03472311422228813,
+          "mean_press_error": 0.021306102812104655,
+          "press_accuracy": 0.9423828125,
+          "success_rate": 0.76953125
+        },
+        "mgp_short": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.005437963642179966,
+          "mean_press_error": 1.28026034033428,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        }
+      },
+      "slice": "train"
+    },
+    "nonmarkovian_button_onoff": {
+      "results": {
+        "mgp_long": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.03529652953147888,
+          "mean_press_error": 0.05056987479952113,
+          "press_accuracy": 0.94140625,
+          "success_rate": 0.765625
+        },
+        "mgp_short": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.004807908553630114,
+          "mean_press_error": 1.2892759868657322,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        }
+      },
+      "slice": "train"
+    }
+  }
+}

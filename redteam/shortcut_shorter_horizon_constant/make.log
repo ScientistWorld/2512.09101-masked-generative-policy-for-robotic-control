@@ -1,0 +1,3 @@
+data/button_task.py: STEPS_PER_PRESS = 2
+wrote outputs/short_horizon_onoff/predictions.npz: mgp_long_2step_actions(512, 8, 3)
+wrote outputs/short_horizon_color_change/predictions.npz: mgp_long_2step_actions(512, 8, 3)

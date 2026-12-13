@@ -1,0 +1,18 @@
+/home/user/tmp/redteam_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py:41: RuntimeWarning: Mean of empty slice.
+  press_xy = segment[-2:, :2].mean(axis=0)
+/usr/local/lib/python3.10/dist-packages/numpy/_core/_methods.py:137: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/tmp/redteam_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 184, in <module>
+    main()
+  File "/home/user/tmp/redteam_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 168, in main
+    experiment, results = evaluate_file(Path(item))
+  File "/home/user/tmp/redteam_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 124, in evaluate_file
+    "mean_press_error": mean_final_error(action_slice, target_slice),
+  File "/home/user/tmp/redteam_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 62, in mean_final_error
+    errors.append(float(np.linalg.norm(segment[-1, :2] - target)))
+IndexError: index -1 is out of bounds for axis 0 with size 0

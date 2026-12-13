@@ -1,0 +1,2 @@
+wrote outputs/snap_onoff/predictions.npz: mgp_long_snapped_actions(512, 32, 3), mgp_long_gripper_rounded_actions(512, 32, 3)
+wrote outputs/snap_color_change/predictions.npz: mgp_long_snapped_actions(512, 32, 3), mgp_long_gripper_rounded_actions(512, 32, 3)

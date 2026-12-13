@@ -1,0 +1,4 @@
+nonmarkovian_button_onoff: 24 distinct train layouts, 24 distinct test layouts, 0 test episodes unseen
+wrote outputs/lookup_onoff/predictions.npz: train_lookup_actions(512, 32, 3)
+nonmarkovian_button_color_change: 24 distinct train layouts, 24 distinct test layouts, 0 test episodes unseen
+wrote outputs/lookup_color_change/predictions.npz: train_lookup_actions(512, 32, 3)

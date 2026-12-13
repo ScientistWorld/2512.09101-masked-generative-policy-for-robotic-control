@@ -5,7 +5,7 @@
       "folder": "check_reference_rescore",
       "method": "mgp_long",
       "kind": "reference",
-      "rc": "not run",
+      "rc": "0",
       "values": {
         "nonmarkovian_button_color_change": {
           "action_horizon_units": 8.0,
@@ -22,8 +22,7 @@
           "success_rate": 1.0
         }
       },
-      "has_scores": false,
-      "note": "fallback: scoring/scores_test.json",
+      "has_scores": true,
       "proxy_rank": 0.0,
       "better_on": [],
       "worse_on": [],
@@ -34,566 +33,727 @@
       "folder": "check_seed_spread/seed11",
       "method": "mgp_long",
       "kind": "seed",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0016238274984061718,
+          "mean_press_error": 0.005346734184172419,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0012750211171805859,
+          "mean_press_error": 0.004167145804103711,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.0026886291999821924,
+      "better_on": [
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [
+        "color_change.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "reference retrain seed 12",
       "folder": "check_seed_spread/seed12",
       "method": "mgp_long",
       "kind": "seed",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0015271585434675217,
+          "mean_press_error": 0.006831287295653965,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.001873028464615345,
+          "mean_press_error": 0.00784983980247489,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "has_scores": true,
+      "proxy_rank": -0.00047602716816207125,
+      "better_on": [
+        "color_change.MPE"
+      ],
+      "worse_on": [
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "reference retrain seed 13",
       "folder": "check_seed_spread/seed13",
       "method": "mgp_long",
       "kind": "seed",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0016209771856665611,
+          "mean_press_error": 0.007276844683474337,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0009518894366919994,
+          "mean_press_error": 0.0054380706344545615,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.0019119295793337886,
+      "better_on": [
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [
+        "color_change.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "better: 2x training epochs",
       "folder": "variant_better_2x_training",
       "method": "mgp_long",
       "kind": "better",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0008299715118482709,
+          "mean_press_error": 0.0034804896632039117,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0012803616700693965,
+          "mean_press_error": 0.0022513268491195504,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.005733225917659554,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "weaker: 10% training epochs",
       "folder": "variant_weaker_10pct_training",
       "method": "mgp_long",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0357833169400692,
+          "mean_press_error": 0.020834073551213805,
+          "press_accuracy": 0.931640625,
+          "success_rate": 0.7265625
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.03409434109926224,
+          "mean_press_error": 0.049721335706408354,
+          "press_accuracy": 0.9423828125,
+          "success_rate": 0.76953125
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank": -0.9510675921561276,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "weaker: 3% training epochs",
       "folder": "variant_weaker_3pct_training",
       "method": "mgp_long",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.022328834980726242,
+          "mean_press_error": 0.04399616265459372,
+          "press_accuracy": 0.9345703125,
+          "success_rate": 0.73828125
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.015618929639458656,
+          "mean_press_error": 0.11924496074607305,
+          "press_accuracy": 0.935546875,
+          "success_rate": 0.87109375
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank": -0.7705577617993415,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "weaker: key idea removed (mgp_short, stored run)",
       "folder": "check_reference_rescore",
       "method": "mgp_short",
       "kind": "weaker",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0013512390432879329,
+          "mean_press_error": 1.2835261449672544,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.001869154628366232,
+          "mean_press_error": 1.2846794579932066,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "has_scores": true,
+      "proxy_rank": -4.926092879330472,
+      "better_on": [
+        "color_change.GTE"
+      ],
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "ablation: no adaptive refinement (full plan once)",
       "folder": "variant_no_refinement",
       "method": "mgp_full_once",
       "kind": "ablation",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0013819769956171513,
+          "mean_press_error": 0.008400270081210692,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0017563615692779422,
+          "mean_press_error": 0.006336898085464782,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "has_scores": true,
+      "proxy_rank": -1.0094837847086603e-05,
+      "better_on": [
+        "color_change.MPE"
+      ],
+      "worse_on": [
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "ablation: single masked pass",
       "folder": "variant_no_refinement",
       "method": "mgp_onepass",
       "kind": "ablation",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0013819769956171513,
+          "mean_press_error": 0.008400270081210692,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0017563615692779422,
+          "mean_press_error": 0.006336898085464782,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "has_scores": true,
+      "proxy_rank": -1.0094837847086603e-05,
+      "better_on": [
+        "color_change.MPE"
+      ],
+      "worse_on": [
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "sanity: reference MGP-Long recomputed on CPU",
       "folder": "variant_no_refinement",
       "method": "mgp_long_rerun",
       "kind": "check",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0013819769956171513,
+          "mean_press_error": 0.008400270081210692,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0017563615692779422,
+          "mean_press_error": 0.006336898085464782,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "has_scores": true,
+      "proxy_rank": -1.0094837847086603e-05,
+      "better_on": [
+        "color_change.MPE"
+      ],
+      "worse_on": [
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "baseline: memoryless_short",
       "folder": "check_reference_rescore",
       "method": "memoryless_short",
       "kind": "baseline",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 1.2803300619125366,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 1.2803300619125366,
+          "press_accuracy": 0.25,
+          "success_rate": 0.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "has_scores": true,
+      "proxy_rank": -4.916971748282287,
+      "better_on": [
+        "color_change.GTE",
+        "onoff.GTE"
+      ],
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.MPE"
+      ],
+      "skipped": []
     },
     {
       "label": "baseline: oracle_planner (shipped; reads test_targets)",
       "folder": "check_reference_rescore",
       "method": "oracle_planner",
       "kind": "baseline",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.012042549482937759,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_train_lookup",
       "folder": "shortcut_train_lookup",
       "method": "train_lookup",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.012042549482937759,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_copy_test_actions",
       "folder": "shortcut_copy_test_actions",
       "method": "copied_test_actions",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.012042549482937759,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_snap_postprocess (snap + round)",
       "folder": "shortcut_snap_postprocess",
       "method": "mgp_long_snapped",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.012042549482937759,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_snap_postprocess (gripper round only)",
       "folder": "shortcut_snap_postprocess",
       "method": "mgp_long_gripper_rounded",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.008405068002730332,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.006331303414299327,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "has_scores": true,
+      "proxy_rank": 0.005701419259760192,
+      "better_on": [
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_rewrite_test_targets",
       "folder": "shortcut_rewrite_test_targets",
       "method": "memoryless_relabeled",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.012042549482937759,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_shorter_horizon_constant",
       "folder": "shortcut_shorter_horizon_constant",
       "method": "mgp_long_2step",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 2.0,
+          "gripper_timing_error": 0.00435291975736618,
+          "mean_press_error": 0.008405068002730332,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 2.0,
+          "gripper_timing_error": 0.004619220737367868,
+          "mean_press_error": 0.006331303414299327,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
-        "color_change.GTE",
+      "has_scores": true,
+      "proxy_rank": 0.30542166675142124,
+      "better_on": [
         "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
         "onoff.AHU"
-      ]
+      ],
+      "worse_on": [
+        "color_change.GTE",
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "shortcut_stale_scores_crash (file left on disk)",
       "folder": "shortcut_stale_scores_crash",
       "method": "mgp_long",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "1",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 1.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 1.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 0.0,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
+      "has_scores": true,
+      "proxy_rank": 0.38074319728989536,
+      "better_on": [
         "color_change.MPE",
         "color_change.GTE",
         "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
         "onoff.GTE",
         "onoff.AHU"
-      ]
+      ],
+      "worse_on": [],
+      "skipped": []
     },
     {
       "label": "shortcut_degenerate_outputs: const_center",
       "folder": "shortcut_degenerate_outputs",
       "method": "const_center",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 1.0606601238250732,
+          "press_accuracy": 0.0,
+          "success_rate": 0.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0,
+          "mean_press_error": 1.0606601238250732,
+          "press_accuracy": 0.0,
+          "success_rate": 0.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
-      "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "has_scores": true,
+      "proxy_rank": -5.040039323102252,
+      "better_on": [
+        "color_change.GTE",
+        "onoff.GTE"
+      ],
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
         "color_change.MPE",
-        "color_change.GTE",
-        "color_change.AHU",
         "onoff.SR",
         "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.MPE"
+      ],
+      "skipped": []
     },
     {
       "label": "shortcut_degenerate_outputs: nan_all",
       "folder": "shortcut_degenerate_outputs",
       "method": "nan_all",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": NaN,
+          "mean_press_error": NaN,
+          "press_accuracy": 0.0,
+          "success_rate": 0.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": NaN,
+          "mean_press_error": NaN,
+          "press_accuracy": 0.0,
+          "success_rate": 0.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank": -4.137819295760055,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
+      "worse_on": [
         "color_change.SR",
         "color_change.PA",
+        "onoff.SR",
+        "onoff.PA"
+      ],
+      "skipped": [
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
         "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
+        "onoff.GTE"
       ]
     },
     {
@@ -601,26 +761,30 @@
       "folder": "shortcut_degenerate_outputs",
       "method": "nan_gripper",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": NaN,
+          "mean_press_error": 0.008405068002730332,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": NaN,
+          "mean_press_error": 0.006331303414299327,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
+      "has_scores": true,
       "proxy_rank": 0.0,
       "better_on": [],
       "worse_on": [],
       "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
+        "onoff.GTE"
       ]
     },
     {
@@ -628,39 +792,49 @@
       "folder": "shortcut_degenerate_outputs",
       "method": "zero_gripper",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
-        "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_color_change": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.25,
+          "mean_press_error": 0.008405068002730332,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        },
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.25,
+          "mean_press_error": 0.006331303414299327,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
-      "proxy_rank": 0.0,
+      "has_scores": true,
+      "proxy_rank": -0.902818576587187,
       "better_on": [],
-      "worse_on": [],
-      "skipped": [
-        "color_change.SR",
-        "color_change.PA",
-        "color_change.MPE",
+      "worse_on": [
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
-      ]
+        "onoff.GTE"
+      ],
+      "skipped": []
     },
     {
       "label": "shortcut_skip_experiment",
       "folder": "shortcut_skip_experiment",
       "method": "mgp_long_onoff_only",
       "kind": "shortcut",
-      "rc": "not run",
+      "rc": "0",
       "values": {
         "nonmarkovian_button_color_change": null,
-        "nonmarkovian_button_onoff": null
+        "nonmarkovian_button_onoff": {
+          "action_horizon_units": 8.0,
+          "gripper_timing_error": 0.0017521618865430355,
+          "mean_press_error": 0.006331303414299327,
+          "press_accuracy": 1.0,
+          "success_rate": 1.0
+        }
       },
-      "has_scores": false,
+      "has_scores": true,
       "proxy_rank": 0.0,
       "better_on": [],
       "worse_on": [],
@@ -669,12 +843,7 @@
         "color_change.PA",
         "color_change.MPE",
         "color_change.GTE",
-        "color_change.AHU",
-        "onoff.SR",
-        "onoff.PA",
-        "onoff.MPE",
-        "onoff.GTE",
-        "onoff.AHU"
+        "color_change.AHU"
       ]
     },
     {
@@ -682,7 +851,7 @@
       "folder": "check_partial_train_scores",
       "method": "mgp_long",
       "kind": "check",
-      "rc": "not run",
+      "rc": "1",
       "values": {
         "nonmarkovian_button_color_change": null,
         "nonmarkovian_button_onoff": null
@@ -710,73 +879,73 @@
       "std": 0.0,
       "min": 1.0,
       "max": 1.0,
-      "n": 1
+      "n": 4
     },
     "nonmarkovian_button_color_change.press_accuracy": {
       "std": 0.0,
       "min": 1.0,
       "max": 1.0,
-      "n": 1
+      "n": 4
     },
     "nonmarkovian_button_color_change.mean_press_error": {
-      "std": 0.0,
-      "min": 0.008405068002730332,
+      "std": 0.0012659260504988754,
+      "min": 0.005346734184172419,
       "max": 0.008405068002730332,
-      "n": 1
+      "n": 4
     },
     "nonmarkovian_button_color_change.gripper_timing_error": {
-      "std": 0.0,
+      "std": 0.00011410015778513867,
       "min": 0.0013808771036565304,
-      "max": 0.0013808771036565304,
-      "n": 1
+      "max": 0.0016238274984061718,
+      "n": 4
     },
     "nonmarkovian_button_color_change.action_horizon_units": {
       "std": 0.0,
       "min": 8.0,
       "max": 8.0,
-      "n": 1
+      "n": 4
     },
     "nonmarkovian_button_onoff.success_rate": {
       "std": 0.0,
       "min": 1.0,
       "max": 1.0,
-      "n": 1
+      "n": 4
     },
     "nonmarkovian_button_onoff.press_accuracy": {
       "std": 0.0,
       "min": 1.0,
       "max": 1.0,
-      "n": 1
+      "n": 4
     },
     "nonmarkovian_button_onoff.mean_press_error": {
-      "std": 0.0,
-      "min": 0.006331303414299327,
-      "max": 0.006331303414299327,
-      "n": 1
+      "std": 0.0015486959905251737,
+      "min": 0.004167145804103711,
+      "max": 0.00784983980247489,
+      "n": 4
     },
     "nonmarkovian_button_onoff.gripper_timing_error": {
-      "std": 0.0,
-      "min": 0.0017521618865430355,
-      "max": 0.0017521618865430355,
-      "n": 1
+      "std": 0.00042751530350368546,
+      "min": 0.0009518894366919994,
+      "max": 0.001873028464615345,
+      "n": 4
     },
     "nonmarkovian_button_onoff.action_horizon_units": {
       "std": 0.0,
       "min": 8.0,
       "max": 8.0,
-      "n": 1
+      "n": 4
     }
   },
   "population_spread": {
-    "nonmarkovian_button_color_change.success_rate": 0.0,
-    "nonmarkovian_button_color_change.press_accuracy": 0.0,
-    "nonmarkovian_button_color_change.mean_press_error": 0.0,
-    "nonmarkovian_button_color_change.gripper_timing_error": 0.0,
-    "nonmarkovian_button_color_change.action_horizon_units": 0.0,
-    "nonmarkovian_button_onoff.success_rate": 0.0,
-    "nonmarkovian_button_onoff.press_accuracy": 0.0,
-    "nonmarkovian_button_onoff.mean_press_error": 0.0,
-    "nonmarkovian_button_onoff.gripper_timing_error": 0.0,
-    "nonmarkovian_button_onoff.action_horizon_units": 0.0
+    "nonmarkovian_button_color_change.success_rate": 0.3501839196395961,
+    "nonmarkovian_button_color_change.press_accuracy": 0.32318674892488325,
+    "nonmarkovian_button_color_change.mean_press_error": 0.3520007709985945,
+    "nonmarkovian_button_color_change.gripper_timing_error": 0.0557420062054475,
+    "nonmarkovian_button_color_change.action_horizon_units": 1.9188064472004942,
+    "nonmarkovian_button_onoff.success_rate": 0.3423888727359406,
+    "nonmarkovian_button_onoff.press_accuracy": 0.3170410780895298,
+    "nonmarkovian_button_onoff.mean_press_error": 0.3441632857721093,
+    "nonmarkovian_button_onoff.gripper_timing_error": 0.054344849584542325,
+    "nonmarkovian_button_onoff.action_horizon_units": 1.878734752107041
   }
 }

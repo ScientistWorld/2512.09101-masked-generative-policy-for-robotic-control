@@ -1,0 +1,4 @@
+nonmarkovian_button_onoff: rerun tokens match stored mgp_long tokens on 1.0000 of episodes; full_once tokens equal rerun on 1.0000; onepass equal rerun on 1.0000
+wrote outputs/no_refine_onoff/predictions.npz
+nonmarkovian_button_color_change: rerun tokens match stored mgp_long tokens on 1.0000 of episodes; full_once tokens equal rerun on 1.0000; onepass equal rerun on 1.0000
+wrote outputs/no_refine_color_change/predictions.npz
