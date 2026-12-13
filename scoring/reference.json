@@ -1,5 +1,5 @@
 {
-  "_note": "Paper: Masked Generative Policy (arXiv 2512.09101). Experiments 1-2 carry the paper's Table 5 success rates (Non-Markovian Button Press: On/Off and Color Change); the paper reports success only. Experiment 3 is this gym's closed-loop transfer of the paper's Table 4 robustness setting (dynamic objects + missing observations) to the button task; the paper has no number for it, so its results carry no values: the gym's measured reference run is under _gym_reference_run and the paper's Table 4 values under _paper_* keys. bc_markov is this gym's Markovian point-cloud behaviour-cloning stand-in for the paper's DP3 row.",
+  "_note": "Paper: Masked Generative Policy (arXiv 2512.09101). Experiments 1-2 carry the paper's Table 5 success rates (except MGP-Short on Color Change, which is kept under _paper_table5 because the gym's variant is not comparable for it; see _gym_vs_paper) (Non-Markovian Button Press: On/Off and Color Change); the paper reports success only. Experiment 3 is this gym's closed-loop transfer of the paper's Table 4 robustness setting (dynamic objects + missing observations) to the button task; the paper has no number for it, so its results carry no values: the gym's measured reference run is under _gym_reference_run and the paper's Table 4 values under _paper_* keys. bc_markov is this gym's Markovian point-cloud behaviour-cloning stand-in for the paper's DP3 row.",
   "experiments": {
     "nonmarkovian_button_onoff": {
       "description": "Press four buttons in a fixed colour order (red, green, blue, yellow); a pressed button only shows 'off' while it is held, so after the press the scene looks exactly as before. Paper Table 5, Non-Markovian Button Press On/Off.",
@@ -80,8 +80,7 @@
           "success_rate": 1.0
         },
         "mgp_short": {
-          "type": "baseline",
-          "success_rate": 0.0
+          "type": "baseline"
         },
         "mgp_full_seq": {
           "type": "baseline"
@@ -102,7 +101,13 @@
           "success_rate": 0.0
         }
       },
-      "_gym_vs_paper": "The paper reports MGP-Short 0.00 (20 rollouts, fixed scene). In this gym's closed-loop version with random continuous layouts every stage shows a distinct colour multiset; only which of two same-coloured buttons is the original is ambiguous (twice per episode), so a short-context policy succeeds when it guesses right: measured MGP-Short success is about 0.41 (test) against 0.84 for MGP-Long. The direction of the paper's claim holds; the magnitude for MGP-Short does not. See HARDENING.md."
+      "_gym_vs_paper": "The paper reports MGP-Short 0.00 here (20 rollouts, fixed scene); that value is kept under _paper_table5 and not under results.mgp_short because it is not comparable with this gym's variant. In the gym's closed-loop version with random continuous layouts every stage shows a distinct colour multiset and only which of two same-coloured buttons is the original is ambiguous (twice per episode), so a short-context policy succeeds when it guesses right: measured MGP-Short success is 0.41 (test, seed 11; 0.39-0.42 over 3 seeds) against 0.84-0.85 for MGP-Long. The direction of the paper's claim holds; the magnitude for MGP-Short does not. The other Table 5 values stay in results. See HARDENING.md.",
+      "_paper_table5": {
+        "dp3": 0.0,
+        "quest": 0.0,
+        "mgp_short": 0.0,
+        "mgp_long": 1.0
+      }
     },
     "nonmarkovian_button_dynamic": {
       "description": "The on/off task with buttons that start sliding at a random time and observation dropout (whole 4-step blocks of observations are blanked with probability 0.35). Gym transfer of the paper's Table 4 robustness setting (dynamic objects, missing observations) to the non-Markovian button task.",
