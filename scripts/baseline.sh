@@ -1,30 +1,27 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Train the Markovian short-horizon behaviour-cloning baseline (bc_markov)
+# for every experiment and register it via outputs/bc_<exp>/policy.json.
+# Score it with scripts/evaluate_train.sh.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Environment overrides: SEED (11), EPOCH_SCALE (1.0), OUT_ROOT (outputs),
+# DEMO_DIR (data/demos).
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
-if [ "$#" -eq 0 ]; then
-  python -m baseline.memoryless --dataset data/button_onoff.npz --outdir outputs/baseline_onoff --variant onoff
-  python -m baseline.memoryless --dataset data/button_color_change.npz --outdir outputs/baseline_color_change --variant color_change
-  bash scripts/evaluate.sh outputs/baseline_onoff/predictions.npz outputs/baseline_color_change/predictions.npz
-else
-  OUTDIR="${1:-outputs/baseline}"
-  DATASET="${2:-data/button_task.npz}"
-  VARIANT="${3:-onoff}"
-  python -m baseline.memoryless --dataset "$DATASET" --outdir "$OUTDIR" --variant "$VARIANT"
-  bash scripts/evaluate.sh "$OUTDIR/predictions.npz"
-fi
+SEED="${SEED:-11}"
+EPOCH_SCALE="${EPOCH_SCALE:-1.0}"
+OUT_ROOT="${OUT_ROOT:-outputs}"
+DEMO_DIR="${DEMO_DIR:-data/demos}"
+
+for EXP in nonmarkovian_button_onoff nonmarkovian_button_color_change nonmarkovian_button_dynamic; do
+  python -m baseline.bc_markov train \
+    --experiment "$EXP" \
+    --demos "$DEMO_DIR/$EXP.npz" \
+    --outdir "$OUT_ROOT/bc_${EXP#nonmarkovian_button_}" \
+    --seed "$SEED" \
+    --epoch-scale "$EPOCH_SCALE"
+done

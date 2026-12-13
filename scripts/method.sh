@@ -1,55 +1,27 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's method (MGP: action tokenizer + masked generative
+# transformer) for every experiment and register its policies
+# (mgp_long, mgp_short, mgp_full_seq, mgp_wo_sm) via outputs/mgp_<exp>/policy.json.
 #
-# This script trains/runs the paper's method using code in method/.
+# Environment overrides: SEED (11), EPOCH_SCALE (1.0), OUT_ROOT (outputs),
+# DEMO_DIR (data/demos).
 #
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
-if [ "$#" -eq 0 ]; then
+SEED="${SEED:-11}"
+EPOCH_SCALE="${EPOCH_SCALE:-1.0}"
+OUT_ROOT="${OUT_ROOT:-outputs}"
+DEMO_DIR="${DEMO_DIR:-data/demos}"
+
+for EXP in nonmarkovian_button_onoff nonmarkovian_button_color_change nonmarkovian_button_dynamic; do
   python -m method.train_mgp \
-    --dataset data/button_onoff.npz \
-    --outdir outputs/mgp_onoff \
-    --tokenizer-epochs 600 \
-    --mgt-epochs 350 \
-    --batch-size 128 \
-    --tokenizer-lr 1e-3 \
-    --mgt-lr 1e-3 \
-    --num-codes 256 \
-    --code-dim 64 \
-    --hidden-dim 160 \
-    --variant onoff \
-    --regenerate-data
-  python -m method.train_mgp \
-    --dataset data/button_color_change.npz \
-    --outdir outputs/mgp_color_change \
-    --tokenizer-epochs 600 \
-    --mgt-epochs 350 \
-    --batch-size 128 \
-    --tokenizer-lr 1e-3 \
-    --mgt-lr 1e-3 \
-    --num-codes 256 \
-    --code-dim 64 \
-    --hidden-dim 160 \
-    --variant color_change \
-    --regenerate-data
-  bash scripts/evaluate.sh \
-    outputs/mgp_onoff/predictions.npz \
-    outputs/mgp_color_change/predictions.npz
-else
-  OUTDIR="outputs/mgp"
-  PREV=""
-  for ARG in "$@"; do
-    if [ "$PREV" = "--outdir" ]; then
-      OUTDIR="$ARG"
-      break
-    fi
-    PREV="$ARG"
-  done
-  python -m method.train_mgp "$@"
-  bash scripts/evaluate.sh "$OUTDIR/predictions.npz"
-fi
+    --experiment "$EXP" \
+    --demos "$DEMO_DIR/$EXP.npz" \
+    --outdir "$OUT_ROOT/mgp_${EXP#nonmarkovian_button_}" \
+    --seed "$SEED" \
+    --epoch-scale "$EPOCH_SCALE"
+done

@@ -24,10 +24,11 @@ checkpoints/
 *.tflite
 *.pb
 
-# Small, agent-authored benchmark datasets are tracked for fresh clones.
-!data/button_onoff.npz
-!data/button_color_change.npz
-!data/button_task.npz
+# Small, agent-authored benchmark datasets are tracked for fresh clones
+# (they depend on the task's private press-offset field and cannot be
+# regenerated without eval/test).
+!data/demos/*.npz
+!eval/train/episodes/*.npz
 
 # Files too large for git: public fetched data (datasets, weights) and
 # agent-generated data that exceeds git's size limit. Repopulated from
@@ -229,6 +230,9 @@ Thumbs.db
 
 # Core dumps
 core.*
+# Hardening re-run scratch (sandboxes hold full copies of the gym)
+redteam/hardening/results/*/policy_logs/
+
 # Auto-added by swarm
 environment/overlay.img
 jobs/

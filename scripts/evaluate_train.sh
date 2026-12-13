@@ -1,31 +1,14 @@
 #!/bin/bash
-# Evaluate the visible train slice of the button-task benchmark.
+# Closed-loop evaluation on the visible train slice.
 #
-# Mirrors scripts/evaluate.sh: pass prediction artifacts explicitly, or with
-# no arguments enumerate prediction artifacts under standard output folders.
+# Scores every policy registered by a policy.json under outputs/ or
+# checkpoints/ (or only the policy.json files / directories given as
+# arguments) and writes scoring/scores_train.json. The interface is
+# documented in eval/train/evaluate.py and data/policy_io.py.
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  mapfile -t INPUTS < <(find outputs checkpoints method -path '*/predictions.npz' -type f 2>/dev/null | sort)
-else
-  INPUTS=("$@")
-fi
-
-EXISTING=()
-for path in "${INPUTS[@]}"; do
-  if [ -e "$path" ]; then
-    EXISTING+=("$path")
-  fi
-done
-
-if [ "${#EXISTING[@]}" -eq 0 ]; then
-  echo "No prediction artifacts found to evaluate." >&2
-  exit 1
-fi
-
-python -m eval.train.evaluate --inputs "${EXISTING[@]}" --output scoring/scores_train.json
+python -m eval.train.evaluate --output scoring/scores_train.json "$@"

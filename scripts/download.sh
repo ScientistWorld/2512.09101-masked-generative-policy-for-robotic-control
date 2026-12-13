@@ -1,50 +1,34 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Materialise every artifact this environment needs.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Nothing is fetched from the internet and no pretrained weights are used.
+# The demonstrations (data/demos/<experiment>.npz) and the visible train
+# episodes (eval/train/episodes/<experiment>.npz) are committed to git: they
+# depend on a private part of the task (where each button registers a press),
+# so they were generated once by the task owner's generator in eval/test.
+# This script verifies them against their content hashes; in the task owner's
+# checkout (eval/test/build_public_data.py present) it regenerates them when
+# they are missing or modified.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+# Estimated download size: 0 GB
+# Disk usage: ~25 MB (committed files)
 #
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: < 1 GB
-#
-# This benchmark uses a procedural dataset, so this script materializes it
-# directly under data/ for portability.
+# Python packages (numpy, torch) are installed by environment/setup.sh.
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
-mkdir -p data
-python - <<'PY'
-import numpy as np
-from pathlib import Path
-
-from data.button_task import DATASET_VERSION, save_dataset
-
-datasets = [
-    ("data/button_onoff.npz", "onoff", "nonmarkovian_button_onoff"),
-    ("data/button_color_change.npz", "color_change", "nonmarkovian_button_color_change"),
-    ("data/button_task.npz", "onoff", "nonmarkovian_button_onoff"),
-]
-
-def needs_refresh(path: Path, experiment: str) -> bool:
-    if not path.exists():
-        return True
-    try:
-        data = np.load(path)
-        version = int(data["dataset_version"]) if "dataset_version" in data.files else 0
-        saved_experiment = str(data["experiment_name"]) if "experiment_name" in data.files else ""
-        return version != DATASET_VERSION or saved_experiment != experiment
-    except Exception:
-        return True
-
-for filename, variant, experiment in datasets:
-    path = Path(filename)
-    if needs_refresh(path, experiment):
-        save_dataset(str(path), variant=variant)
-PY
+if ! python -m data.public_data --check; then
+  if [ -f eval/test/build_public_data.py ]; then
+    python -m eval.test.build_public_data --force
+    python -m data.public_data --check
+  else
+    echo "download.sh: data/demos is missing or modified; restore it from git (git checkout -- data/demos)" >&2
+    exit 1
+  fi
+fi
+for EXP in nonmarkovian_button_onoff nonmarkovian_button_color_change nonmarkovian_button_dynamic; do
+  test -f "eval/train/episodes/$EXP.npz" || { echo "download.sh: eval/train/episodes/$EXP.npz missing" >&2; exit 1; }
+done
+echo "download.sh: all data present"

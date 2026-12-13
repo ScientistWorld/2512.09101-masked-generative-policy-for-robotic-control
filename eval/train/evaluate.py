@@ -1,151 +1,313 @@
+"""Closed-loop evaluation of every registered policy on the visible *train* slice.
+
+Submission interface
+--------------------
+Every ``policy.json`` under ``outputs/`` or ``checkpoints/`` registers
+policies for one experiment::
+
+    {"experiment": "nonmarkovian_button_onoff",
+     "policies": {"my_method": {"command": ["python", "-m", "my_pkg.serve", "--ckpt", "outputs/x/model.pt"]}}}
+
+Each command is started as a subprocess (working directory: workspace root;
+a leading ``python``/``python3`` is replaced by the evaluator's interpreter)
+and driven step by step over stdin/stdout with length-prefixed ``.npz``
+messages (see ``protocol.py`` and ``data/policy_io.py``):
+
+    reset -> {"cmd": "reset", "experiment", "n_envs", "horizon", "action_dim"}
+    step  -> {"cmd": "step", "points": f32[n, M, 6], "robot": f32[n, 3], "obs_valid": bool[n]}
+             <- {"actions": float[n, 3]}   absolute EE target (x, y) and press command
+    close -> {"cmd": "close"}
+
+All episodes of an experiment run as one batch for ``HORIZON`` steps. When
+``obs_valid`` is False the observation is withheld (zeros). The train episodes
+are the committed files ``eval/train/episodes/<experiment>.npz`` (they include
+each episode's press offsets).
+
+Scoring
+-------
+The simulator records every press. Per experiment and method:
+
+* ``success_rate``            all four buttons pressed in the required order
+* ``ordered_press_fraction``  required presses completed in order before the first error / 4
+* ``wrong_press_rate``        share of episodes with a press on a wrong button
+
+A method that crashes, hangs, returns a wrong shape, a non-numeric or a
+non-finite action, is registered twice, or is missing from an experiment gets
+the worst value of every metric in that experiment.
+"""
+
 from __future__ import annotations
 
 import argparse
+import ctypes
 import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import threading
+import time
 from pathlib import Path
 
 import numpy as np
 
-from data.button_task import DATASET_VERSION, STEPS_PER_PRESS, save_dataset
+from .button_env import ACTION_DIM, EXPERIMENTS, HORIZON, ButtonEnv
+from .protocol import read_msg, write_msg
+
+SLICE = "train"
+WORKSPACE = Path(__file__).resolve().parents[2]
+EPISODES_PER_EXPERIMENT = 300
+EPISODE_DIR = Path(__file__).resolve().parent / "episodes"
+MANIFEST_ROOTS = ("outputs", "checkpoints")
+DEADLINE_SECONDS = 2400  # hang guard only: the reference policies need well under a minute per rollout
+METRICS = ("success_rate", "ordered_press_fraction", "wrong_press_rate")
+WORST = {"success_rate": 0.0, "ordered_press_fraction": 0.0, "wrong_press_rate": 1.0}
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}$")
+CONFLICT = object()
+PR_SET_CHILD_SUBREAPER = 36
 
 
-SLICE_NAME = "train"
-SPLIT_SEED = 9173
-
-EXPERIMENT_DATASETS = {
-    "nonmarkovian_button_onoff": ("data/button_onoff.npz", "onoff"),
-    "nonmarkovian_button_color_change": ("data/button_color_change.npz", "color_change"),
-}
-
-
-def stable_experiment_offset(name: str) -> int:
-    return sum((idx + 1) * ord(ch) for idx, ch in enumerate(name))
-
-
-def slice_indices(num_examples: int, experiment: str) -> np.ndarray:
-    if num_examples < 2:
-        raise ValueError("train/test slicing requires at least two examples")
-    offset = SPLIT_SEED + stable_experiment_offset(experiment)
-    ids = np.arange(num_examples, dtype=np.int64)
-    keys = (ids * 1_103_515_245 + 12_345 + offset * 2_654_435_761) % 2_147_483_647
-    perm = np.argsort(keys, kind="mergesort")
-    return np.sort(perm[: num_examples // 2])
-
-
-def press_distances(actions: np.ndarray, targets: np.ndarray) -> np.ndarray:
-    distances = []
-    for ep_actions, ep_targets in zip(actions, targets):
-        ep_distances = []
-        for i, target in enumerate(ep_targets):
-            segment = ep_actions[i * STEPS_PER_PRESS : (i + 1) * STEPS_PER_PRESS]
-            press_xy = segment[-2:, :2].mean(axis=0)
-            ep_distances.append(float(np.linalg.norm(press_xy - target)))
-        distances.append(ep_distances)
-    return np.asarray(distances, dtype=np.float64)
-
-
-def press_success(actions: np.ndarray, targets: np.ndarray, tol: float = 0.28) -> float:
-    distances = press_distances(actions, targets)
-    return float(np.mean(np.all(distances <= tol, axis=1)))
-
-
-def press_accuracy(actions: np.ndarray, targets: np.ndarray, tol: float = 0.28) -> float:
-    distances = press_distances(actions, targets)
-    return float(np.mean(distances <= tol))
-
-
-def mean_final_error(actions: np.ndarray, targets: np.ndarray) -> float:
-    errors = []
-    for ep_actions, ep_targets in zip(actions, targets):
-        for i, target in enumerate(ep_targets):
-            segment = ep_actions[i * STEPS_PER_PRESS : (i + 1) * STEPS_PER_PRESS]
-            errors.append(float(np.linalg.norm(segment[-1, :2] - target)))
-    return float(np.mean(errors))
-
-
-def gripper_timing_error(actions: np.ndarray) -> float:
-    expected = np.zeros(actions.shape[:2], dtype=np.float32)
-    for i in range(actions.shape[1] // STEPS_PER_PRESS):
-        expected[:, i * STEPS_PER_PRESS + STEPS_PER_PRESS - 2 : (i + 1) * STEPS_PER_PRESS] = 1.0
-    return float(np.mean(np.abs(actions[:, :, 2] - expected)))
-
-
-def action_horizon_units(actions: np.ndarray) -> float:
-    return float(actions.shape[1] / 4.0)
-
-
-def needs_refresh(path: Path, experiment: str) -> bool:
-    if not path.exists():
-        return True
+def _prctl(option: int, value: int) -> bool:
     try:
-        data = np.load(path)
-        version = int(data["dataset_version"]) if "dataset_version" in data.files else 0
-        saved_experiment = str(data["experiment_name"]) if "experiment_name" in data.files else ""
-        return version != DATASET_VERSION or saved_experiment != experiment or "test_targets" not in data.files
-    except Exception:
-        return True
+        libc = ctypes.CDLL(None, use_errno=True)
+        return libc.prctl(option, value, 0, 0, 0) == 0
+    except Exception:  # noqa: BLE001
+        return False
 
 
-def fixed_targets_for_experiment(experiment: str) -> np.ndarray:
-    if experiment not in EXPERIMENT_DATASETS:
-        raise ValueError(f"unknown experiment_name in prediction artifact: {experiment}")
-    dataset_path, variant = EXPERIMENT_DATASETS[experiment]
-    path = Path(dataset_path)
-    if needs_refresh(path, experiment):
-        save_dataset(str(path), variant=variant)
-    data = np.load(path)
-    return data["test_targets"].astype(np.float32)
+def _exit_on_signal(signum, frame):  # noqa: ARG001
+    raise SystemExit(128 + signum)
 
 
-def evaluate_file(path: Path) -> tuple[str, dict[str, dict[str, float]]]:
-    data = np.load(path)
-    experiment = str(data["experiment_name"]) if "experiment_name" in data.files else "nonmarkovian_button_onoff"
-    targets = fixed_targets_for_experiment(experiment)
-    indices = slice_indices(len(targets), experiment)
-    target_slice = targets[indices]
-    results = {}
-    for key in data.files:
-        if not key.endswith("_actions"):
+def load_train_episodes() -> dict:
+    sets = {}
+    for exp in EXPERIMENTS:
+        with np.load(EPISODE_DIR / f"{exp}.npz", allow_pickle=False) as f:
+            eps = {key: f[key] for key in f.files if key != "experiment"}
+        eps["render_seed"] = int(eps["render_seed"])
+        if eps["button_pos"].shape[0] != EPISODES_PER_EXPERIMENT:
+            raise ValueError(f"{exp}: expected {EPISODES_PER_EXPERIMENT} train episodes")
+        sets[exp] = eps
+    return sets
+
+
+def _rel(path: Path):
+    return path.relative_to(WORKSPACE) if path.is_relative_to(WORKSPACE) else path
+
+
+def find_manifests(paths: list[str] | None, problems: list[str]) -> list[Path]:
+    found: list[Path] = []
+    roots = paths if paths else [str(WORKSPACE / r) for r in MANIFEST_ROOTS]
+    for item in roots:
+        p = Path(item)
+        if not p.is_absolute():
+            p = WORKSPACE / p
+        if p.is_file() and p.name == "policy.json":
+            found.append(p)
+        elif p.is_dir():
+            found.extend(q for q in p.rglob("policy.json") if q.is_file())
+        elif paths:
+            problems.append(f"{item}: not a policy.json file or a directory -> ignored")
+    return sorted(set(found))
+
+
+def load_policies(manifests: list[Path], problems: list[str]) -> dict:
+    """Return {experiment: {method: command | CONFLICT}}."""
+    table: dict = {exp: {} for exp in EXPERIMENTS}
+    for path in manifests:
+        try:
+            data = json.loads(path.read_text())
+            experiment = data["experiment"]
+            policies = data["policies"]
+            if experiment not in EXPERIMENTS or not isinstance(policies, dict):
+                raise ValueError(f"unknown experiment {experiment!r} or malformed 'policies'")
+        except Exception as exc:  # noqa: BLE001
+            problems.append(f"{_rel(path)}: ignored ({exc})")
             continue
-        method = key[: -len("_actions")]
-        actions = data[key]
-        if actions.shape[0] != targets.shape[0]:
-            raise ValueError(
-                f"{path}:{key} has {actions.shape[0]} episodes, expected {targets.shape[0]} full-test episodes"
-            )
-        if actions.ndim != 3 or actions.shape[2] < 3:
-            raise ValueError(f"{path}:{key} must have shape [episodes, steps, action_dim>=3]")
-        if actions.shape[1] % STEPS_PER_PRESS != 0:
-            raise ValueError(f"{path}:{key} step count must be divisible by STEPS_PER_PRESS={STEPS_PER_PRESS}")
-        action_slice = actions[indices]
-        results[method] = {
-            "success_rate": press_success(action_slice, target_slice),
-            "press_accuracy": press_accuracy(action_slice, target_slice),
-            "mean_press_error": mean_final_error(action_slice, target_slice),
-            "gripper_timing_error": gripper_timing_error(action_slice),
-            "action_horizon_units": action_horizon_units(action_slice),
-        }
-    return experiment, results
+        for name, spec in policies.items():
+            if not isinstance(name, str) or not NAME_RE.match(name):
+                problems.append(f"{_rel(path)}: invalid method name {name!r}")
+                continue
+            command = spec.get("command") if isinstance(spec, dict) else None
+            valid_cmd = isinstance(command, list) and command and all(isinstance(c, str) and c for c in command)
+            if name in table[experiment]:
+                problems.append(f"{_rel(path)}: {experiment}/{name} registered more than once -> scored as failed")
+                table[experiment][name] = CONFLICT
+            else:
+                table[experiment][name] = list(command) if valid_cmd else CONFLICT
+                if not valid_cmd:
+                    problems.append(f"{_rel(path)}: {experiment}/{name} has no valid command -> scored as failed")
+    return table
+
+
+def resolve_command(command: list[str]) -> list[str]:
+    if command and command[0] in ("python", "python3"):
+        return [sys.executable] + command[1:]
+    return command
+
+
+def _children(pid: int) -> list[int]:
+    kids = []
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        try:
+            with open(f"/proc/{entry}/stat", "rb") as f:
+                data = f.read()
+            fields = data[data.rfind(b")") + 2:].split()
+            if int(fields[1]) == pid:
+                kids.append(int(entry))
+        except (OSError, ValueError, IndexError):
+            continue
+    return kids
+
+
+def sweep_descendants() -> None:
+    """Kill and reap every process this evaluator still has as a child (it is a subreaper)."""
+    me = os.getpid()
+    for _ in range(100):
+        kids = _children(me)
+        if not kids:
+            return
+        for k in kids:
+            try:
+                os.kill(k, signal.SIGKILL)
+            except OSError:
+                pass
+        time.sleep(0.05)
+        while True:
+            try:
+                pid, _ = os.waitpid(-1, os.WNOHANG)
+            except ChildProcessError:
+                break
+            if pid == 0:
+                break
+
+
+def _kill_group(proc: subprocess.Popen) -> None:
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except OSError:
+        pass
+
+
+def rollout(command: list[str], experiment: str, episodes: dict, log_path: Path):
+    env = ButtonEnv(episodes, experiment)
+    n = env.n
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(log_path, "wb") as log:
+            proc = subprocess.Popen(resolve_command(command), cwd=str(WORKSPACE), stdin=subprocess.PIPE,
+                                    stdout=subprocess.PIPE, stderr=log, start_new_session=True)
+    except OSError as exc:
+        return None, f"could not start policy: {type(exc).__name__}: {exc}"
+    killer = threading.Timer(DEADLINE_SECONDS, _kill_group, args=(proc,))
+    killer.daemon = True
+    killer.start()
+    try:
+        write_msg(proc.stdin, {"cmd": np.array("reset"), "experiment": np.array(experiment),
+                               "n_envs": np.array(n), "horizon": np.array(HORIZON),
+                               "action_dim": np.array(ACTION_DIM)})
+        read_msg(proc.stdout)
+        for _ in range(HORIZON):
+            points, robot, valid = env.observe()
+            write_msg(proc.stdin, {"cmd": np.array("step"), "points": points, "robot": robot, "obs_valid": valid})
+            reply = read_msg(proc.stdout)
+            if "actions" not in reply:
+                raise ValueError("reply has no 'actions'")
+            actions = np.asarray(reply["actions"])
+            if actions.shape != (n, ACTION_DIM):
+                raise ValueError(f"actions have shape {actions.shape}, expected {(n, ACTION_DIM)}")
+            if actions.dtype.kind not in "fiu":
+                raise ValueError(f"actions have dtype {actions.dtype}")
+            actions = actions.astype(np.float64)
+            if not np.all(np.isfinite(actions)):
+                raise ValueError("actions contain NaN or inf")
+            env.step(actions)
+        try:
+            write_msg(proc.stdin, {"cmd": np.array("close")})
+        except OSError:
+            pass
+        return env.metrics(), None
+    except Exception as exc:  # noqa: BLE001
+        return None, f"{type(exc).__name__}: {exc}"
+    finally:
+        killer.cancel()
+        _kill_group(proc)
+        for stream in (proc.stdin, proc.stdout):
+            try:
+                stream.close()
+            except OSError:
+                pass
+        proc.wait()
+        sweep_descendants()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--inputs", nargs="+", required=True)
+    parser.add_argument("paths", nargs="*", help="policy.json files or directories (default: outputs/, checkpoints/)")
     parser.add_argument("--output", default="scoring/scores_train.json")
     args = parser.parse_args()
+    out = Path(args.output)
+    if not out.is_absolute():
+        out = WORKSPACE / out
+    if out.exists():
+        out.unlink()
 
+    _prctl(PR_SET_CHILD_SUBREAPER, 1)
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        if signal.getsignal(sig) is not signal.SIG_IGN:
+            signal.signal(sig, _exit_on_signal)
+    episode_sets = load_train_episodes()
+    problems: list[str] = []
+    failures: list[str] = []
     experiments = {}
-    for item in args.inputs:
-        experiment, results = evaluate_file(Path(item))
-        if not results:
-            raise ValueError(f"{item} did not contain any '*_actions' arrays")
-        experiments.setdefault(experiment, {"slice": SLICE_NAME, "results": {}})
-        experiments[experiment]["results"].update(results)
+    try:
+        manifests = find_manifests(args.paths or None, problems)
+        table = load_policies(manifests, problems)
+        methods = sorted({m for exp in table.values() for m in exp})
+        log_dir = WORKSPACE / "tmp" / "eval_logs" / SLICE
+        for experiment in EXPERIMENTS:
+            results = {}
+            for method in methods:
+                command = table[experiment].get(method)
+                if command is None:
+                    results[method] = dict(WORST)
+                    failures.append(f"{experiment}/{method}: not registered for this experiment")
+                    continue
+                if command is CONFLICT:
+                    results[method] = dict(WORST)
+                    failures.append(f"{experiment}/{method}: invalid or duplicate registration")
+                    continue
+                t0 = time.time()
+                metrics, error = rollout(command, experiment, episode_sets[experiment],
+                                         log_dir / f"{experiment}__{method}.log")
+                if error is not None:
+                    results[method] = dict(WORST)
+                    failures.append(f"{experiment}/{method}: {error}")
+                    print(f"[{SLICE}] {experiment}/{method}: FAILED ({error})", flush=True)
+                else:
+                    results[method] = metrics
+                    print(f"[{SLICE}] {experiment}/{method}: {metrics} ({time.time() - t0:.0f}s)", flush=True)
+            experiments[experiment] = {"slice": SLICE, "results": results}
+    finally:
+        sweep_descendants()
 
-    scores = {"_meta": {"slice": SLICE_NAME, "split_seed": SPLIT_SEED}, "experiments": experiments}
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, "w") as f:
-        json.dump(scores, f, indent=2, sort_keys=True)
+    scores = {
+        "_meta": {
+            "slice": SLICE,
+            "episodes_per_experiment": EPISODES_PER_EXPERIMENT,
+            "horizon": HORIZON,
+            "manifests": [str(_rel(p)) for p in manifests],
+            "problems": problems,
+            "failures": failures,
+        },
+        "experiments": experiments,
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2, sort_keys=True))
+    print(f"wrote {_rel(out)}", flush=True)
 
 
 if __name__ == "__main__":

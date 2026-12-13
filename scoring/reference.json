@@ -1,81 +1,64 @@
 {
+  "_note": "Paper: Masked Generative Policy (arXiv 2512.09101). Experiments 1-2 carry the paper's Table 5 success rates (Non-Markovian Button Press: On/Off and Color Change); the paper reports success only. Experiment 3 is this gym's closed-loop transfer of the paper's Table 4 robustness setting (dynamic objects + missing observations) to the button task; the paper has no number for it, so its results hold the gym's measured reference run and the paper's Table 4 values are kept under _paper_* keys. bc_markov is this gym's Markovian point-cloud behaviour-cloning stand-in for the paper's DP3 row.",
   "experiments": {
     "nonmarkovian_button_onoff": {
-      "description": "Non-Markovian Button Press On/Off success, compactly adapted from the paper's Table 5.",
-      "notes": "The paper reports success rate only for this task family. The reproduced gym uses a compact procedural substitute with the same reported success-rate pattern; press accuracy, mean press error, gripper timing, and action horizon are added benchmark constraints computed from submitted artifacts.",
-      "weight": 0.5,
-      "primary_metric": "mean_press_error",
+      "description": "Press four buttons in a fixed colour order (red, green, blue, yellow); a pressed button only shows 'off' while it is held, so after the press the scene looks exactly as before. Paper Table 5, Non-Markovian Button Press On/Off.",
+      "notes": "Hidden test: 600 closed-loop episodes with continuous random layouts, horizon 128. success_rate is the paper's metric; ordered_press_fraction and wrong_press_rate are gym constraint metrics computed by the evaluator from the rollout.",
+      "weight": 0.3,
+      "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Fraction of full button-order episodes completed within the position tolerance."
-        },
-        "press_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of individual required button presses that land within the success tolerance, catching partial sequence shortcuts hidden by episode-level success."
-        },
-        "mean_press_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean Euclidean distance from each predicted terminal press location to the required button target."
-        },
-        "gripper_timing_error": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute error between the submitted gripper channel and the expected open-then-close press timing."
-        },
-        "action_horizon_units": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Submitted action horizon measured in fixed 4-step units, discouraging longer-horizon score inflation."
-        }
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of episodes in which all four buttons were pressed in the required order within the horizon, with no wrong press."},
+        "ordered_press_fraction": {"higher_is_better": true, "coefficient": 0.5, "description": "Mean fraction of the four required presses completed in order before the episode ended or failed."},
+        "wrong_press_rate": {"higher_is_better": false, "coefficient": -0.25, "description": "Fraction of episodes that pressed a button out of order (which ends the episode as a failure)."}
       },
       "results": {
-        "memoryless_short": {"type": "baseline", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
-        "mgp_short": {"type": "proposed", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
-        "mgp_long": {"type": "proposed", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
-        "oracle_planner": {"type": "baseline", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0}
+        "mgp_long": {"type": "proposed", "success_rate": 1.0},
+        "mgp_short": {"type": "baseline", "success_rate": 0.0},
+        "mgp_full_seq": {"type": "baseline"},
+        "mgp_wo_sm": {"type": "baseline"},
+        "bc_markov": {"type": "baseline", "success_rate": 0.0},
+        "dp3": {"type": "baseline", "success_rate": 0.0},
+        "quest": {"type": "baseline", "success_rate": 0.0}
       }
     },
     "nonmarkovian_button_color_change": {
-      "description": "Non-Markovian Button Press Color Change success, compactly adapted from the paper's Table 5.",
-      "notes": "The paper reports success rate only for this task family. The reproduced gym uses a compact procedural substitute with the same reported success-rate pattern; press accuracy, mean press error, gripper timing, and action horizon are added benchmark constraints computed from submitted artifacts.",
-      "weight": 0.5,
-      "primary_metric": "mean_press_error",
+      "description": "Press buttons in colour order red, green, blue, yellow while each press advances the pressed button's colour (yellow->red->green->blue->off), so the same colour reappears elsewhere. Paper Table 5, Non-Markovian Button Press Color Change.",
+      "notes": "Hidden test: 600 closed-loop episodes with continuous random layouts, horizon 128. success_rate is the paper's metric; ordered_press_fraction and wrong_press_rate are gym constraint metrics computed by the evaluator from the rollout.",
+      "weight": 0.3,
+      "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Fraction of full color-change button-order episodes completed within the position tolerance."
-        },
-        "press_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of individual required button presses that land within the success tolerance, catching partial sequence shortcuts hidden by episode-level success."
-        },
-        "mean_press_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean Euclidean distance from each predicted terminal press location to the required button target."
-        },
-        "gripper_timing_error": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute error between the submitted gripper channel and the expected open-then-close press timing."
-        },
-        "action_horizon_units": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Submitted action horizon measured in fixed 4-step units, discouraging longer-horizon score inflation."
-        }
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of episodes in which all four required presses happened in order within the horizon, with no wrong press."},
+        "ordered_press_fraction": {"higher_is_better": true, "coefficient": 0.5, "description": "Mean fraction of the four required presses completed in order before the episode ended or failed."},
+        "wrong_press_rate": {"higher_is_better": false, "coefficient": -0.25, "description": "Fraction of episodes that pressed a button out of order (which ends the episode as a failure)."}
       },
       "results": {
-        "memoryless_short": {"type": "baseline", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
-        "mgp_short": {"type": "proposed", "success_rate": 0.0, "press_accuracy": 0.25, "mean_press_error": 1.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
-        "mgp_long": {"type": "proposed", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0},
-        "oracle_planner": {"type": "baseline", "success_rate": 1.0, "press_accuracy": 1.0, "mean_press_error": 0.0, "gripper_timing_error": 0.0, "action_horizon_units": 8.0}
+        "mgp_long": {"type": "proposed", "success_rate": 1.0},
+        "mgp_short": {"type": "baseline", "success_rate": 0.0},
+        "mgp_full_seq": {"type": "baseline"},
+        "mgp_wo_sm": {"type": "baseline"},
+        "bc_markov": {"type": "baseline", "success_rate": 0.0},
+        "dp3": {"type": "baseline", "success_rate": 0.0},
+        "quest": {"type": "baseline", "success_rate": 0.0}
+      }
+    },
+    "nonmarkovian_button_dynamic": {
+      "description": "The on/off task with buttons that start sliding at a random time and observation dropout (whole 4-step blocks of observations are blanked with probability 0.35). Gym transfer of the paper's Table 4 robustness setting (dynamic objects, missing observations) to the non-Markovian button task.",
+      "notes": "The paper does not run this task; results.mgp_long is the gym's measured reference run (filled in from scoring/scores_test.json of the reference run). The paper's Table 4 numbers for the analogous Meta-World settings are kept under _paper_table4_* for context; there the paper's claim is MGP-Long > MGP w/o SM > Full-Seq variants.",
+      "weight": 0.4,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of episodes in which all four buttons were pressed in the required order within the horizon, with no wrong press."},
+        "ordered_press_fraction": {"higher_is_better": true, "coefficient": 0.5, "description": "Mean fraction of the four required presses completed in order before the episode ended or failed."},
+        "wrong_press_rate": {"higher_is_better": false, "coefficient": -0.25, "description": "Fraction of episodes that pressed a button out of order (which ends the episode as a failure)."}
+      },
+      "_paper_table4_dynamic": {"dp3": 0.36, "mgp_short": 0.43, "dp3_full_seq": 0.04, "mgp_full_seq": 0.1, "mgp_wo_sm": 0.396, "mgp_long": 0.436},
+      "_paper_table4_obs_missing": {"dp3": 0.2, "mgp_short": 0.205, "dp3_full_seq": 0.269, "mgp_full_seq": 0.34, "mgp_wo_sm": 0.477, "mgp_long": 0.525},
+      "results": {
+        "mgp_long": {"type": "proposed", "success_rate": 0.5},
+        "mgp_short": {"type": "baseline"},
+        "mgp_full_seq": {"type": "baseline"},
+        "mgp_wo_sm": {"type": "baseline"},
+        "bc_markov": {"type": "baseline"}
       }
     }
   }
